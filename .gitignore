@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/raw/
+pgpass.conf
+.env
+*.pbix.tmp
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

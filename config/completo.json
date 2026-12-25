@@ -1,0 +1,12 @@
+{
+  "nome": "completo",
+  "semente": 20260101,
+  "vendas_minimas": 100000,
+  "produtos": 1000,
+  "clientes": 10000,
+  "fornecedores": 50,
+  "sortido_por_loja": 0.6,
+  "data_inicio": "2023-01-01",
+  "data_fim": "2025-12-31",
+  "erros_por_regra": 40
+}

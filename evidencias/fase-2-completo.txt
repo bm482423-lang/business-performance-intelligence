@@ -1,0 +1,36 @@
+﻿Fase 2, conjunto completo, 2026-12-25 21:02
+
+Carregado em 113.0 s
+
+Problemas registados:
+  ERRO  clientes          duplicado                     40
+  ERRO  devolucoes        devolucao_antes_da_venda      40
+  ERRO  devolucoes        devolucao_excede_venda        40
+  ERRO  movimentos_stock  campo_obrigatorio             40
+  ERRO  produtos          campo_obrigatorio             40
+  ERRO  vendas            campo_obrigatorio             40
+  ERRO  vendas            chave_inexistente             40
+  ERRO  vendas            data_invalida                 40
+  ERRO  vendas            duplicado                     40
+  ERRO  vendas            fora_do_periodo               40
+  ERRO  vendas            venda_sem_linhas              40
+  ERRO  vendas_linhas     campo_obrigatorio             40
+  ERRO  vendas_linhas     chave_inexistente             40
+  ERRO  vendas_linhas     duplicado                     40
+  ERRO  vendas_linhas     linha_sem_venda               40
+  ERRO  vendas_linhas     preco_invalido                40
+  ERRO  vendas_linhas     quantidade_invalida           40
+  AVISO clientes          distrito_em_falta            187
+
+Testes:
+  OK    recebidas = aceites + rejeitadas (0)
+  OK    stock inicial + movimentos = stock final (0)
+  OK    unidades vendidas = saídas de stock por venda (0)
+  OK    unidades devolvidas = entradas de stock por devolução (0)
+  OK    devolvido nunca excede o vendido (0)
+  OK    todas as vendas têm linhas (0)
+  OK    canal coerente com o local (0)
+  OK    cliente registado antes de comprar (0)
+
+.................                                                        [100%]
+17 passed in 21.45s

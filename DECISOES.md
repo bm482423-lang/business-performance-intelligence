@@ -1,0 +1,22 @@
+# Registo de decisões
+
+As decisões 1 a 12 foram aprovadas pelo bruno em 25/12/2026, com o plano. As seguintes são técnicas e reversíveis.
+
+| # | Decisão | Porquê | Alternativa rejeitada |
+|---|---|---|---|
+| 1 | Projeto numa subpasta própria de `projeto 2` | Separado dos outros projetos e pronto para o Git | Usar uma pasta já existente |
+| 2 | PostgreSQL instalado no Windows | Gasta menos memória | Docker, pesado para 4 GB |
+| 3 | PostgreSQL 17 | Versão estável; o projeto não precisa de novidades da 18 | Versão 18 |
+| 4 | Power BI em modo Import | Permite desligar o PostgreSQL depois de atualizar | DirectQuery, que exige os dois sempre ligados |
+| 5 | Criar o relatório em formato PBIP e guardar como .pbix | É texto, por isso pode ser escrito e comparado no Git | Construir tudo à mão no Power BI |
+| 6 | Dados de 2023 a 2025 | Três anos fechados, comparações justas | Incluir 2026, ainda incompleto |
+| 7 | Stock por mês no Power BI, movimentos no `core` | Stock diário daria até 17,5 milhões de linhas (1 000 produtos x 16 locais x 1 096 dias) | Saldo diário |
+| 8 | `dim_categoria` separada | O orçamento é por categoria | Repetir o orçamento por produto, o que duplicaria valores |
+| 9 | Regras de negócio no SQL, não no Power Query | Uma só versão de cada regra, fácil de testar | Dividir as regras pelas duas ferramentas |
+| 10 | Reconciliação feita a partir do `core` | É independente da estrela que o Power BI lê | Comparar o Power BI com o próprio `mart` |
+| 11 | Lucro líquido só ao nível da empresa | O IRC é da empresa. Reparti-lo por loja daria falsa precisão | IRC por loja |
+| 12 | Não usar o Python e o Git internos do Codex | Podem mudar com uma atualização | Aproveitar essas cópias |
+| 13 | Continuar sem a skill ECC (decisão do bruno, 25/12/2026) | Planeamento e revisão estão cobertos por outras skills | Instalar o pacote |
+| 14 | Erros plantados são linhas a mais | Sabe-se o total exato esperado depois da limpeza | Estragar linhas certas |
+| 15 | Utilizador próprio `bpi` na base de dados | A palavra-passe do bruno nunca fica guardada | Usar o utilizador `postgres` |
+| 16 | Gerar 12 % de procura a mais | Parte perde-se por falta de stock; garante pelo menos 100 000 vendas | Número exato de vendas |

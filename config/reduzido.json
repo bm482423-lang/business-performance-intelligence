@@ -1,0 +1,12 @@
+{
+  "nome": "reduzido",
+  "semente": 20260101,
+  "vendas_minimas": 5000,
+  "produtos": 200,
+  "clientes": 1000,
+  "fornecedores": 20,
+  "sortido_por_loja": 0.3,
+  "data_inicio": "2023-01-01",
+  "data_fim": "2025-12-31",
+  "erros_por_regra": 5
+}
