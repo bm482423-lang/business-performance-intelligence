@@ -1,6 +1,6 @@
 # Plano do projeto Business Performance Intelligence
 
-Data: 25/12/2026. Estado: **proposta, à espera de aprovação**. Ainda não foi instalado nada nem gerado nenhum dado.
+Data: 25/12/2026. Estado: plano aprovado pelo bruno em 25/12/2026. O texto abaixo é o original; o estado atual está em [PROJECT.md](../PROJECT.md).
 
 Quando o PDF e a mensagem do bruno divergem, vale a mensagem.
 

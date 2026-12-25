@@ -1,0 +1,10 @@
+Teste de reprodução, 25/12/2026
+
+O repositório foi copiado para uma pasta nova (git clone), com um ambiente Python criado de raiz a partir de requirements.txt.
+- Gerador, conjunto completo: ficheiros iguais aos originais, byte a byte.
+- Carga e estrela: 222 KPIs e 10 segmentos de referência iguais.
+- 35 testes passam.
+
+NÃO TESTADO
+- Instalar o PostgreSQL e criar a base de dados de novo. Usou-se a que já existia.
+- Abrir o relatório noutro PC.

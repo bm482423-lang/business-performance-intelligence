@@ -4,8 +4,8 @@ Ler este ficheiro primeiro, seja no Claude ou no Codex. Atualizar no fim de cada
 
 ## Onde ficámos
 
-- **Fase atual:** 5, análises. Contas, testes e estudo de caso prontos. Falta o último passo no Power BI.
-- **Próximo passo:** no Power BI, aplicar as alterações pendentes, ver as páginas Clientes e Stock (têm quadros novos), guardar e gravar de novo como `BPI.pbix`. O .pbix atual ainda é o da fase 4. Depois, fase 6.
+- **Fase atual:** fases 5 e 6 escritas. Falta o último passo no Power BI e publicar.
+- **Próximo passo:** no Power BI, aplicar as alterações pendentes, ver as páginas Clientes e Stock (têm quadros novos), guardar e gravar de novo como `BPI.pbix`. O .pbix atual ainda é o da fase 4. Depois, trocar as imagens de `evidencias/fase-4` por imagens novas. Publicar só com autorização do bruno, depois de escolher a licença.
 - **Para mudar o relatório:** fechar o Power BI, alterar `src/relatorio` ou `powerbi/medidas.dax` e correr `reabrir_powerbi.ps1`. No fim, guardar de novo como .pbix.
 - **Última atualização:** 25/12/2026.
 
@@ -13,9 +13,9 @@ Ler este ficheiro primeiro, seja no Claude ou no Codex. Atualizar no fim de cada
 
 | | |
 |---|---|
-| Feito e testado | Fases 1 a 4. RFM e ABC refeitos em Python a partir do `core`, iguais. A decomposição soma a queda do lucro. 35 testes. DAX igual ao SQL em 222 comparações e em 10 segmentos e classes |
+| Feito e testado | Fases 1 a 4. O projeto refaz-se numa pasta nova com os mesmos números (`evidencias/fase-6.txt`). RFM e ABC refeitos em Python a partir do `core`, iguais. A decomposição soma a queda do lucro. 35 testes. DAX igual ao SQL em 222 comparações e em 10 segmentos e classes |
 | Feito, por testar | Aspeto dos quadros RFM (Clientes) e ABC (Stock) no Power BI. Reabrir o `BPI.pbix`. Filtros de trimestre, canal e categoria escolhidos com o rato. Leitor de ecrã e teclado |
-| Pendente | Fase 6 |
+| Pendente | Licença, publicação no GitHub e gravação do vídeo |
 
 ## Objetivo
 
@@ -42,6 +42,7 @@ Projeto de Business Intelligence para portefólio, para vagas de início de carr
 - [Fases](ROADMAP.md)
 - [Decisões](DECISOES.md)
 - [Instalação e carregamento](docs/INSTALACAO.md)
+- [Relatório executivo](docs/RELATORIO_EXECUTIVO.md), [resumo em inglês](docs/SUMMARY_EN.md), [guião do vídeo](docs/GUIAO_VIDEO.md)
 - [Estudo de caso](docs/ESTUDO_DE_CASO.md)
 - [Dicionário de KPIs](docs/KPIS.md)
-- Lições: [fase 1](docs/aprendizagem/fase-1.md), [fase 2](docs/aprendizagem/fase-2.md), [fase 3](docs/aprendizagem/fase-3.md), [fase 4](docs/aprendizagem/fase-4.md), [fase 5](docs/aprendizagem/fase-5.md)
+- Lições: [fase 1](docs/aprendizagem/fase-1.md), [fase 2](docs/aprendizagem/fase-2.md), [fase 3](docs/aprendizagem/fase-3.md), [fase 4](docs/aprendizagem/fase-4.md), [fase 5](docs/aprendizagem/fase-5.md), [fase 6](docs/aprendizagem/fase-6.md)
