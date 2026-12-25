@@ -1,0 +1,13 @@
+table 'Cenário custo'
+	lineageTag: e03f7c93-e3f9-47ea-9754-e98490de5779
+
+	column 'Custo (%)'
+		dataType: int64
+		lineageTag: 496e34ff-c0ee-440a-92a6-64cf51ef5512
+		summarizeBy: none
+		sourceColumn: [Custo (%)]
+
+	partition 'Cenário custo' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(-20, 20, 1), "Custo (%)", [Value])
+

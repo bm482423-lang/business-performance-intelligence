@@ -1,0 +1,21 @@
+table Cenários
+	lineageTag: d4e0ae36-fcb0-4409-8ef1-5f6a326bd69e
+
+	column ordem
+		dataType: int64
+		isHidden
+		lineageTag: 4b184745-e6c0-43b2-bf9c-5c86e3c93c1f
+		summarizeBy: none
+		sourceColumn: [ordem]
+
+	column cenário
+		dataType: string
+		lineageTag: d0c6a7c9-c52e-4129-b2fa-6149c7955acb
+		summarizeBy: none
+		sourceColumn: [cenário]
+		sortByColumn: ordem
+
+	partition Cenários = calculated
+		mode: import
+		source = DATATABLE("ordem", INTEGER, "cenário", STRING, {{1, "Atual"}, {2, "Simulado"}, {3, "Diferença"}})
+

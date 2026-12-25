@@ -1,0 +1,151 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "stock_fornecedores",
+  "position": {
+    "x": 24,
+    "y": 470,
+    "z": 1500,
+    "height": 238,
+    "width": 612,
+    "tabOrder": 1500
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fornecedor"
+                    }
+                  },
+                  "Property": "fornecedor"
+                }
+              },
+              "queryRef": "Fornecedor.fornecedor",
+              "nativeQueryRef": "fornecedor",
+              "displayName": "Fornecedor"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fornecedor"
+                    }
+                  },
+                  "Property": "prazo_acordado_dias"
+                }
+              },
+              "queryRef": "Fornecedor.prazo_acordado_dias",
+              "nativeQueryRef": "prazo_acordado_dias",
+              "displayName": "Prazo acordado (dias)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Prazo médio de entrega"
+                }
+              },
+              "queryRef": "Medidas.Prazo médio de entrega",
+              "nativeQueryRef": "Prazo médio de entrega",
+              "displayName": "Prazo real (dias)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Entregas a tempo %"
+                }
+              },
+              "queryRef": "Medidas.Entregas a tempo %",
+              "nativeQueryRef": "Entregas a tempo %",
+              "displayName": "A tempo"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "Entregas a tempo %"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fornecedores, do menos pontual para o mais pontual'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fornecedores, do menos pontual para o mais pontual'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

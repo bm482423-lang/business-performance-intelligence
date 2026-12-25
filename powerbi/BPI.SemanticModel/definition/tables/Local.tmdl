@@ -1,33 +1,40 @@
 table Local
+	lineageTag: 29d5d41b-d747-49f8-ace5-93c2529d5230
 
 	column id_local
 		dataType: int64
 		isHidden
+		lineageTag: 4e0cb54b-7668-40ba-b1ff-261b8b87e0be
 		summarizeBy: none
 		sourceColumn: id_local
 
 	column local
 		dataType: string
+		lineageTag: a26b095a-1927-4cd3-8465-bf1a5c6b086d
 		summarizeBy: none
 		sourceColumn: local
 
 	column tipo_local
 		dataType: string
+		lineageTag: f2de0730-54e1-4537-ad9a-bbca91d6dc57
 		summarizeBy: none
 		sourceColumn: tipo_local
 
 	column cidade
 		dataType: string
+		lineageTag: 92e49bee-a99f-40d4-8ff0-fe1aac4dbb7c
 		summarizeBy: none
 		sourceColumn: cidade
 
 	column regiao
 		dataType: string
+		lineageTag: 582f925a-f169-4ff1-8d24-2e95aeee6c1c
 		summarizeBy: none
 		sourceColumn: regiao
 
 	column area_m2
 		dataType: int64
+		lineageTag: e4e95824-aa6a-4e90-be76-7d1b73dd63bc
 		summarizeBy: none
 		sourceColumn: area_m2
 
@@ -40,3 +47,4 @@ table Local
 				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_local", Int64.Type}, {"local", type text}, {"tipo_local", type text}, {"cidade", type text}, {"regiao", type text}, {"area_m2", Int64.Type}})
 				in
 				    Tipos
+

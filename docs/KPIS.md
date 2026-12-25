@@ -85,3 +85,13 @@ A receita é atribuída a uma campanha quando a linha teve o desconto dessa camp
 | Desvio orçamental | Distância ao objetivo | Receita líquida − orçada | Vendas, Devoluções, Orçamento | € | D L, categoria | O orçamento é o ano anterior mais 6 % |
 | Desvio orçamental % | O mesmo, em percentagem | Desvio / orçada | Idem | % | D L, categoria | |
 | Cumprimento do objetivo % | Parte do objetivo atingida | Receita líquida / orçada | Idem | % | D L, categoria | |
+
+## Simulação
+
+Estimativas, sem consulta de referência em SQL. Com tudo a zero são iguais aos valores reais.
+
+| Medida | O que diz | Pressupostos |
+|---|---|---|
+| Receita simulada, Custo simulado, Lucro bruto simulado | Resultado com outro preço, custo, desconto ou volume | A mudança é igual em todos os produtos. A taxa de devolução não muda |
+| Lucro líquido simulado | Lucro líquido com a mesma mudança | Despesas e campanhas iguais. IRC de 20 % em 2025 e 21 % antes |
+| Impacto no lucro bruto | Diferença entre o simulado e o real | Preço e volume são independentes |

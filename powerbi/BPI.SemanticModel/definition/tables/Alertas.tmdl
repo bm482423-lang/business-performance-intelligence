@@ -1,0 +1,21 @@
+table Alertas
+	lineageTag: 46401596-5788-4b3e-ba6b-7e4fbb8a3925
+
+	column ordem
+		dataType: int64
+		isHidden
+		lineageTag: e5bad01e-caa9-4344-b03a-606f6c71cebe
+		summarizeBy: none
+		sourceColumn: [ordem]
+
+	column alerta
+		dataType: string
+		lineageTag: 25601829-cc65-4cc2-a470-30cc99308628
+		summarizeBy: none
+		sourceColumn: [alerta]
+		sortByColumn: ordem
+
+	partition Alertas = calculated
+		mode: import
+		source = DATATABLE("ordem", INTEGER, "alerta", STRING, {{1, "Lojas abaixo do objetivo"}, {2, "Categorias a perder margem"}, {3, "Campanhas com prejuízo"}, {4, "Fornecedores com atrasos"}})
+

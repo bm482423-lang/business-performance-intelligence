@@ -4,17 +4,18 @@ Ler este ficheiro primeiro, seja no Claude ou no Codex. Atualizar no fim de cada
 
 ## Onde ficámos
 
-- **Fase atual:** 4, Power BI. A fase 3 terminou em 25/12/2026, exceto a conferência das medidas DAX, que precisa do Power BI ligado aos dados.
-- **Próximo passo:** o bruno abre `powerbi\BPI.pbip`, atualiza e guarda. Depois comparar as medidas com `evidencias/kpis_referencia.csv` e construir as sete páginas.
+- **Fase atual:** 4 terminada e testada. Segue-se a 5.
+- **Próximo passo:** fase 5. Criar RFM e ABC em SQL, na estrela, e mostrá-los nas páginas Clientes e Stock. Depois anomalias, simulações e estudo de caso.
+- **Para mudar o relatório:** fechar o Power BI, alterar `src/relatorio` ou `powerbi/medidas.dax` e correr `reabrir_powerbi.ps1`. No fim, guardar de novo como .pbix.
 - **Última atualização:** 25/12/2026.
 
 ## Estado
 
 | | |
 |---|---|
-| Feito e testado | Fases 1 e 2. Estrela, vistas e KPIs de referência em SQL (31 testes no total). Power BI abre no ecrã de 1366 x 768 |
-| Feito, por testar | 57 medidas DAX: o formato do modelo é válido, os valores ainda não foram calculados |
-| Pendente | Sete páginas do Power BI. Fases 5 e 6 |
+| Feito e testado | Fases 1 a 4. SQL com 31 testes. 37 KPIs em 6 contextos: 222 comparações entre DAX e SQL, nenhuma diferente. Páginas, filtro de loja, navegação, dica, detalhe e simulação vistos no Power BI (`evidencias/fase-4.txt`) |
+| Feito, por testar | Reabrir o `BPI.pbix`. Filtros de trimestre, canal e categoria escolhidos com o rato. Leitor de ecrã e teclado |
+| Pendente | Fases 5 e 6 (RFM e ABC ainda não estão nas páginas) |
 
 ## Objetivo
 
@@ -42,4 +43,4 @@ Projeto de Business Intelligence para portefólio, para vagas de início de carr
 - [Decisões](DECISOES.md)
 - [Instalação e carregamento](docs/INSTALACAO.md)
 - [Dicionário de KPIs](docs/KPIS.md)
-- Lições: [fase 1](docs/aprendizagem/fase-1.md), [fase 2](docs/aprendizagem/fase-2.md), [fase 3](docs/aprendizagem/fase-3.md)
+- Lições: [fase 1](docs/aprendizagem/fase-1.md), [fase 2](docs/aprendizagem/fase-2.md), [fase 3](docs/aprendizagem/fase-3.md), [fase 4](docs/aprendizagem/fase-4.md)

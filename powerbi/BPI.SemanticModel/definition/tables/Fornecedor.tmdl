@@ -1,23 +1,28 @@
 table Fornecedor
+	lineageTag: 35dc7c8f-e884-453c-8504-c974bbc5d8b9
 
 	column id_fornecedor
 		dataType: int64
 		isHidden
+		lineageTag: e4302d09-5425-4a6a-b54c-1a7307302203
 		summarizeBy: none
 		sourceColumn: id_fornecedor
 
 	column fornecedor
 		dataType: string
+		lineageTag: 88be8cda-5bed-42ca-b29a-7c166dd34784
 		summarizeBy: none
 		sourceColumn: fornecedor
 
 	column pais
 		dataType: string
+		lineageTag: c0c7a1a7-a42d-4aeb-b3ee-496fd41ad08b
 		summarizeBy: none
 		sourceColumn: pais
 
 	column prazo_acordado_dias
 		dataType: int64
+		lineageTag: 5fbf78b1-eb1b-437d-b32b-41e4a5ca52b7
 		summarizeBy: none
 		sourceColumn: prazo_acordado_dias
 
@@ -30,3 +35,4 @@ table Fornecedor
 				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_fornecedor", Int64.Type}, {"fornecedor", type text}, {"pais", type text}, {"prazo_acordado_dias", Int64.Type}})
 				in
 				    Tipos
+

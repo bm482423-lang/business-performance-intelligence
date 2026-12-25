@@ -1,33 +1,39 @@
 table Despesas
+	lineageTag: a09656cf-4a57-4b93-a349-4bcb041eaec9
 
 	column data
 		dataType: dateTime
 		isHidden
 		formatString: dd/mm/yyyy
+		lineageTag: 2e6b0156-b98f-4a13-ba03-9f92bf60621f
 		summarizeBy: none
 		sourceColumn: data
 
 	column id_local
 		dataType: int64
 		isHidden
+		lineageTag: d73fe11f-ef69-41c5-bd38-41cd02bec239
 		summarizeBy: none
 		sourceColumn: id_local
 
 	column id_tipo_despesa
 		dataType: int64
 		isHidden
+		lineageTag: b60ec4c8-180b-45ee-8883-c8abf5f50733
 		summarizeBy: none
 		sourceColumn: id_tipo_despesa
 
 	column valor
 		dataType: decimal
 		isHidden
+		lineageTag: 0c7a0c32-b26d-419b-8c5a-6edeabff862e
 		summarizeBy: none
 		sourceColumn: valor
 
 	column valor_orcado
 		dataType: decimal
 		isHidden
+		lineageTag: 741cf15c-59b4-4743-8ade-cf09e4a60208
 		summarizeBy: none
 		sourceColumn: valor_orcado
 
@@ -40,3 +46,4 @@ table Despesas
 				    Tipos = Table.TransformColumnTypes(Tabela, {{"data", type date}, {"id_local", Int64.Type}, {"id_tipo_despesa", Int64.Type}, {"valor", Currency.Type}, {"valor_orcado", Currency.Type}})
 				in
 				    Tipos
+

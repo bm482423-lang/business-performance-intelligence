@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "BPI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1d8ea375-0386-4716-b4b5-60d34c44e59b"
+  }
+}

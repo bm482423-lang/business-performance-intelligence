@@ -1,0 +1,26 @@
+Testes da fase 4, 25/12/2026, Power BI Desktop 2.161.851.0, conjunto completo
+
+DADOS E MEDIDAS
+- 247 532 linhas de venda no Power BI.
+- 37 KPIs em 6 contextos: 222 comparações com o SQL, 0 diferentes, 43 vazias dos dois lados.
+  Repetido às 22:04, na versão final. Detalhe em reconciliacao_dax.csv.
+- 158 ficheiros do relatório validados com os esquemas do Power BI: 0 problemas.
+- Modelo válido: 25 tabelas, 29 relações, 80 medidas.
+
+PÁGINAS E INTERAÇÃO (imagens na pasta fase-4)
+- As sete páginas, a metodologia, o detalhe e a dica foram abertas e vistas no Power BI.
+- Filtro Loja = Setúbal: receita 99 387 €, -16,7 % face a 2024. Lucro líquido vazio, como previsto.
+- O filtro manteve-se ao passar de Visão geral para Vendas com o botão de navegação.
+- As listas dos cinco filtros abrem com os valores certos.
+- Detalhe de Eletrónica e Acessórios em Setúbal, 2025, comparado com SQL na estrela:
+  374 encomendas, 522 unidades, 31 568,86 € de vendas e 7 574,02 € de lucro. Iguais.
+- O botão Voltar e a dica dos gráficos funcionam.
+- Simulação a zero: igual ao real. Preço +3 % e volume -5 %: lucro bruto 902 221 € e
+  lucro líquido 143 652 €, iguais à conta feita à parte.
+- BPI.pbix guardado com os dados (7,3 MB).
+
+NÃO TESTADO
+- Escolher valores nos filtros Trimestre, Canal e Categoria com o rato. Só se abriram as listas.
+  Os números com filtros de canal e categoria estão cobertos pela comparação com o SQL.
+- Fechar e voltar a abrir o BPI.pbix.
+- Leitor de ecrã e navegação só com teclado.

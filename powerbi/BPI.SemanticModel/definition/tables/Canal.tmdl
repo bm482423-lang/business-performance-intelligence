@@ -1,13 +1,16 @@
 table Canal
+	lineageTag: d0434eba-c47a-4ba1-af86-f06d4396efb0
 
 	column id_canal
 		dataType: int64
 		isHidden
+		lineageTag: 5bc911f0-4ebb-4b26-a642-40ed7a89aa49
 		summarizeBy: none
 		sourceColumn: id_canal
 
 	column canal
 		dataType: string
+		lineageTag: e6bb7bde-b9de-47b3-8f51-3b5e6396c922
 		summarizeBy: none
 		sourceColumn: canal
 
@@ -20,3 +23,4 @@ table Canal
 				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_canal", Int64.Type}, {"canal", type text}})
 				in
 				    Tipos
+

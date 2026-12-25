@@ -24,3 +24,8 @@ As decisões 1 a 12 foram aprovadas pelo bruno em 25/12/2026, com o plano. As se
 | 18 | Retorno sobre custos em vez do ROI clássico | Não há dados do capital investido | Inventar um valor de capital |
 | 19 | Novo cliente = primeira compra de quem se registou desde 2023 | Quem já era cliente não conta como novo | Primeira compra nos dados |
 | 20 | O modelo do Power BI é gerado por `src/modelo_pbi.py` | As relações vêm das chaves da base de dados, sem cópias à mão | Criar relações no Power BI |
+| 21 | As páginas são geradas por `src/relatorio` | Ficam em texto, repetem o mesmo estilo e podem ser refeitas | Desenhar tudo à mão no Power BI |
+| 22 | Um só ano escolhido de cada vez, com 2025 à partida | As comparações com o ano anterior ficam sempre certas | Permitir vários anos |
+| 23 | O detalhe das transações mostra vendas antes de devoluções | Uma devolução não se liga a uma linha da lista sem a repetir | Repartir as devoluções pelas linhas |
+| 24 | Na simulação, preço e volume são independentes | Não há dados para estimar como os clientes reagem ao preço | Inventar uma elasticidade |
+| 25 | O `BPI.pbix` fica no Git, com os dados | São 7,3 MB de dados fictícios e abre sem base de dados | Só o projeto em texto, que obriga a instalar o PostgreSQL |

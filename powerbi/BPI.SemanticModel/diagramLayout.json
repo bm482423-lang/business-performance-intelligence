@@ -1,0 +1,329 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1560.8155911069944,
+            "y": 948.36053733678136
+          },
+          "nodeIndex": "Medidas",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 1591.679419925928
+          },
+          "nodeIndex": "Campanha",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 320.99004130577032,
+            "y": 1334.8170542036235
+          },
+          "nodeIndex": "Canal",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 640.17798705465145,
+            "y": 83.6458785263826
+          },
+          "nodeIndex": "Categoria",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1326.8155911069941,
+            "y": 1374.0283091989293
+          },
+          "nodeIndex": "Cliente",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 894.48673606016018,
+            "y": 1823.1871267653657
+          },
+          "nodeIndex": "Colaborador",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 113.04800929320959,
+            "y": 1098.5375473274289
+          },
+          "nodeIndex": "Custos de campanha",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 445.56178721330781,
+            "y": 847.11763129464771
+          },
+          "nodeIndex": "Data",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 336.71206254502766,
+            "y": 1742.519932804501
+          },
+          "nodeIndex": "Despesas",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1043.6669656417189,
+            "y": 1014.7354109205412
+          },
+          "nodeIndex": "Devoluções",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1152.1637111064351,
+            "y": -50
+          },
+          "nodeIndex": "Fornecedor",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 749.576371297338,
+            "y": 1178.6558156011033
+          },
+          "nodeIndex": "Local",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 317.25995237657662,
+            "y": 581.56814279400623
+          },
+          "nodeIndex": "Orçamento",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 687.70770885762045,
+            "y": 557.049408106788
+          },
+          "nodeIndex": "Produto",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 938.91068027058157,
+            "y": 190.97779932739581
+          },
+          "nodeIndex": "Receções",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1109.8504587487555,
+            "y": 557.2576659281192
+          },
+          "nodeIndex": "Stock mensal",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 606.55047393459654,
+            "y": 1994.7210746735625
+          },
+          "nodeIndex": "Tipo de despesa",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 626.23513502515573,
+            "y": 1465.1175780569904
+          },
+          "nodeIndex": "Vendas",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1794.8155911069944,
+            "y": 1034.3605373367814
+          },
+          "nodeIndex": "Alertas",
+          "nodeLineageTag": "a4af97bf-7fb5-4724-9fe0-44390347e0d7",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2078.8155911069944,
+            "y": 998.36053733678136
+          },
+          "nodeIndex": "Cenário custo",
+          "nodeLineageTag": "fc25ae58-37bd-453d-9645-be898d2fac78",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2362.8155911069944,
+            "y": 998.36053733678136
+          },
+          "nodeIndex": "Cenário desconto",
+          "nodeLineageTag": "24565018-a6b9-4f8b-bd6d-f69cd9640b86",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2646.8155911069944,
+            "y": 998.36053733678136
+          },
+          "nodeIndex": "Cenário preço",
+          "nodeLineageTag": "8e211b86-aeab-452f-9ade-56b757d8ca56",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2930.8155911069944,
+            "y": 998.36053733678136
+          },
+          "nodeIndex": "Cenário volume",
+          "nodeLineageTag": "8c349390-57d1-4e9a-b990-f64fc9d4f308",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3214.8155911069944,
+            "y": 1034.3605373367814
+          },
+          "nodeIndex": "Cenários",
+          "nodeLineageTag": "5e0b0e82-ea03-43fa-b257-ee9fbd114351",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3498.8155911069944,
+            "y": 1022.3605373367814
+          },
+          "nodeIndex": "Linhas DR",
+          "nodeLineageTag": "44c0c861-96f3-49a5-a4e6-e9b4470a6655",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

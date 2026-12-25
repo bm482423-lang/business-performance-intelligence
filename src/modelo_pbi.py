@@ -24,7 +24,24 @@ TIPOS = {"integer": ("int64", "Int64.Type"), "bigint": ("int64", "Int64.Type"), 
          "date": ("dateTime", "type date"), "numeric": ("decimal", "Currency.Type")}
 ORDENAR_POR = {"mes": "num_mes", "ano_mes": "num_ano_mes", "trimestre": "num_trimestre", "dia_semana": "num_dia_semana"}
 FORMATOS = {"euro": "#,0 €;-#,0 €;0 €", "euro2": "#,0.00 €;-#,0.00 €;0.00 €", "pct": "0.0%;-0.0%;0.0%",
-            "pp": "+0.0;-0.0;0.0", "inteiro": "#,0", "decimal": "#,0.00", "data": "dd/mm/yyyy"}
+            "pp": "+0.0;-0.0;0.0", "inteiro": "#,0", "decimal": "#,0.00", "dias": "#,0.0", "data": "dd/mm/yyyy"}
+# Tabelas sem ligação à base de dados: linhas de quadros e parâmetros das simulações.
+# nome: (colunas [(nome, tipo, escondida, ordenar por)], expressão DAX)
+CALCULADAS = {
+    "Linhas DR": ([("ordem", "int64", True, None), ("linha", "string", False, "ordem"), ("tipo", "string", True, None)],
+        'DATATABLE("ordem", INTEGER, "linha", STRING, "tipo", STRING, {{1, "Receita líquida", "Parcela"}, '
+        '{2, "Custo das vendas", "Parcela"}, {3, "Lucro bruto", "Subtotal"}, {4, "Despesas diretas", "Parcela"}, '
+        '{5, "Custos centrais", "Parcela"}, {6, "Campanhas", "Parcela"}, {7, "Resultado operacional", "Subtotal"}, '
+        '{8, "IRC estimado", "Parcela"}, {9, "Lucro líquido", "Subtotal"}})'),
+    "Alertas": ([("ordem", "int64", True, None), ("alerta", "string", False, "ordem")],
+        'DATATABLE("ordem", INTEGER, "alerta", STRING, {{1, "Lojas abaixo do objetivo"}, {2, "Categorias a perder margem"}, '
+        '{3, "Campanhas com prejuízo"}, {4, "Fornecedores com atrasos"}})'),
+    "Cenários": ([("ordem", "int64", True, None), ("cenário", "string", False, "ordem")],
+        'DATATABLE("ordem", INTEGER, "cenário", STRING, {{1, "Atual"}, {2, "Simulado"}, {3, "Diferença"}})'),
+    **{t: ([(c, "int64", False, None)], f'SELECTCOLUMNS(GENERATESERIES(-{n}, {n}, 1), "{c}", [Value])')
+       for t, c, n in (("Cenário preço", "Preço (%)", 20), ("Cenário custo", "Custo (%)", 20),
+                       ("Cenário desconto", "Desconto (pp)", 10), ("Cenário volume", "Volume (%)", 30))},
+}
 
 
 def nome(t):
@@ -87,12 +104,21 @@ def medidas_tmdl(medidas):
         out += ["\t\t\t" + l for l in dax]
         if formato == "oculto":
             out.append("\t\tisHidden")
-        else:
+        elif formato != "texto":
             out.append(f"\t\tformatString: {FORMATOS[formato]}")
         out += [f"\t\tdisplayFolder: {pasta}", ""]
     out += ["\tcolumn vazio", "\t\tdataType: string", "\t\tisHidden", "\t\tsummarizeBy: none", "\t\tsourceColumn: vazio", "",
             "\tpartition Medidas = m", "\t\tmode: import", "\t\tsource = #table(type table [vazio = text], {})", ""]
     return "\n".join(out)
+
+
+def calculada_tmdl(t):
+    colunas, dax = CALCULADAS[t]
+    out = [f"table {nome(t)}", ""]
+    for c, tipo, escondida, ordem in colunas:
+        out += [f"\tcolumn {nome(c)}", f"\t\tdataType: {tipo}"] + (["\t\tisHidden"] if escondida else [])
+        out += ["\t\tsummarizeBy: none", f"\t\tsourceColumn: [{c}]"] + ([f"\t\tsortByColumn: {ordem}"] if ordem else []) + [""]
+    return "\n".join(out + [f"\tpartition {nome(t)} = calculated", "\t\tmode: import", f"\t\tsource = {dax}", ""])
 
 
 def escrever():
@@ -116,6 +142,8 @@ def escrever():
         grava(definicao / "tables" / f"{TABELAS[t]}.tmdl", tabela_tmdl(t, c))
     medidas = ler_medidas()
     grava(definicao / "tables" / "Medidas.tmdl", medidas_tmdl(medidas))
+    for t in CALCULADAS:
+        grava(definicao / "tables" / f"{t}.tmdl", calculada_tmdl(t))
     # As chaves estrangeiras do PostgreSQL são as relações do modelo: um para muitos, num só sentido
     grava(definicao / "relationships.tmdl", "\n".join(
         f"relationship {o}_{a}\n\tfromColumn: {nome(TABELAS[o])}.{a}\n\ttoColumn: {nome(TABELAS[d])}.{b}\n" for o, a, d, b in relacoes))
@@ -125,11 +153,11 @@ def escrever():
     grava(definicao / "database.tmdl", "database\n\tcompatibilityLevel: 1600\n")
     grava(definicao / "model.tmdl", "model Model\n\tculture: pt-PT\n\tdefaultPowerBIDataSourceVersion: powerBI_V3\n"
           "\tsourceQueryCulture: pt-PT\n\n\tannotation __PBI_TimeIntelligenceEnabled = 0\n\n"
-          + "\n".join(f"ref table {nome(t)}" for t in ["Medidas", *TABELAS.values()]) + "\n")
+          + "\n".join(f"ref table {nome(t)}" for t in ["Medidas", *TABELAS.values(), *CALCULADAS]) + "\n")
     grava(MODELO / "definition.pbism", json.dumps({
         "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/semanticModel/definitionProperties/1.0.0/schema.json",
         "version": "4.2", "settings": {}}, indent=2) + "\n")
-    print(f"{len(colunas)} tabelas, {len(relacoes)} relações e {len(medidas)} medidas escritas em {MODELO.name}")
+    print(f"{len(colunas) + len(CALCULADAS)} tabelas, {len(relacoes)} relações e {len(medidas)} medidas escritas em {MODELO.name}")
 
 
 if __name__ == "__main__":

@@ -58,8 +58,15 @@ Depois de carregar os dados, com o Power BI fechado:
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.modelar
-.\.venv\Scripts\python.exe -m src.modelo_pbi
-powershell -ExecutionPolicy Bypass -File .\tests\validar_modelo.ps1
+powershell -ExecutionPolicy Bypass -File .\reabrir_powerbi.ps1
+```
+
+O segundo comando escreve o modelo e as páginas, valida os dois e abre o Power BI. Se os dados mudaram, carregar em Base > Atualizar. Na primeira vez é pedida a palavra-passe do utilizador `bpi`.
+
+Com o relatório aberto e atualizado, comparar as medidas com o SQL:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tests\reconciliar_dax.ps1
 ```
 
 Criar a estrela com o conjunto completo demorou 116 segundos.

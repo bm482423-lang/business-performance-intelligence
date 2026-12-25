@@ -1,0 +1,13 @@
+table 'Cenário desconto'
+	lineageTag: baa1e45b-96fd-4e34-ba62-5c3e1d1406e7
+
+	column 'Desconto (pp)'
+		dataType: int64
+		lineageTag: b9a1aebb-9373-46e0-962a-3bf53d78cad7
+		summarizeBy: none
+		sourceColumn: [Desconto (pp)]
+
+	partition 'Cenário desconto' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(-10, 10, 1), "Desconto (pp)", [Value])
+

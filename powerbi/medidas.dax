@@ -206,7 +206,7 @@ COUNTROWS ( FILTER ( VALUES ( Data[num_ano_mes] ), NOT ISBLANK ( CALCULATE ( SUM
 // Quantas vezes por ano o stock se renova. Custo das vendas a dividir pelo stock médio, em valor anual.
 DIVIDE ( [Custo das vendas], [Stock médio] ) * DIVIDE ( 12, [_Meses com stock] )
 
-# Cobertura dias | Operações | decimal
+# Cobertura dias | Operações | dias
 // Quantos dias de vendas o stock aguenta.
 DIVIDE ( 365, [Rotação de stock] )
 
@@ -218,7 +218,7 @@ DIVIDE ( [Lucro bruto], [Stock médio] ) * DIVIDE ( 12, [_Meses com stock] )
 // Dias em que um produto acabou o dia sem stock, a dividir pelos dias observados.
 IF ( [_Stock aplica-se], DIVIDE ( SUM ( 'Stock mensal'[dias_rutura] ), SUM ( 'Stock mensal'[dias_observados] ) ) )
 
-# Prazo médio de entrega | Operações | decimal
+# Prazo médio de entrega | Operações | dias
 // Dias entre encomendar e receber. Só encomendas já entregues.
 IF ( [_Stock aplica-se], AVERAGE ( 'Receções'[prazo_real_dias] ) )
 
@@ -268,3 +268,141 @@ IF ( NOT ISBLANK ( [Receita orçada] ), DIVIDE ( [Receita líquida], [Receita or
 # Dados até | Gestão | data
 // Último dia com vendas carregadas.
 CALCULATE ( MAX ( Vendas[data] ), REMOVEFILTERS () )
+
+# Vendas antes de devoluções | Comerciais | euro2
+// Valor das linhas de venda, já com desconto. Usa-se no detalhe das transações, onde as devoluções não se podem ligar à linha.
+SUM ( Vendas[valor_liquido] )
+
+# Lucro antes de devoluções | Comerciais | euro2
+// Valor das linhas de venda menos o seu custo.
+SUM ( Vendas[valor_liquido] ) - SUM ( Vendas[custo_total] )
+
+# DR valor | Demonstração de resultados | euro
+// Valor de cada linha da demonstração de resultados. Os custos aparecem negativos.
+SWITCH (
+    SELECTEDVALUE ( 'Linhas DR'[ordem] ),
+    1, [Receita líquida],
+    2, [Custo das vendas] * -1,
+    3, [Lucro bruto],
+    4, [Despesas diretas] * -1,
+    5, IF ( [_Empresa inteira], [Custos centrais] * -1 ),
+    6, IF ( [_Empresa inteira], [Investimento em campanhas] * -1 ),
+    7, [Resultado operacional],
+    8, [IRC estimado] * -1,
+    9, [Lucro líquido]
+)
+
+# DR ano anterior | Demonstração de resultados | euro
+// A mesma linha no mesmo período do ano anterior.
+IF ( [_Tem ano anterior], CALCULATE ( [DR valor], SAMEPERIODLASTYEAR ( Data[data] ) ) )
+
+# DR variação | Demonstração de resultados | euro
+// Diferença face ao ano anterior. Um custo que sobe dá um valor negativo.
+IF ( NOT ISBLANK ( [DR ano anterior] ) && NOT ISBLANK ( [DR valor] ), [DR valor] - [DR ano anterior] )
+
+# DR variação % | Demonstração de resultados | pct
+// Diferença a dividir pelo valor do ano anterior, sem sinal. Negativo quer dizer pior para o lucro.
+DIVIDE ( [DR variação], ABS ( [DR ano anterior] ) )
+
+# DR cascata | Demonstração de resultados | euro
+// Só as linhas que se somam, sem subtotais. O total da cascata é o lucro líquido.
+IF ( [_Empresa inteira] && SELECTEDVALUE ( 'Linhas DR'[tipo] ) = "Parcela", [DR valor] )
+
+# Alerta detalhe | Alertas | texto
+// Até três casos por alerta, do pior para o menos mau. Os limites são uma escolha e estão na página de metodologia.
+VAR lojas =
+    FILTER ( ADDCOLUMNS ( VALUES ( Local[local] ), "@v", [Desvio orçamental %] ), NOT ISBLANK ( [@v] ) && [@v] < -0.05 )
+VAR categorias =
+    FILTER ( ADDCOLUMNS ( VALUES ( Categoria[categoria] ), "@v", [Variação margem bruta pp] ), NOT ISBLANK ( [@v] ) && [@v] < -2 )
+VAR campanhas =
+    FILTER ( ADDCOLUMNS ( VALUES ( Campanha[campanha] ), "@v", [ROI campanhas %] ), NOT ISBLANK ( [@v] ) && [@v] < 0 )
+VAR fornecedores =
+    FILTER ( ADDCOLUMNS ( VALUES ( Fornecedor[fornecedor] ), "@v", [Entregas a tempo %] ), NOT ISBLANK ( [@v] ) && [@v] < 0.6 )
+VAR texto =
+    SWITCH (
+        SELECTEDVALUE ( Alertas[ordem] ),
+        1, CONCATENATEX ( TOPN ( 3, lojas, [@v], ASC ), Local[local] & " (" & FORMAT ( [@v], "0.0%" ) & ")", "; ", [@v], ASC ),
+        2, CONCATENATEX ( TOPN ( 3, categorias, [@v], ASC ), Categoria[categoria] & " (" & FORMAT ( [@v], "0.0" ) & " pp)", "; ", [@v], ASC ),
+        3, CONCATENATEX ( TOPN ( 3, campanhas, [@v], ASC ), Campanha[campanha] & " (ROI " & FORMAT ( [@v], "0%" ) & ")", "; ", [@v], ASC ),
+        4, CONCATENATEX ( TOPN ( 3, fornecedores, [@v], ASC ), Fornecedor[fornecedor] & " (" & FORMAT ( [@v], "0%" ) & ")", "; ", [@v], ASC )
+    )
+RETURN IF ( HASONEVALUE ( Alertas[ordem] ), COALESCE ( texto, "Sem casos com estes filtros" ) )
+
+# Nota receita | _Textos | texto
+// Comparação da receita com o ano anterior.
+IF ( ISBLANK ( [Crescimento receita %] ), "Sem ano anterior", FORMAT ( [Crescimento receita %], "+0.0%;-0.0%;0.0%" ) & " face ao ano anterior" )
+
+# Nota lucro bruto | _Textos | texto
+// Comparação do lucro bruto com o ano anterior.
+VAR antes = IF ( [_Tem ano anterior], CALCULATE ( [Lucro bruto], SAMEPERIODLASTYEAR ( Data[data] ) ) )
+RETURN IF ( ISBLANK ( antes ), "Sem ano anterior", FORMAT ( DIVIDE ( [Lucro bruto] - antes, ABS ( antes ) ), "+0.0%;-0.0%;0.0%" ) & " face ao ano anterior" )
+
+# Nota margem bruta | _Textos | texto
+// Comparação da margem bruta com o ano anterior.
+IF ( ISBLANK ( [Variação margem bruta pp] ), "Sem ano anterior", FORMAT ( [Variação margem bruta pp], "+0.0;-0.0;0.0" ) & " pp face ao ano anterior" )
+
+# Nota lucro líquido | _Textos | texto
+// Comparação do lucro líquido, ou a razão para estar vazio.
+SWITCH (
+    TRUE (),
+    NOT [_Empresa inteira], "Só para a empresa inteira",
+    ISBLANK ( [Variação lucro líquido %] ), "Sem ano anterior",
+    FORMAT ( [Variação lucro líquido %], "+0.0%;-0.0%;0.0%" ) & " face ao ano anterior"
+)
+
+# Nota objetivo | _Textos | texto
+// Desvio em euros face ao objetivo, ou a razão para estar vazio.
+IF ( ISBLANK ( [Desvio orçamental] ), "Sem objetivo para este filtro", FORMAT ( [Desvio orçamental], "+#,0;-#,0;0" ) & " € face ao objetivo" )
+
+# Receita simulada | Simulação | euro
+// Receita com os novos preços, descontos e volumes. Mantém a taxa de devolução atual.
+VAR bruto = SUM ( Vendas[valor_bruto] )
+VAR taxa = DIVIDE ( SUM ( Vendas[valor_desconto] ), bruto )
+VAR nova_taxa = MIN ( 1, MAX ( 0, taxa + SELECTEDVALUE ( 'Cenário desconto'[Desconto (pp)], 0 ) / 100 ) )
+VAR vendas =
+    bruto * ( 1 + SELECTEDVALUE ( 'Cenário preço'[Preço (%)], 0 ) / 100 )
+        * ( 1 + SELECTEDVALUE ( 'Cenário volume'[Volume (%)], 0 ) / 100 ) * ( 1 - nova_taxa )
+RETURN vendas * DIVIDE ( [Receita líquida], SUM ( Vendas[valor_liquido] ) )
+
+# Custo simulado | Simulação | euro
+// Custo das vendas com o novo volume e o novo custo por unidade.
+[Custo das vendas] * ( 1 + SELECTEDVALUE ( 'Cenário volume'[Volume (%)], 0 ) / 100 )
+    * ( 1 + SELECTEDVALUE ( 'Cenário custo'[Custo (%)], 0 ) / 100 )
+
+# Lucro bruto simulado | Simulação | euro
+// Receita simulada menos custo simulado.
+[Receita simulada] - [Custo simulado]
+
+# Margem bruta simulada % | Simulação | pct
+// Lucro bruto simulado a dividir pela receita simulada.
+DIVIDE ( [Lucro bruto simulado], [Receita simulada] )
+
+# Lucro líquido simulado | Simulação | euro
+// Lucro líquido atual mais a diferença de lucro bruto, já sem IRC (20% em 2025, 21% antes). Supõe despesas iguais.
+IF (
+    [_Empresa inteira],
+    [Lucro líquido] + ( [Lucro bruto simulado] - [Lucro bruto] ) * ( 1 - IF ( SELECTEDVALUE ( Data[ano] ) = 2025, 0.20, 0.21 ) )
+)
+
+# Impacto no lucro bruto | Simulação | euro
+// Lucro bruto simulado menos o atual.
+[Lucro bruto simulado] - [Lucro bruto]
+
+# Cenário receita | Simulação | euro
+// Receita atual, simulada ou a diferença, conforme a linha.
+SWITCH ( SELECTEDVALUE ( 'Cenários'[ordem] ), 1, [Receita líquida], 2, [Receita simulada], 3, [Receita simulada] - [Receita líquida] )
+
+# Cenário custo das vendas | Simulação | euro
+// Custo atual, simulado ou a diferença, conforme a linha.
+SWITCH ( SELECTEDVALUE ( 'Cenários'[ordem] ), 1, [Custo das vendas], 2, [Custo simulado], 3, [Custo simulado] - [Custo das vendas] )
+
+# Cenário lucro bruto | Simulação | euro
+// Lucro bruto atual, simulado ou a diferença, conforme a linha.
+SWITCH ( SELECTEDVALUE ( 'Cenários'[ordem] ), 1, [Lucro bruto], 2, [Lucro bruto simulado], 3, [Impacto no lucro bruto] )
+
+# Cenário lucro líquido | Simulação | euro
+// Lucro líquido atual, simulado ou a diferença, conforme a linha.
+IF (
+    [_Empresa inteira],
+    SWITCH ( SELECTEDVALUE ( 'Cenários'[ordem] ), 1, [Lucro líquido], 2, [Lucro líquido simulado], 3, [Lucro líquido simulado] - [Lucro líquido] )
+)

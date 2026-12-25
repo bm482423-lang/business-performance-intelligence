@@ -1,7 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
   "pageOrder": [
-    "teste"
+    "executiva",
+    "financeira",
+    "comercial",
+    "clientes",
+    "stock",
+    "marketing",
+    "simulacao",
+    "metodologia",
+    "detalhe",
+    "dica"
   ],
-  "activePageName": "teste"
+  "activePageName": "executiva"
 }
