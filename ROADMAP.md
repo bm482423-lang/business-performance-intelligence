@@ -9,7 +9,7 @@ Estados possíveis: pendente, em curso, feito (existe), testado (há prova em `e
 | 3 | Esquema em estrela, consultas, KPIs e DAX | Testado em 25/12/2026 (SQL e DAX) |
 | 4 | Power BI: sete páginas | Testado em 25/12/2026 |
 | 5 | RFM, ABC, anomalias, What-if e estudo de caso | Concluída e testada em 25/12/2026 |
-| 6 | Relatório, README final, resumo em inglês e guião do vídeo | Escritos em 25/12/2026. Reprodução testada. Falta publicar e gravar |
+| 6 | Relatório, README final, resumo em inglês e guião do vídeo | Escritos em 25/12/2026. Reprodução testada. Publicado em 25/12/2026. Falta gravar o vídeo |
 
 As fases 1 a 6 correspondem às fases P0 a P5 do PDF. Os critérios de aceitação e as tarefas da fase 2 estão no [plano](docs/PLANO.md).
 
