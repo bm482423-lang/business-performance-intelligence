@@ -1,0 +1,55 @@
+table Cliente
+
+	column id_cliente
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_cliente
+
+	column cliente
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cliente
+
+	column escalao_etario
+		dataType: string
+		summarizeBy: none
+		sourceColumn: escalao_etario
+
+	column distrito
+		dataType: string
+		summarizeBy: none
+		sourceColumn: distrito
+
+	column canal_aquisicao
+		dataType: string
+		summarizeBy: none
+		sourceColumn: canal_aquisicao
+
+	column data_registo
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: data_registo
+
+	column data_primeira_compra
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: data_primeira_compra
+
+	column data_aquisicao
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: data_aquisicao
+
+	partition Cliente = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database(Servidor, BaseDados, [CreateNavigationProperties = false]),
+				    Tabela = Fonte{[Schema = "mart", Item = "dim_cliente"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_cliente", Int64.Type}, {"cliente", type text}, {"escalao_etario", type text}, {"distrito", type text}, {"canal_aquisicao", type text}, {"data_registo", type date}, {"data_primeira_compra", type date}, {"data_aquisicao", type date}})
+				in
+				    Tipos

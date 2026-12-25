@@ -1,0 +1,83 @@
+table Data
+	dataCategory: Time
+
+	column data
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: data
+
+	column ano
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: ano
+
+	column num_trimestre
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: num_trimestre
+
+	column trimestre
+		dataType: string
+		summarizeBy: none
+		sourceColumn: trimestre
+		sortByColumn: num_trimestre
+
+	column num_mes
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: num_mes
+
+	column mes
+		dataType: string
+		summarizeBy: none
+		sourceColumn: mes
+		sortByColumn: num_mes
+
+	column num_ano_mes
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: num_ano_mes
+
+	column ano_mes
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ano_mes
+		sortByColumn: num_ano_mes
+
+	column num_dia_semana
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: num_dia_semana
+
+	column dia_semana
+		dataType: string
+		summarizeBy: none
+		sourceColumn: dia_semana
+		sortByColumn: num_dia_semana
+
+	hierarchy Calendário
+
+		level Ano
+			column: ano
+
+		level Trimestre
+			column: trimestre
+
+		level Mês
+			column: mes
+
+	partition Data = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database(Servidor, BaseDados, [CreateNavigationProperties = false]),
+				    Tabela = Fonte{[Schema = "mart", Item = "dim_data"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"data", type date}, {"ano", Int64.Type}, {"num_trimestre", Int64.Type}, {"trimestre", type text}, {"num_mes", Int64.Type}, {"mes", type text}, {"num_ano_mes", Int64.Type}, {"ano_mes", type text}, {"num_dia_semana", Int64.Type}, {"dia_semana", type text}})
+				in
+				    Tipos

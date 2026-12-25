@@ -1,0 +1,384 @@
+table Medidas
+
+	/// Falso quando há filtros que as despesas não conhecem (produto, canal, cliente, campanha, colaborador).
+	measure '_Despesas aplicam-se' =
+			NOT (
+			    ISCROSSFILTERED ( Produto[id_produto] ) || ISCROSSFILTERED ( Canal[id_canal] )
+			        || ISCROSSFILTERED ( Cliente[id_cliente] ) || ISCROSSFILTERED ( Campanha[id_campanha] )
+			        || ISCROSSFILTERED ( Colaborador[id_colaborador] )
+			)
+		isHidden
+		displayFolder: _Auxiliares
+
+	/// Verdadeiro quando nem o local está filtrado. Só aí há custos centrais e IRC.
+	measure '_Empresa inteira' =
+			[_Despesas aplicam-se] && NOT ISCROSSFILTERED ( Local[id_local] )
+		isHidden
+		displayFolder: _Auxiliares
+
+	/// O custo das campanhas existe por canal e campanha, não por local nem por produto.
+	measure '_Campanhas aplicam-se' =
+			NOT (
+			    ISCROSSFILTERED ( Produto[id_produto] ) || ISCROSSFILTERED ( Local[id_local] )
+			        || ISCROSSFILTERED ( Cliente[id_cliente] ) || ISCROSSFILTERED ( Colaborador[id_colaborador] )
+			)
+		isHidden
+		displayFolder: _Auxiliares
+
+	/// O stock existe por produto e local, não por canal, cliente, campanha ou colaborador.
+	measure '_Stock aplica-se' =
+			NOT (
+			    ISCROSSFILTERED ( Canal[id_canal] ) || ISCROSSFILTERED ( Cliente[id_cliente] )
+			        || ISCROSSFILTERED ( Campanha[id_campanha] ) || ISCROSSFILTERED ( Colaborador[id_colaborador] )
+			)
+		isHidden
+		displayFolder: _Auxiliares
+
+	/// Falso se o período incluir 2023, que não tem ano anterior nos dados.
+	measure '_Tem ano anterior' =
+			MIN ( Data[data] ) >= DATE ( 2024, 1, 1 )
+		isHidden
+		displayFolder: _Auxiliares
+
+	/// Retenção e CLV só fazem sentido com um único ano inteiro.
+	measure '_Ano completo' =
+			HASONEVALUE ( Data[ano] ) && COUNTROWS ( Data ) >= 365 && [_Tem ano anterior]
+		isHidden
+		displayFolder: _Auxiliares
+
+	/// Vendas depois de descontos, menos devoluções. Sem IVA.
+	measure 'Receita líquida' =
+			SUM ( Vendas[valor_liquido] ) - SUM ( 'Devoluções'[valor_devolvido] )
+		formatString: #,0 €;-#,0 €;0 €
+		displayFolder: Financeiros
+
+	/// Custo das mercadorias vendidas, menos o das devolvidas.
+	measure 'Custo das vendas' =
+			SUM ( Vendas[custo_total] ) - SUM ( 'Devoluções'[custo_devolvido] )
+		formatString: #,0 €;-#,0 €;0 €
+		displayFolder: Financeiros
+
+	/// Receita líquida menos custo das vendas.
+	measure 'Lucro bruto' =
+			[Receita líquida] - [Custo das vendas]
+		formatString: #,0 €;-#,0 €;0 €
+		displayFolder: Financeiros
+
+	/// Lucro bruto a dividir pela receita líquida.
+	measure 'Margem bruta %' =
+			DIVIDE ( [Lucro bruto], [Receita líquida] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Financeiros
+
+	/// Rendas, pessoal, energia e logística do próprio local.
+	measure 'Despesas diretas' =
+			IF ( [_Despesas aplicam-se], CALCULATE ( SUM ( Despesas[valor] ), KEEPFILTERS ( 'Tipo de despesa'[grupo_despesa] = "Direta" ) ) )
+		formatString: #,0 €;-#,0 €;0 €
+		displayFolder: Financeiros
+
+	/// Administração e sistemas de informação. Pertencem à sede.
+	measure 'Custos centrais' =
+			IF ( [_Despesas aplicam-se], CALCULATE ( SUM ( Despesas[valor] ), KEEPFILTERS ( 'Tipo de despesa'[grupo_despesa] = "Central" ) ) )
+		formatString: #,0 €;-#,0 €;0 €
+		displayFolder: Financeiros
+
+	/// Dinheiro gasto em campanhas.
+	measure 'Investimento em campanhas' =
+			IF ( [_Campanhas aplicam-se], SUM ( 'Custos de campanha'[custo] ) )
+		formatString: #,0 €;-#,0 €;0 €
+		displayFolder: Marketing
+
+	/// Diretas, centrais e campanhas. Só para a empresa inteira.
+	measure 'Despesas operacionais' =
+			IF ( [_Empresa inteira], [Despesas diretas] + [Custos centrais] + [Investimento em campanhas] )
+		formatString: #,0 €;-#,0 €;0 €
+		displayFolder: Financeiros
+
+	/// Lucro bruto menos despesas operacionais. Só para a empresa inteira.
+	measure 'Resultado operacional' =
+			IF ( [_Empresa inteira], [Lucro bruto] - [Despesas operacionais] )
+		formatString: #,0 €;-#,0 €;0 €
+		displayFolder: Financeiros
+
+	/// Imposto estimado sobre o resultado do ano, repartido por 12 meses iguais.
+	measure 'IRC estimado' =
+			IF ( [_Empresa inteira], CALCULATE ( SUM ( Despesas[valor] ), KEEPFILTERS ( 'Tipo de despesa'[grupo_despesa] = "Imposto" ) ) )
+		formatString: #,0 €;-#,0 €;0 €
+		displayFolder: Financeiros
+
+	/// Resultado operacional menos IRC estimado. Só para a empresa inteira.
+	measure 'Lucro líquido' =
+			IF ( [_Empresa inteira], [Resultado operacional] - [IRC estimado] )
+		formatString: #,0 €;-#,0 €;0 €
+		displayFolder: Financeiros
+
+	/// Lucro líquido a dividir pela receita líquida.
+	measure 'Margem líquida %' =
+			DIVIDE ( [Lucro líquido], [Receita líquida] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Financeiros
+
+	/// Lucro líquido a dividir por todos os custos. Usa-se no lugar do ROI clássico, porque não há dados do capital investido.
+	measure 'Retorno sobre custos %' =
+			IF ( [_Empresa inteira], DIVIDE ( [Lucro líquido], [Custo das vendas] + [Despesas operacionais] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Financeiros
+
+	/// Lucro bruto menos despesas diretas. É a forma mais justa de comparar lojas.
+	measure 'Resultado direto' =
+			IF ( [_Despesas aplicam-se], [Lucro bruto] - [Despesas diretas] )
+		formatString: #,0 €;-#,0 €;0 €
+		displayFolder: Financeiros
+
+	/// Custos centrais e campanhas, repartidos pelos locais segundo a receita. É um critério, não um custo medido.
+	measure 'Custos repartidos' =
+			IF (
+			    [_Despesas aplicam-se],
+			    CALCULATE ( [Custos centrais] + [Investimento em campanhas], REMOVEFILTERS ( Local ) )
+			        * DIVIDE ( [Receita líquida], CALCULATE ( [Receita líquida], REMOVEFILTERS ( Local ) ) )
+			)
+		formatString: #,0 €;-#,0 €;0 €
+		displayFolder: Financeiros
+
+	/// Resultado direto menos a parte dos custos centrais e das campanhas.
+	measure 'Resultado após repartição' =
+			IF ( [_Despesas aplicam-se], [Resultado direto] - [Custos repartidos] )
+		formatString: #,0 €;-#,0 €;0 €
+		displayFolder: Financeiros
+
+	/// Receita líquida no mesmo período do ano anterior.
+	measure 'Receita ano anterior' =
+			IF ( [_Tem ano anterior], CALCULATE ( [Receita líquida], SAMEPERIODLASTYEAR ( Data[data] ) ) )
+		formatString: #,0 €;-#,0 €;0 €
+		displayFolder: Comparações
+
+	/// Variação da receita face ao mesmo período do ano anterior.
+	measure 'Crescimento receita %' =
+			IF ( [_Tem ano anterior], DIVIDE ( [Receita líquida] - [Receita ano anterior], [Receita ano anterior] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Comparações
+
+	/// Lucro líquido no mesmo período do ano anterior.
+	measure 'Lucro líquido ano anterior' =
+			IF ( [_Tem ano anterior], CALCULATE ( [Lucro líquido], SAMEPERIODLASTYEAR ( Data[data] ) ) )
+		formatString: #,0 €;-#,0 €;0 €
+		displayFolder: Comparações
+
+	/// Variação do lucro líquido face ao mesmo período do ano anterior.
+	measure 'Variação lucro líquido %' =
+			IF ( [_Tem ano anterior], DIVIDE ( [Lucro líquido] - [Lucro líquido ano anterior], ABS ( [Lucro líquido ano anterior] ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Comparações
+
+	/// Diferença da margem bruta face ao ano anterior, em pontos percentuais.
+	measure 'Variação margem bruta pp' =
+			IF ( [_Tem ano anterior], 100 * ( [Margem bruta %] - CALCULATE ( [Margem bruta %], SAMEPERIODLASTYEAR ( Data[data] ) ) ) )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Comparações
+
+	/// Só com um mês escolhido.
+	measure 'Crescimento vs mês anterior %' =
+			VAR anterior = CALCULATE ( [Receita líquida], DATEADD ( Data[data], -1, MONTH ) )
+			RETURN IF ( HASONEVALUE ( Data[num_ano_mes] ), DIVIDE ( [Receita líquida] - anterior, anterior ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Comparações
+
+	/// Unidades vendidas, antes de devoluções.
+	measure 'Unidades vendidas' =
+			SUM ( Vendas[quantidade] )
+		formatString: #,0
+		displayFolder: Comerciais
+
+	/// Número de vendas diferentes. Conta vendas e não linhas.
+	measure Encomendas =
+			DISTINCTCOUNT ( Vendas[id_venda] )
+		formatString: #,0
+		displayFolder: Comerciais
+
+	/// Receita líquida a dividir pelo número de encomendas.
+	measure 'Ticket médio' =
+			DIVIDE ( [Receita líquida], [Encomendas] )
+		formatString: #,0.00 €;-#,0.00 €;0.00 €
+		displayFolder: Comerciais
+
+	/// Descontos a dividir pelo valor antes de descontos.
+	measure 'Desconto médio %' =
+			DIVIDE ( SUM ( Vendas[valor_desconto] ), SUM ( Vendas[valor_bruto] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Comerciais
+
+	/// Valor devolvido no período a dividir pelas vendas do período.
+	measure 'Taxa de devolução %' =
+			DIVIDE ( SUM ( 'Devoluções'[valor_devolvido] ), SUM ( Vendas[valor_liquido] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Comerciais
+
+	/// Clientes identificados com pelo menos uma compra.
+	measure 'Clientes ativos' =
+			CALCULATE ( DISTINCTCOUNT ( Vendas[id_cliente] ), KEEPFILTERS ( Vendas[id_cliente] <> 0 ) )
+		formatString: #,0
+		displayFolder: Clientes
+
+	/// Encomendas de clientes identificados.
+	measure 'Encomendas identificadas' =
+			CALCULATE ( [Encomendas], KEEPFILTERS ( Vendas[id_cliente] <> 0 ) )
+		formatString: #,0
+		displayFolder: Clientes
+
+	/// Encomendas por cliente identificado.
+	measure Frequência =
+			DIVIDE ( [Encomendas identificadas], [Clientes ativos] )
+		formatString: #,0.00
+		displayFolder: Clientes
+
+	/// Primeira compra de quem se registou a partir de 2023.
+	measure 'Novos clientes' =
+			IF (
+			    [_Campanhas aplicam-se] && NOT ISCROSSFILTERED ( Canal[id_canal] ) && NOT ISCROSSFILTERED ( Campanha[id_campanha] ),
+			    CALCULATE ( COUNTROWS ( Cliente ), TREATAS ( VALUES ( Data[data] ), Cliente[data_aquisicao] ) )
+			)
+		formatString: #,0
+		displayFolder: Clientes
+
+	/// Dos clientes que compraram no ano anterior, quantos voltaram a comprar neste.
+	measure 'Retenção %' =
+			IF (
+			    [_Ano completo],
+			    VAR atuais = CALCULATETABLE ( VALUES ( Vendas[id_cliente] ), KEEPFILTERS ( Vendas[id_cliente] <> 0 ) )
+			    VAR anteriores =
+			        CALCULATETABLE ( VALUES ( Vendas[id_cliente] ), KEEPFILTERS ( Vendas[id_cliente] <> 0 ), SAMEPERIODLASTYEAR ( Data[data] ) )
+			    RETURN DIVIDE ( COUNTROWS ( INTERSECT ( anteriores, atuais ) ), COUNTROWS ( anteriores ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Clientes
+
+	/// Lucro bruto anual por cliente a dividir por (1 - retenção). Estimativa: supõe retenção e margem constantes e não desconta o valor do dinheiro no tempo.
+	measure 'CLV estimado' =
+			IF (
+			    [_Ano completo],
+			    VAR lucro = CALCULATE ( [Lucro bruto], KEEPFILTERS ( Cliente[id_cliente] <> 0 ) )
+			    RETURN DIVIDE ( DIVIDE ( lucro, [Clientes ativos] ), 1 - [Retenção %] )
+			)
+		formatString: #,0.00 €;-#,0.00 €;0.00 €
+		displayFolder: Clientes
+
+	/// Média do valor do stock no fim de cada mês, ao custo.
+	measure 'Stock médio' =
+			IF ( [_Stock aplica-se], AVERAGEX ( VALUES ( Data[num_ano_mes] ), CALCULATE ( SUM ( 'Stock mensal'[valor_stock] ) ) ) )
+		formatString: #,0 €;-#,0 €;0 €
+		displayFolder: Operações
+
+	/// Número de meses do período, para passar a rotação a valores anuais.
+	measure '_Meses com stock' =
+			COUNTROWS ( FILTER ( VALUES ( Data[num_ano_mes] ), NOT ISBLANK ( CALCULATE ( SUM ( 'Stock mensal'[valor_stock] ) ) ) ) )
+		isHidden
+		displayFolder: _Auxiliares
+
+	/// Quantas vezes por ano o stock se renova. Custo das vendas a dividir pelo stock médio, em valor anual.
+	measure 'Rotação de stock' =
+			DIVIDE ( [Custo das vendas], [Stock médio] ) * DIVIDE ( 12, [_Meses com stock] )
+		formatString: #,0.00
+		displayFolder: Operações
+
+	/// Quantos dias de vendas o stock aguenta.
+	measure 'Cobertura dias' =
+			DIVIDE ( 365, [Rotação de stock] )
+		formatString: #,0.00
+		displayFolder: Operações
+
+	/// Lucro bruto anual por cada euro parado em stock.
+	measure GMROI =
+			DIVIDE ( [Lucro bruto], [Stock médio] ) * DIVIDE ( 12, [_Meses com stock] )
+		formatString: #,0.00
+		displayFolder: Operações
+
+	/// Dias em que um produto acabou o dia sem stock, a dividir pelos dias observados.
+	measure 'Taxa de rutura %' =
+			IF ( [_Stock aplica-se], DIVIDE ( SUM ( 'Stock mensal'[dias_rutura] ), SUM ( 'Stock mensal'[dias_observados] ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Operações
+
+	/// Dias entre encomendar e receber. Só encomendas já entregues.
+	measure 'Prazo médio de entrega' =
+			IF ( [_Stock aplica-se], AVERAGE ( 'Receções'[prazo_real_dias] ) )
+		formatString: #,0.00
+		displayFolder: Operações
+
+	/// Entregas até à data prevista, a dividir pelas entregas feitas.
+	measure 'Entregas a tempo %' =
+			IF ( [_Stock aplica-se], DIVIDE ( SUM ( 'Receções'[a_tempo] ), SUM ( 'Receções'[entregue] ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Operações
+
+	/// Vendas com desconto de campanha, antes de devoluções. É atribuição, não prova de que a campanha causou a venda.
+	measure 'Receita atribuída' =
+			CALCULATE ( SUM ( Vendas[valor_liquido] ), KEEPFILTERS ( Campanha[id_campanha] <> 0 ) )
+		formatString: #,0 €;-#,0 €;0 €
+		displayFolder: Marketing
+
+	/// Lucro bruto das vendas com desconto de campanha, antes de devoluções.
+	measure 'Lucro bruto atribuído' =
+			CALCULATE ( SUM ( Vendas[valor_liquido] ) - SUM ( Vendas[custo_total] ), KEEPFILTERS ( Campanha[id_campanha] <> 0 ) )
+		formatString: #,0 €;-#,0 €;0 €
+		displayFolder: Marketing
+
+	/// Receita atribuída por cada euro investido.
+	measure ROAS =
+			DIVIDE ( [Receita atribuída], [Investimento em campanhas] )
+		formatString: #,0.00
+		displayFolder: Marketing
+
+	/// Lucro bruto atribuído menos investimento, a dividir pelo investimento.
+	measure 'ROI campanhas %' =
+			IF ( [_Campanhas aplicam-se], DIVIDE ( [Lucro bruto atribuído] - [Investimento em campanhas], [Investimento em campanhas] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Marketing
+
+	/// Todo o investimento em campanhas a dividir pelos novos clientes. É um limite superior: as campanhas também servem clientes antigos.
+	measure 'Custo de aquisição' =
+			DIVIDE ( [Investimento em campanhas], [Novos clientes] )
+		formatString: #,0.00 €;-#,0.00 €;0.00 €
+		displayFolder: Marketing
+
+	/// Objetivo de receita. Existe por mês, local e categoria.
+	measure 'Receita orçada' =
+			IF (
+			    [_Stock aplica-se] && NOT ISFILTERED ( Produto ),
+			    SUM ( 'Orçamento'[receita_orcada] )
+			)
+		formatString: #,0 €;-#,0 €;0 €
+		displayFolder: Gestão
+
+	/// Receita líquida menos receita orçada.
+	measure 'Desvio orçamental' =
+			IF ( NOT ISBLANK ( [Receita orçada] ), [Receita líquida] - [Receita orçada] )
+		formatString: #,0 €;-#,0 €;0 €
+		displayFolder: Gestão
+
+	/// Desvio a dividir pela receita orçada.
+	measure 'Desvio orçamental %' =
+			DIVIDE ( [Desvio orçamental], [Receita orçada] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Gestão
+
+	/// Receita líquida a dividir pela receita orçada.
+	measure 'Cumprimento do objetivo %' =
+			IF ( NOT ISBLANK ( [Receita orçada] ), DIVIDE ( [Receita líquida], [Receita orçada] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Gestão
+
+	/// Último dia com vendas carregadas.
+	measure 'Dados até' =
+			CALCULATE ( MAX ( Vendas[data] ), REMOVEFILTERS () )
+		formatString: dd/mm/yyyy
+		displayFolder: Gestão
+
+	column vazio
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: vazio
+
+	partition Medidas = m
+		mode: import
+		source = #table(type table [vazio = text], {})

@@ -1,0 +1,25 @@
+model Model
+	culture: pt-PT
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-PT
+
+	annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Medidas
+ref table Data
+ref table Categoria
+ref table Produto
+ref table Cliente
+ref table Local
+ref table Canal
+ref table Fornecedor
+ref table Campanha
+ref table Colaborador
+ref table 'Tipo de despesa'
+ref table Vendas
+ref table Devoluções
+ref table 'Stock mensal'
+ref table Receções
+ref table Despesas
+ref table Orçamento
+ref table 'Custos de campanha'

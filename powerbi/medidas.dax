@@ -1,0 +1,270 @@
+// Medidas DAX do projeto. Este ficheiro é a origem: src/modelo_pbi.py lê-o e
+// escreve-as no modelo do Power BI.
+//
+// Formato de cada bloco:
+//   # Nome da medida | pasta | formato
+//   // descrição (aparece no Power BI)
+//   expressão DAX
+//
+// Regra geral: quando um filtro não faz sentido para um KPI, a medida fica
+// vazia. Por exemplo, não há despesas por produto. É melhor não mostrar nada
+// do que mostrar o total da empresa como se fosse do produto.
+
+# _Despesas aplicam-se | _Auxiliares | oculto
+// Falso quando há filtros que as despesas não conhecem (produto, canal, cliente, campanha, colaborador).
+NOT (
+    ISCROSSFILTERED ( Produto[id_produto] ) || ISCROSSFILTERED ( Canal[id_canal] )
+        || ISCROSSFILTERED ( Cliente[id_cliente] ) || ISCROSSFILTERED ( Campanha[id_campanha] )
+        || ISCROSSFILTERED ( Colaborador[id_colaborador] )
+)
+
+# _Empresa inteira | _Auxiliares | oculto
+// Verdadeiro quando nem o local está filtrado. Só aí há custos centrais e IRC.
+[_Despesas aplicam-se] && NOT ISCROSSFILTERED ( Local[id_local] )
+
+# _Campanhas aplicam-se | _Auxiliares | oculto
+// O custo das campanhas existe por canal e campanha, não por local nem por produto.
+NOT (
+    ISCROSSFILTERED ( Produto[id_produto] ) || ISCROSSFILTERED ( Local[id_local] )
+        || ISCROSSFILTERED ( Cliente[id_cliente] ) || ISCROSSFILTERED ( Colaborador[id_colaborador] )
+)
+
+# _Stock aplica-se | _Auxiliares | oculto
+// O stock existe por produto e local, não por canal, cliente, campanha ou colaborador.
+NOT (
+    ISCROSSFILTERED ( Canal[id_canal] ) || ISCROSSFILTERED ( Cliente[id_cliente] )
+        || ISCROSSFILTERED ( Campanha[id_campanha] ) || ISCROSSFILTERED ( Colaborador[id_colaborador] )
+)
+
+# _Tem ano anterior | _Auxiliares | oculto
+// Falso se o período incluir 2023, que não tem ano anterior nos dados.
+MIN ( Data[data] ) >= DATE ( 2024, 1, 1 )
+
+# _Ano completo | _Auxiliares | oculto
+// Retenção e CLV só fazem sentido com um único ano inteiro.
+HASONEVALUE ( Data[ano] ) && COUNTROWS ( Data ) >= 365 && [_Tem ano anterior]
+
+# Receita líquida | Financeiros | euro
+// Vendas depois de descontos, menos devoluções. Sem IVA.
+SUM ( Vendas[valor_liquido] ) - SUM ( 'Devoluções'[valor_devolvido] )
+
+# Custo das vendas | Financeiros | euro
+// Custo das mercadorias vendidas, menos o das devolvidas.
+SUM ( Vendas[custo_total] ) - SUM ( 'Devoluções'[custo_devolvido] )
+
+# Lucro bruto | Financeiros | euro
+// Receita líquida menos custo das vendas.
+[Receita líquida] - [Custo das vendas]
+
+# Margem bruta % | Financeiros | pct
+// Lucro bruto a dividir pela receita líquida.
+DIVIDE ( [Lucro bruto], [Receita líquida] )
+
+# Despesas diretas | Financeiros | euro
+// Rendas, pessoal, energia e logística do próprio local.
+IF ( [_Despesas aplicam-se], CALCULATE ( SUM ( Despesas[valor] ), KEEPFILTERS ( 'Tipo de despesa'[grupo_despesa] = "Direta" ) ) )
+
+# Custos centrais | Financeiros | euro
+// Administração e sistemas de informação. Pertencem à sede.
+IF ( [_Despesas aplicam-se], CALCULATE ( SUM ( Despesas[valor] ), KEEPFILTERS ( 'Tipo de despesa'[grupo_despesa] = "Central" ) ) )
+
+# Investimento em campanhas | Marketing | euro
+// Dinheiro gasto em campanhas.
+IF ( [_Campanhas aplicam-se], SUM ( 'Custos de campanha'[custo] ) )
+
+# Despesas operacionais | Financeiros | euro
+// Diretas, centrais e campanhas. Só para a empresa inteira.
+IF ( [_Empresa inteira], [Despesas diretas] + [Custos centrais] + [Investimento em campanhas] )
+
+# Resultado operacional | Financeiros | euro
+// Lucro bruto menos despesas operacionais. Só para a empresa inteira.
+IF ( [_Empresa inteira], [Lucro bruto] - [Despesas operacionais] )
+
+# IRC estimado | Financeiros | euro
+// Imposto estimado sobre o resultado do ano, repartido por 12 meses iguais.
+IF ( [_Empresa inteira], CALCULATE ( SUM ( Despesas[valor] ), KEEPFILTERS ( 'Tipo de despesa'[grupo_despesa] = "Imposto" ) ) )
+
+# Lucro líquido | Financeiros | euro
+// Resultado operacional menos IRC estimado. Só para a empresa inteira.
+IF ( [_Empresa inteira], [Resultado operacional] - [IRC estimado] )
+
+# Margem líquida % | Financeiros | pct
+// Lucro líquido a dividir pela receita líquida.
+DIVIDE ( [Lucro líquido], [Receita líquida] )
+
+# Retorno sobre custos % | Financeiros | pct
+// Lucro líquido a dividir por todos os custos. Usa-se no lugar do ROI clássico, porque não há dados do capital investido.
+IF ( [_Empresa inteira], DIVIDE ( [Lucro líquido], [Custo das vendas] + [Despesas operacionais] ) )
+
+# Resultado direto | Financeiros | euro
+// Lucro bruto menos despesas diretas. É a forma mais justa de comparar lojas.
+IF ( [_Despesas aplicam-se], [Lucro bruto] - [Despesas diretas] )
+
+# Custos repartidos | Financeiros | euro
+// Custos centrais e campanhas, repartidos pelos locais segundo a receita. É um critério, não um custo medido.
+IF (
+    [_Despesas aplicam-se],
+    CALCULATE ( [Custos centrais] + [Investimento em campanhas], REMOVEFILTERS ( Local ) )
+        * DIVIDE ( [Receita líquida], CALCULATE ( [Receita líquida], REMOVEFILTERS ( Local ) ) )
+)
+
+# Resultado após repartição | Financeiros | euro
+// Resultado direto menos a parte dos custos centrais e das campanhas.
+IF ( [_Despesas aplicam-se], [Resultado direto] - [Custos repartidos] )
+
+# Receita ano anterior | Comparações | euro
+// Receita líquida no mesmo período do ano anterior.
+IF ( [_Tem ano anterior], CALCULATE ( [Receita líquida], SAMEPERIODLASTYEAR ( Data[data] ) ) )
+
+# Crescimento receita % | Comparações | pct
+// Variação da receita face ao mesmo período do ano anterior.
+IF ( [_Tem ano anterior], DIVIDE ( [Receita líquida] - [Receita ano anterior], [Receita ano anterior] ) )
+
+# Lucro líquido ano anterior | Comparações | euro
+// Lucro líquido no mesmo período do ano anterior.
+IF ( [_Tem ano anterior], CALCULATE ( [Lucro líquido], SAMEPERIODLASTYEAR ( Data[data] ) ) )
+
+# Variação lucro líquido % | Comparações | pct
+// Variação do lucro líquido face ao mesmo período do ano anterior.
+IF ( [_Tem ano anterior], DIVIDE ( [Lucro líquido] - [Lucro líquido ano anterior], ABS ( [Lucro líquido ano anterior] ) ) )
+
+# Variação margem bruta pp | Comparações | pp
+// Diferença da margem bruta face ao ano anterior, em pontos percentuais.
+IF ( [_Tem ano anterior], 100 * ( [Margem bruta %] - CALCULATE ( [Margem bruta %], SAMEPERIODLASTYEAR ( Data[data] ) ) ) )
+
+# Crescimento vs mês anterior % | Comparações | pct
+// Só com um mês escolhido.
+VAR anterior = CALCULATE ( [Receita líquida], DATEADD ( Data[data], -1, MONTH ) )
+RETURN IF ( HASONEVALUE ( Data[num_ano_mes] ), DIVIDE ( [Receita líquida] - anterior, anterior ) )
+
+# Unidades vendidas | Comerciais | inteiro
+// Unidades vendidas, antes de devoluções.
+SUM ( Vendas[quantidade] )
+
+# Encomendas | Comerciais | inteiro
+// Número de vendas diferentes. Conta vendas e não linhas.
+DISTINCTCOUNT ( Vendas[id_venda] )
+
+# Ticket médio | Comerciais | euro2
+// Receita líquida a dividir pelo número de encomendas.
+DIVIDE ( [Receita líquida], [Encomendas] )
+
+# Desconto médio % | Comerciais | pct
+// Descontos a dividir pelo valor antes de descontos.
+DIVIDE ( SUM ( Vendas[valor_desconto] ), SUM ( Vendas[valor_bruto] ) )
+
+# Taxa de devolução % | Comerciais | pct
+// Valor devolvido no período a dividir pelas vendas do período.
+DIVIDE ( SUM ( 'Devoluções'[valor_devolvido] ), SUM ( Vendas[valor_liquido] ) )
+
+# Clientes ativos | Clientes | inteiro
+// Clientes identificados com pelo menos uma compra.
+CALCULATE ( DISTINCTCOUNT ( Vendas[id_cliente] ), KEEPFILTERS ( Vendas[id_cliente] <> 0 ) )
+
+# Encomendas identificadas | Clientes | inteiro
+// Encomendas de clientes identificados.
+CALCULATE ( [Encomendas], KEEPFILTERS ( Vendas[id_cliente] <> 0 ) )
+
+# Frequência | Clientes | decimal
+// Encomendas por cliente identificado.
+DIVIDE ( [Encomendas identificadas], [Clientes ativos] )
+
+# Novos clientes | Clientes | inteiro
+// Primeira compra de quem se registou a partir de 2023.
+IF (
+    [_Campanhas aplicam-se] && NOT ISCROSSFILTERED ( Canal[id_canal] ) && NOT ISCROSSFILTERED ( Campanha[id_campanha] ),
+    CALCULATE ( COUNTROWS ( Cliente ), TREATAS ( VALUES ( Data[data] ), Cliente[data_aquisicao] ) )
+)
+
+# Retenção % | Clientes | pct
+// Dos clientes que compraram no ano anterior, quantos voltaram a comprar neste.
+IF (
+    [_Ano completo],
+    VAR atuais = CALCULATETABLE ( VALUES ( Vendas[id_cliente] ), KEEPFILTERS ( Vendas[id_cliente] <> 0 ) )
+    VAR anteriores =
+        CALCULATETABLE ( VALUES ( Vendas[id_cliente] ), KEEPFILTERS ( Vendas[id_cliente] <> 0 ), SAMEPERIODLASTYEAR ( Data[data] ) )
+    RETURN DIVIDE ( COUNTROWS ( INTERSECT ( anteriores, atuais ) ), COUNTROWS ( anteriores ) )
+)
+
+# CLV estimado | Clientes | euro2
+// Lucro bruto anual por cliente a dividir por (1 - retenção). Estimativa: supõe retenção e margem constantes e não desconta o valor do dinheiro no tempo.
+IF (
+    [_Ano completo],
+    VAR lucro = CALCULATE ( [Lucro bruto], KEEPFILTERS ( Cliente[id_cliente] <> 0 ) )
+    RETURN DIVIDE ( DIVIDE ( lucro, [Clientes ativos] ), 1 - [Retenção %] )
+)
+
+# Stock médio | Operações | euro
+// Média do valor do stock no fim de cada mês, ao custo.
+IF ( [_Stock aplica-se], AVERAGEX ( VALUES ( Data[num_ano_mes] ), CALCULATE ( SUM ( 'Stock mensal'[valor_stock] ) ) ) )
+
+# _Meses com stock | _Auxiliares | oculto
+// Número de meses do período, para passar a rotação a valores anuais.
+COUNTROWS ( FILTER ( VALUES ( Data[num_ano_mes] ), NOT ISBLANK ( CALCULATE ( SUM ( 'Stock mensal'[valor_stock] ) ) ) ) )
+
+# Rotação de stock | Operações | decimal
+// Quantas vezes por ano o stock se renova. Custo das vendas a dividir pelo stock médio, em valor anual.
+DIVIDE ( [Custo das vendas], [Stock médio] ) * DIVIDE ( 12, [_Meses com stock] )
+
+# Cobertura dias | Operações | decimal
+// Quantos dias de vendas o stock aguenta.
+DIVIDE ( 365, [Rotação de stock] )
+
+# GMROI | Operações | decimal
+// Lucro bruto anual por cada euro parado em stock.
+DIVIDE ( [Lucro bruto], [Stock médio] ) * DIVIDE ( 12, [_Meses com stock] )
+
+# Taxa de rutura % | Operações | pct
+// Dias em que um produto acabou o dia sem stock, a dividir pelos dias observados.
+IF ( [_Stock aplica-se], DIVIDE ( SUM ( 'Stock mensal'[dias_rutura] ), SUM ( 'Stock mensal'[dias_observados] ) ) )
+
+# Prazo médio de entrega | Operações | decimal
+// Dias entre encomendar e receber. Só encomendas já entregues.
+IF ( [_Stock aplica-se], AVERAGE ( 'Receções'[prazo_real_dias] ) )
+
+# Entregas a tempo % | Operações | pct
+// Entregas até à data prevista, a dividir pelas entregas feitas.
+IF ( [_Stock aplica-se], DIVIDE ( SUM ( 'Receções'[a_tempo] ), SUM ( 'Receções'[entregue] ) ) )
+
+# Receita atribuída | Marketing | euro
+// Vendas com desconto de campanha, antes de devoluções. É atribuição, não prova de que a campanha causou a venda.
+CALCULATE ( SUM ( Vendas[valor_liquido] ), KEEPFILTERS ( Campanha[id_campanha] <> 0 ) )
+
+# Lucro bruto atribuído | Marketing | euro
+// Lucro bruto das vendas com desconto de campanha, antes de devoluções.
+CALCULATE ( SUM ( Vendas[valor_liquido] ) - SUM ( Vendas[custo_total] ), KEEPFILTERS ( Campanha[id_campanha] <> 0 ) )
+
+# ROAS | Marketing | decimal
+// Receita atribuída por cada euro investido.
+DIVIDE ( [Receita atribuída], [Investimento em campanhas] )
+
+# ROI campanhas % | Marketing | pct
+// Lucro bruto atribuído menos investimento, a dividir pelo investimento.
+IF ( [_Campanhas aplicam-se], DIVIDE ( [Lucro bruto atribuído] - [Investimento em campanhas], [Investimento em campanhas] ) )
+
+# Custo de aquisição | Marketing | euro2
+// Todo o investimento em campanhas a dividir pelos novos clientes. É um limite superior: as campanhas também servem clientes antigos.
+DIVIDE ( [Investimento em campanhas], [Novos clientes] )
+
+# Receita orçada | Gestão | euro
+// Objetivo de receita. Existe por mês, local e categoria.
+IF (
+    [_Stock aplica-se] && NOT ISFILTERED ( Produto ),
+    SUM ( 'Orçamento'[receita_orcada] )
+)
+
+# Desvio orçamental | Gestão | euro
+// Receita líquida menos receita orçada.
+IF ( NOT ISBLANK ( [Receita orçada] ), [Receita líquida] - [Receita orçada] )
+
+# Desvio orçamental % | Gestão | pct
+// Desvio a dividir pela receita orçada.
+DIVIDE ( [Desvio orçamental], [Receita orçada] )
+
+# Cumprimento do objetivo % | Gestão | pct
+// Receita líquida a dividir pela receita orçada.
+IF ( NOT ISBLANK ( [Receita orçada] ), DIVIDE ( [Receita líquida], [Receita orçada] ) )
+
+# Dados até | Gestão | data
+// Último dia com vendas carregadas.
+CALCULATE ( MAX ( Vendas[data] ), REMOVEFILTERS () )

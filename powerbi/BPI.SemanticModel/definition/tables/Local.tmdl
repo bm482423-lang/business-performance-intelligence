@@ -1,0 +1,42 @@
+table Local
+
+	column id_local
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_local
+
+	column local
+		dataType: string
+		summarizeBy: none
+		sourceColumn: local
+
+	column tipo_local
+		dataType: string
+		summarizeBy: none
+		sourceColumn: tipo_local
+
+	column cidade
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cidade
+
+	column regiao
+		dataType: string
+		summarizeBy: none
+		sourceColumn: regiao
+
+	column area_m2
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: area_m2
+
+	partition Local = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database(Servidor, BaseDados, [CreateNavigationProperties = false]),
+				    Tabela = Fonte{[Schema = "mart", Item = "dim_local"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_local", Int64.Type}, {"local", type text}, {"tipo_local", type text}, {"cidade", type text}, {"regiao", type text}, {"area_m2", Int64.Type}})
+				in
+				    Tipos

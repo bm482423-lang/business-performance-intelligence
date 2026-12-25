@@ -1,0 +1,42 @@
+table Despesas
+
+	column data
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: data
+
+	column id_local
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_local
+
+	column id_tipo_despesa
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_tipo_despesa
+
+	column valor
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: valor
+
+	column valor_orcado
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: valor_orcado
+
+	partition Despesas = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database(Servidor, BaseDados, [CreateNavigationProperties = false]),
+				    Tabela = Fonte{[Schema = "mart", Item = "fct_despesas"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"data", type date}, {"id_local", Int64.Type}, {"id_tipo_despesa", Int64.Type}, {"valor", Currency.Type}, {"valor_orcado", Currency.Type}})
+				in
+				    Tipos

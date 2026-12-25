@@ -51,3 +51,15 @@ A base de dados completa ocupa 215 MB. O gerador chegou a usar 631 MB de memóri
 A palavra-passe do utilizador `bpi` está nesse ficheiro, em texto simples e fora do projeto. Não o copiar para o repositório.
 
 O PostgreSQL ficou com as definições de origem. O plano previa arranque manual e menos ligações; isso está por fazer e só é preciso se faltar memória com o Power BI.
+
+## Estrela e modelo do Power BI
+
+Depois de carregar os dados, com o Power BI fechado:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.modelar
+.\.venv\Scripts\python.exe -m src.modelo_pbi
+powershell -ExecutionPolicy Bypass -File .\tests\validar_modelo.ps1
+```
+
+Criar a estrela com o conjunto completo demorou 116 segundos.

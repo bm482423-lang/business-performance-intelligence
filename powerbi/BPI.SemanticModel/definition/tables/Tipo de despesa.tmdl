@@ -1,0 +1,27 @@
+table 'Tipo de despesa'
+
+	column id_tipo_despesa
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_tipo_despesa
+
+	column tipo_despesa
+		dataType: string
+		summarizeBy: none
+		sourceColumn: tipo_despesa
+
+	column grupo_despesa
+		dataType: string
+		summarizeBy: none
+		sourceColumn: grupo_despesa
+
+	partition 'Tipo de despesa' = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database(Servidor, BaseDados, [CreateNavigationProperties = false]),
+				    Tabela = Fonte{[Schema = "mart", Item = "dim_tipo_despesa"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_tipo_despesa", Int64.Type}, {"tipo_despesa", type text}, {"grupo_despesa", type text}})
+				in
+				    Tipos

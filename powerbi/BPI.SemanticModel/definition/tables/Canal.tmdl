@@ -1,0 +1,22 @@
+table Canal
+
+	column id_canal
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_canal
+
+	column canal
+		dataType: string
+		summarizeBy: none
+		sourceColumn: canal
+
+	partition Canal = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database(Servidor, BaseDados, [CreateNavigationProperties = false]),
+				    Tabela = Fonte{[Schema = "mart", Item = "dim_canal"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_canal", Int64.Type}, {"canal", type text}})
+				in
+				    Tipos

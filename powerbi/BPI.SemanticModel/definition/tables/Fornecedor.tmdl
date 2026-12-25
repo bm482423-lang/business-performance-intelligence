@@ -1,0 +1,32 @@
+table Fornecedor
+
+	column id_fornecedor
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_fornecedor
+
+	column fornecedor
+		dataType: string
+		summarizeBy: none
+		sourceColumn: fornecedor
+
+	column pais
+		dataType: string
+		summarizeBy: none
+		sourceColumn: pais
+
+	column prazo_acordado_dias
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: prazo_acordado_dias
+
+	partition Fornecedor = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database(Servidor, BaseDados, [CreateNavigationProperties = false]),
+				    Tabela = Fonte{[Schema = "mart", Item = "dim_fornecedor"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_fornecedor", Int64.Type}, {"fornecedor", type text}, {"pais", type text}, {"prazo_acordado_dias", Int64.Type}})
+				in
+				    Tipos

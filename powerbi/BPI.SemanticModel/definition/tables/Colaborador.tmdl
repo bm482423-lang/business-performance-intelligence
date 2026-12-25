@@ -1,0 +1,27 @@
+table Colaborador
+
+	column id_colaborador
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_colaborador
+
+	column colaborador
+		dataType: string
+		summarizeBy: none
+		sourceColumn: colaborador
+
+	column funcao
+		dataType: string
+		summarizeBy: none
+		sourceColumn: funcao
+
+	partition Colaborador = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database(Servidor, BaseDados, [CreateNavigationProperties = false]),
+				    Tabela = Fonte{[Schema = "mart", Item = "dim_colaborador"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_colaborador", Int64.Type}, {"colaborador", type text}, {"funcao", type text}})
+				in
+				    Tipos

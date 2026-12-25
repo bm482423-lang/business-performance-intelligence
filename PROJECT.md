@@ -4,17 +4,17 @@ Ler este ficheiro primeiro, seja no Claude ou no Codex. Atualizar no fim de cada
 
 ## Onde ficámos
 
-- **Fase atual:** 3, SQL e modelo. A fase 2 terminou em 25/12/2026.
-- **Próximo passo:** criar o esquema `mart` (estrela) a partir do `core`. O conjunto completo está carregado. Comandos em `docs/INSTALACAO.md`.
+- **Fase atual:** 4, Power BI. A fase 3 terminou em 25/12/2026, exceto a conferência das medidas DAX, que precisa do Power BI ligado aos dados.
+- **Próximo passo:** o bruno abre `powerbi\BPI.pbip`, atualiza e guarda. Depois comparar as medidas com `evidencias/kpis_referencia.csv` e construir as sete páginas.
 - **Última atualização:** 25/12/2026.
 
 ## Estado
 
 | | |
 |---|---|
-| Feito e testado | Diagnóstico e instalações. Gerador, base de dados e regras de qualidade, nos dois tamanhos (17 testes, prova em `evidencias/`) |
-| Feito, por testar | Power BI Desktop instalado, falta ver se cabe no ecrã |
-| Pendente | Fases 3 a 6 |
+| Feito e testado | Fases 1 e 2. Estrela, vistas e KPIs de referência em SQL (31 testes no total). Power BI abre no ecrã de 1366 x 768 |
+| Feito, por testar | 57 medidas DAX: o formato do modelo é válido, os valores ainda não foram calculados |
+| Pendente | Sete páginas do Power BI. Fases 5 e 6 |
 
 ## Objetivo
 
@@ -41,4 +41,5 @@ Projeto de Business Intelligence para portefólio, para vagas de início de carr
 - [Fases](ROADMAP.md)
 - [Decisões](DECISOES.md)
 - [Instalação e carregamento](docs/INSTALACAO.md)
-- Lições: [fase 1](docs/aprendizagem/fase-1.md), [fase 2](docs/aprendizagem/fase-2.md)
+- [Dicionário de KPIs](docs/KPIS.md)
+- Lições: [fase 1](docs/aprendizagem/fase-1.md), [fase 2](docs/aprendizagem/fase-2.md), [fase 3](docs/aprendizagem/fase-3.md)

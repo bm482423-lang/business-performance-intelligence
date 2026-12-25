@@ -1,0 +1,42 @@
+table Orçamento
+
+	column data
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: data
+
+	column id_local
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_local
+
+	column id_categoria
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_categoria
+
+	column receita_orcada
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: receita_orcada
+
+	column lucro_bruto_orcado
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: lucro_bruto_orcado
+
+	partition Orçamento = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database(Servidor, BaseDados, [CreateNavigationProperties = false]),
+				    Tabela = Fonte{[Schema = "mart", Item = "fct_orcamento"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"data", type date}, {"id_local", Int64.Type}, {"id_categoria", Int64.Type}, {"receita_orcada", Currency.Type}, {"lucro_bruto_orcado", Currency.Type}})
+				in
+				    Tipos

@@ -1,0 +1,44 @@
+table Campanha
+
+	column id_campanha
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_campanha
+
+	column campanha
+		dataType: string
+		summarizeBy: none
+		sourceColumn: campanha
+
+	column tipo_campanha
+		dataType: string
+		summarizeBy: none
+		sourceColumn: tipo_campanha
+
+	column data_inicio
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: data_inicio
+
+	column data_fim
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: data_fim
+
+	column desconto_pct
+		dataType: decimal
+		summarizeBy: none
+		sourceColumn: desconto_pct
+
+	partition Campanha = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database(Servidor, BaseDados, [CreateNavigationProperties = false]),
+				    Tabela = Fonte{[Schema = "mart", Item = "dim_campanha"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_campanha", Int64.Type}, {"campanha", type text}, {"tipo_campanha", type text}, {"data_inicio", type date}, {"data_fim", type date}, {"desconto_pct", Currency.Type}})
+				in
+				    Tipos

@@ -1,0 +1,54 @@
+table 'Stock mensal'
+
+	column data
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: data
+
+	column id_local
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_local
+
+	column id_produto
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_produto
+
+	column quantidade_final
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: quantidade_final
+
+	column valor_stock
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: valor_stock
+
+	column dias_rutura
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: dias_rutura
+
+	column dias_observados
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: dias_observados
+
+	partition 'Stock mensal' = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database(Servidor, BaseDados, [CreateNavigationProperties = false]),
+				    Tabela = Fonte{[Schema = "mart", Item = "fct_stock_mensal"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"data", type date}, {"id_local", Int64.Type}, {"id_produto", Int64.Type}, {"quantidade_final", Int64.Type}, {"valor_stock", Currency.Type}, {"dias_rutura", Int64.Type}, {"dias_observados", Int64.Type}})
+				in
+				    Tipos

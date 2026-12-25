@@ -1,0 +1,6 @@
+﻿Fase 3, conjunto completo, 2026-12-25 21:13
+
+...............................                                          [100%]
+31 passed in 56.81s
+Modelo valido: 18 tabelas, 29 relacoes, 57 medidas
+As medidas DAX ainda nao foram calculadas no Power BI.

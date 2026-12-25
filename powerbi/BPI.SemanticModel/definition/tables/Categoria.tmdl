@@ -1,0 +1,27 @@
+table Categoria
+
+	column id_categoria
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_categoria
+
+	column categoria
+		dataType: string
+		summarizeBy: none
+		sourceColumn: categoria
+
+	column departamento
+		dataType: string
+		summarizeBy: none
+		sourceColumn: departamento
+
+	partition Categoria = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database(Servidor, BaseDados, [CreateNavigationProperties = false]),
+				    Tabela = Fonte{[Schema = "mart", Item = "dim_categoria"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_categoria", Int64.Type}, {"categoria", type text}, {"departamento", type text}})
+				in
+				    Tipos

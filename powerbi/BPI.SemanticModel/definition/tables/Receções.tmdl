@@ -1,0 +1,84 @@
+table Receções
+
+	column id_encomenda
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_encomenda
+
+	column data
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: data
+
+	column id_fornecedor
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_fornecedor
+
+	column id_local
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_local
+
+	column id_produto
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_produto
+
+	column entregue
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: entregue
+
+	column a_tempo
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: a_tempo
+
+	column prazo_real_dias
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: prazo_real_dias
+
+	column prazo_previsto_dias
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: prazo_previsto_dias
+
+	column quantidade_pedida
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: quantidade_pedida
+
+	column quantidade_recebida
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: quantidade_recebida
+
+	column valor_recebido
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: valor_recebido
+
+	partition Receções = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database(Servidor, BaseDados, [CreateNavigationProperties = false]),
+				    Tabela = Fonte{[Schema = "mart", Item = "fct_rececoes"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_encomenda", Int64.Type}, {"data", type date}, {"id_fornecedor", Int64.Type}, {"id_local", Int64.Type}, {"id_produto", Int64.Type}, {"entregue", Int64.Type}, {"a_tempo", Int64.Type}, {"prazo_real_dias", Int64.Type}, {"prazo_previsto_dias", Int64.Type}, {"quantidade_pedida", Int64.Type}, {"quantidade_recebida", Int64.Type}, {"valor_recebido", Currency.Type}})
+				in
+				    Tipos

@@ -1,0 +1,115 @@
+relationship dim_produto_id_categoria
+	fromColumn: Produto.id_categoria
+	toColumn: Categoria.id_categoria
+
+relationship fct_campanha_custos_data
+	fromColumn: 'Custos de campanha'.data
+	toColumn: Data.data
+
+relationship fct_campanha_custos_id_campanha
+	fromColumn: 'Custos de campanha'.id_campanha
+	toColumn: Campanha.id_campanha
+
+relationship fct_campanha_custos_id_canal
+	fromColumn: 'Custos de campanha'.id_canal
+	toColumn: Canal.id_canal
+
+relationship fct_despesas_data
+	fromColumn: Despesas.data
+	toColumn: Data.data
+
+relationship fct_despesas_id_local
+	fromColumn: Despesas.id_local
+	toColumn: Local.id_local
+
+relationship fct_despesas_id_tipo_despesa
+	fromColumn: Despesas.id_tipo_despesa
+	toColumn: 'Tipo de despesa'.id_tipo_despesa
+
+relationship fct_devolucoes_data
+	fromColumn: Devoluções.data
+	toColumn: Data.data
+
+relationship fct_devolucoes_id_canal
+	fromColumn: Devoluções.id_canal
+	toColumn: Canal.id_canal
+
+relationship fct_devolucoes_id_cliente
+	fromColumn: Devoluções.id_cliente
+	toColumn: Cliente.id_cliente
+
+relationship fct_devolucoes_id_local
+	fromColumn: Devoluções.id_local
+	toColumn: Local.id_local
+
+relationship fct_devolucoes_id_produto
+	fromColumn: Devoluções.id_produto
+	toColumn: Produto.id_produto
+
+relationship fct_orcamento_data
+	fromColumn: Orçamento.data
+	toColumn: Data.data
+
+relationship fct_orcamento_id_categoria
+	fromColumn: Orçamento.id_categoria
+	toColumn: Categoria.id_categoria
+
+relationship fct_orcamento_id_local
+	fromColumn: Orçamento.id_local
+	toColumn: Local.id_local
+
+relationship fct_rececoes_data
+	fromColumn: Receções.data
+	toColumn: Data.data
+
+relationship fct_rececoes_id_fornecedor
+	fromColumn: Receções.id_fornecedor
+	toColumn: Fornecedor.id_fornecedor
+
+relationship fct_rececoes_id_local
+	fromColumn: Receções.id_local
+	toColumn: Local.id_local
+
+relationship fct_rececoes_id_produto
+	fromColumn: Receções.id_produto
+	toColumn: Produto.id_produto
+
+relationship fct_stock_mensal_data
+	fromColumn: 'Stock mensal'.data
+	toColumn: Data.data
+
+relationship fct_stock_mensal_id_local
+	fromColumn: 'Stock mensal'.id_local
+	toColumn: Local.id_local
+
+relationship fct_stock_mensal_id_produto
+	fromColumn: 'Stock mensal'.id_produto
+	toColumn: Produto.id_produto
+
+relationship fct_vendas_data
+	fromColumn: Vendas.data
+	toColumn: Data.data
+
+relationship fct_vendas_id_campanha
+	fromColumn: Vendas.id_campanha
+	toColumn: Campanha.id_campanha
+
+relationship fct_vendas_id_canal
+	fromColumn: Vendas.id_canal
+	toColumn: Canal.id_canal
+
+relationship fct_vendas_id_cliente
+	fromColumn: Vendas.id_cliente
+	toColumn: Cliente.id_cliente
+
+relationship fct_vendas_id_colaborador
+	fromColumn: Vendas.id_colaborador
+	toColumn: Colaborador.id_colaborador
+
+relationship fct_vendas_id_local
+	fromColumn: Vendas.id_local
+	toColumn: Local.id_local
+
+relationship fct_vendas_id_produto
+	fromColumn: Vendas.id_produto
+	toColumn: Produto.id_produto

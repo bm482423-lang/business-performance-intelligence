@@ -1,0 +1,44 @@
+table Produto
+
+	column id_produto
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_produto
+
+	column produto
+		dataType: string
+		summarizeBy: none
+		sourceColumn: produto
+
+	column id_categoria
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_categoria
+
+	column fornecedor_habitual
+		dataType: string
+		summarizeBy: none
+		sourceColumn: fornecedor_habitual
+
+	column preco_tabela
+		dataType: decimal
+		summarizeBy: none
+		sourceColumn: preco_tabela
+
+	column data_lancamento
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: data_lancamento
+
+	partition Produto = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database(Servidor, BaseDados, [CreateNavigationProperties = false]),
+				    Tabela = Fonte{[Schema = "mart", Item = "dim_produto"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_produto", Int64.Type}, {"produto", type text}, {"id_categoria", Int64.Type}, {"fornecedor_habitual", type text}, {"preco_tabela", Currency.Type}, {"data_lancamento", type date}})
+				in
+				    Tipos

@@ -20,3 +20,7 @@ As decisões 1 a 12 foram aprovadas pelo bruno em 25/12/2026, com o plano. As se
 | 14 | Erros plantados são linhas a mais | Sabe-se o total exato esperado depois da limpeza | Estragar linhas certas |
 | 15 | Utilizador próprio `bpi` na base de dados | A palavra-passe do bruno nunca fica guardada | Usar o utilizador `postgres` |
 | 16 | Gerar 12 % de procura a mais | Parte perde-se por falta de stock; garante pelo menos 100 000 vendas | Número exato de vendas |
+| 17 | As medidas ficam vazias quando um filtro não se aplica | Evita mostrar o total da empresa como se fosse de um produto | Mostrar sempre um valor |
+| 18 | Retorno sobre custos em vez do ROI clássico | Não há dados do capital investido | Inventar um valor de capital |
+| 19 | Novo cliente = primeira compra de quem se registou desde 2023 | Quem já era cliente não conta como novo | Primeira compra nos dados |
+| 20 | O modelo do Power BI é gerado por `src/modelo_pbi.py` | As relações vêm das chaves da base de dados, sem cópias à mão | Criar relações no Power BI |

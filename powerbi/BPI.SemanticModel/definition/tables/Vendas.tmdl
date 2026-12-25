@@ -1,0 +1,95 @@
+table Vendas
+
+	column id_venda
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: id_venda
+
+	column num_linha
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: num_linha
+
+	column data
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: data
+
+	column id_produto
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_produto
+
+	column id_cliente
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_cliente
+
+	column id_local
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_local
+
+	column id_canal
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_canal
+
+	column id_campanha
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_campanha
+
+	column id_colaborador
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_colaborador
+
+	column quantidade
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: quantidade
+
+	column valor_bruto
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: valor_bruto
+
+	column valor_desconto
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: valor_desconto
+
+	column valor_liquido
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: valor_liquido
+
+	column custo_total
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: custo_total
+
+	partition Vendas = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database(Servidor, BaseDados, [CreateNavigationProperties = false]),
+				    Tabela = Fonte{[Schema = "mart", Item = "fct_vendas"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_venda", Int64.Type}, {"num_linha", Int64.Type}, {"data", type date}, {"id_produto", Int64.Type}, {"id_cliente", Int64.Type}, {"id_local", Int64.Type}, {"id_canal", Int64.Type}, {"id_campanha", Int64.Type}, {"id_colaborador", Int64.Type}, {"quantidade", Int64.Type}, {"valor_bruto", Currency.Type}, {"valor_desconto", Currency.Type}, {"valor_liquido", Currency.Type}, {"custo_total", Currency.Type}})
+				in
+				    Tipos
