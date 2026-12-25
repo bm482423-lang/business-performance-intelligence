@@ -19,7 +19,7 @@ Ler este ficheiro primeiro, seja no Claude ou no Codex. Atualizar no fim de cada
 
 ## Objetivo
 
-Projeto de Business Intelligence para portefólio, para vagas de início de carreira de Business Analyst, Data Analyst ou BI Analyst. O bruno tem de o conseguir explicar sem ajuda da IA. Foco em SQL, modelo de dados, Power BI e DAX.
+Projeto de Business Intelligence para portefólio, para vagas de início de carreira de Business Analyst, Data Analyst ou BI Analyst. Foco em SQL, modelo de dados, Power BI e DAX.
 
 ## Regras
 
@@ -42,7 +42,7 @@ Projeto de Business Intelligence para portefólio, para vagas de início de carr
 - [Fases](ROADMAP.md)
 - [Decisões](DECISOES.md)
 - [Instalação e carregamento](docs/INSTALACAO.md)
-- [Relatório executivo](docs/RELATORIO_EXECUTIVO.md), [resumo em inglês](docs/SUMMARY_EN.md), [guião do vídeo](docs/GUIAO_VIDEO.md)
+- [Relatório executivo](docs/RELATORIO_EXECUTIVO.md), [resumo em inglês](docs/SUMMARY_EN.md)
 - [Estudo de caso](docs/ESTUDO_DE_CASO.md)
 - [Dicionário de KPIs](docs/KPIS.md)
-- Lições: [fase 1](docs/aprendizagem/fase-1.md), [fase 2](docs/aprendizagem/fase-2.md), [fase 3](docs/aprendizagem/fase-3.md), [fase 4](docs/aprendizagem/fase-4.md), [fase 5](docs/aprendizagem/fase-5.md), [fase 6](docs/aprendizagem/fase-6.md)
+- As lições e o guião do vídeo são pessoais. Estão na pasta `preparacao-entrevista`, ao lado desta e fora do Git.

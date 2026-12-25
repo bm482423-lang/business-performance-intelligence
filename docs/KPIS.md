@@ -51,7 +51,7 @@ Só contam clientes identificados. Cerca de 27 % das vendas não têm cliente.
 | Novos clientes | Quem comprou pela primeira vez | Primeira compra de quem se registou desde 2023 | Cliente | clientes | D | |
 | Retenção % | Quem voltou | Clientes do ano anterior que compraram este ano / clientes do ano anterior | Vendas | % | D (um ano inteiro) L C P | |
 | CLV estimado | Lucro bruto esperado de um cliente | Lucro bruto anual por cliente / (1 − retenção) | Vendas, Devoluções | € | D (um ano inteiro) L C P | **Estimativa.** Supõe margem e retenção constantes e não desconta o valor do dinheiro no tempo |
-| RFM | Segmentos de clientes | Fase 5 | Vendas | segmento | | |
+| RFM | Segmentos de clientes | Ver "Segmentos", mais abaixo | Vendas | segmento | | |
 
 ## Operações
 

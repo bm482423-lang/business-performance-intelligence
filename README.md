@@ -58,6 +58,6 @@ Para refazer tudo do zero em Windows, segue a [instalação](docs/INSTALACAO.md)
 - [Dados, regras e simplificações](docs/DADOS.md)
 - [Plano, arquitetura e modelo de dados](docs/PLANO.md)
 - [Registo de decisões](DECISOES.md)
-- [Fases](ROADMAP.md) e [guião do vídeo](docs/GUIAO_VIDEO.md)
+- [Fases](ROADMAP.md)
 
 Projeto de portefólio, desenvolvido com apoio de ferramentas de IA. Licença [MIT](LICENSE).

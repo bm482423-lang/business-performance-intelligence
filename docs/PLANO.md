@@ -76,7 +76,7 @@ O Power Query fica com pouco trabalho: ligar, definir tipos e escolher colunas. 
 
 ## 4. Pastas
 
-Raiz: `C:\Users\bruno\Desktop\projeto 2\business-performance-intelligence`
+Raiz: `business-performance-intelligence`
 
 ```text
 business-performance-intelligence/
@@ -88,7 +88,7 @@ business-performance-intelligence/
   powerbi/     projeto PBIP, tema, medidas DAX, passos manuais
   excel/       validação complementar
   tests/       testes automáticos
-  docs/        plano, dicionário de dados, KPIs, relatório, aprendizagem/
+  docs/        plano, dicionário de dados, KPIs, relatório
   evidencias/  resultados dos testes, por data
 ```
 
