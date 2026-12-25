@@ -33,3 +33,4 @@ As decisões 1 a 12 foram aprovadas pelo bruno em 25/12/2026, com o plano. As se
 | 27 | Anomalias pela mediana e desvio absoluto mediano, limite 3,5 | Um valor extremo não esconde os outros | Média e desvio-padrão |
 | 28 | Lojas comparadas com a loja física típica do mesmo trimestre | O online cresce muito mais e distorcia a média da empresa | Comparar com o total da empresa |
 | 29 | Encomendas dos últimos 60 dias fora da análise de atrasos | Das mais recentes só se conhecem as que chegaram depressa | Usar todas |
+| 30 | Licença MIT e nota sobre o apoio de IA no README | Escolha do bruno em 25/12/2026 | Sem licença |

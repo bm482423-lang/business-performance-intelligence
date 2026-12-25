@@ -4,8 +4,8 @@ Ler este ficheiro primeiro, seja no Claude ou no Codex. Atualizar no fim de cada
 
 ## Onde ficámos
 
-- **Fase atual:** fases 5 e 6 escritas. Falta o último passo no Power BI e publicar.
-- **Próximo passo:** no Power BI, aplicar as alterações pendentes, ver as páginas Clientes e Stock (têm quadros novos), guardar e gravar de novo como `BPI.pbix`. O .pbix atual ainda é o da fase 4. Depois, trocar as imagens de `evidencias/fase-4` por imagens novas. Publicar só com autorização do bruno, depois de escolher a licença.
+- **Fase atual:** as seis fases estão feitas. Falta publicar e gravar o vídeo.
+- **Próximo passo:** publicar no GitHub, só com autorização do bruno.
 - **Para mudar o relatório:** fechar o Power BI, alterar `src/relatorio` ou `powerbi/medidas.dax` e correr `reabrir_powerbi.ps1`. No fim, guardar de novo como .pbix.
 - **Última atualização:** 25/12/2026.
 
@@ -13,9 +13,9 @@ Ler este ficheiro primeiro, seja no Claude ou no Codex. Atualizar no fim de cada
 
 | | |
 |---|---|
-| Feito e testado | Fases 1 a 4. O projeto refaz-se numa pasta nova com os mesmos números (`evidencias/fase-6.txt`). RFM e ABC refeitos em Python a partir do `core`, iguais. A decomposição soma a queda do lucro. 35 testes. DAX igual ao SQL em 222 comparações e em 10 segmentos e classes |
-| Feito, por testar | Aspeto dos quadros RFM (Clientes) e ABC (Stock) no Power BI. Reabrir o `BPI.pbix`. Filtros de trimestre, canal e categoria escolhidos com o rato. Leitor de ecrã e teclado |
-| Pendente | Licença, publicação no GitHub e gravação do vídeo |
+| Feito e testado | Fases 1 a 6. O `BPI.pbix` reabre com os dados. O projeto refaz-se numa pasta nova com os mesmos números (`evidencias/fase-6.txt`). RFM e ABC refeitos em Python a partir do `core`, iguais. A decomposição soma a queda do lucro. 35 testes. DAX igual ao SQL em 222 comparações e em 10 segmentos e classes |
+| Feito, por testar | Filtros de trimestre, canal e categoria escolhidos com o rato. Leitor de ecrã e teclado |
+| Pendente | Publicação no GitHub e gravação do vídeo |
 
 ## Objetivo
 

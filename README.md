@@ -6,13 +6,19 @@ A empresa é fictícia: 15 lojas, um canal online e três anos de dados gerados 
 
 *[English summary](docs/SUMMARY_EN.md)*
 
-![Visão geral do dashboard](evidencias/fase-4/visao-geral.png)
+![Visão geral do dashboard](evidencias/relatorio/visao-geral.jpg)
 
 ## O que descobri
 
 - Uma campanha com 35 % de desconto custou 42 846 € e deixou 6 074 € de lucro bruto.
 - Em Casa e Cozinha o custo subiu e o preço quase não acompanhou. A margem caiu de 44,0 % para 35,1 %.
 - A loja de Setúbal perdeu 16,7 % da receita, mas ainda contribui para pagar os custos da sede. Fechá-la baixava o lucro.
+
+| Finanças | Clientes |
+|---|---|
+| ![Finanças](evidencias/relatorio/financas.jpg) | ![Clientes](evidencias/relatorio/clientes.jpg) |
+
+As outras páginas estão em `evidencias/relatorio`.
 
 O raciocínio completo está no [estudo de caso](docs/ESTUDO_DE_CASO.md). Para a versão curta, há um [relatório executivo](docs/RELATORIO_EXECUTIVO.md).
 
@@ -34,7 +40,7 @@ Gerador em Python  ->  CSV e Excel  ->  PostgreSQL                          ->  
 
 ## Como sei que os números estão certos
 
-- Cada KPI foi escrito duas vezes, em DAX e em SQL, a partir de tabelas diferentes. São 37 KPIs em 6 combinações de filtros: 222 comparações, nenhuma diferente.
+- Cada KPI foi escrito duas vezes, em DAX e em SQL, a partir de tabelas diferentes. São 37 KPIs em 6 combinações de filtros: 222 comparações, nenhuma diferente. Em 43 o KPI não se aplica ao filtro e fica vazio dos dois lados.
 - 35 testes automáticos verificam a carga, o stock, a estrela e as análises.
 - A decomposição do lucro soma exatamente a queda real.
 
@@ -54,4 +60,4 @@ Para refazer tudo do zero em Windows, segue a [instalação](docs/INSTALACAO.md)
 - [Registo de decisões](DECISOES.md)
 - [Fases](ROADMAP.md) e [guião do vídeo](docs/GUIAO_VIDEO.md)
 
-Projeto de portefólio, desenvolvido com apoio de ferramentas de IA. A licença ainda está por escolher.
+Projeto de portefólio, desenvolvido com apoio de ferramentas de IA. Licença [MIT](LICENSE).

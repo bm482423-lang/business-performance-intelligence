@@ -149,3 +149,8 @@ Resultados das consultas de sql/04_analises/04_estudo_de_caso.sql, 25/12/2026, c
   A           333       273283
   B           356       114603
   C           311       44615
+
+Power BI, 25/12/2026, 22:57 a 23:05
+- BPI.pbix gravado de novo, fechado e aberto outra vez. Abre com os dados.
+- Oito páginas vistas uma a uma (evidencias/relatorio). Os quadros RFM e ABC mostram os valores do SQL.
+- DAX contra SQL no ficheiro reaberto: 222 comparações, 0 diferentes, 43 vazias nos dois lados. 10 segmentos e classes, 0 diferentes.

@@ -19,7 +19,7 @@ A empresa vendeu mais 9,4 % em 2025 e ganhou menos 26,2 %. O lucro líquido foi 
 
 A receita ficou 3,2 % acima do objetivo. O objetivo é de receita e por isso não avisou que o lucro estava a cair.
 
-![Visão geral](../evidencias/fase-4/visao-geral.png)
+![Visão geral](../evidencias/relatorio/visao-geral.jpg)
 
 ## O que aconteceu
 
