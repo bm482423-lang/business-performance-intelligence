@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "financeira_filtro3",
   "position": {
-    "x": 520,
+    "x": 520.0,
     "y": 84,
     "z": 10400,
+    "width": 240.0,
     "height": 64,
-    "width": 240,
     "tabOrder": 400
   },
   "visual": {
@@ -28,7 +28,6 @@
               },
               "queryRef": "Local.local",
               "nativeQueryRef": "local",
-              "active": true,
               "displayName": "Loja"
             }
           ]
@@ -103,11 +102,11 @@
         }
       ]
     },
+    "drillFilterOtherVisuals": true,
     "syncGroup": {
       "groupName": "Loja",
       "fieldChanges": true,
       "filterChanges": true
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

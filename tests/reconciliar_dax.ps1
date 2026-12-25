@@ -41,3 +41,15 @@ $vazios = @($saida | Where-Object { -not $_.sql -and -not $_.dax }).Count
 $erros | Format-Table -AutoSize | Out-String -Width 160
 "$($saida.Count) comparacoes, $($erros.Count) diferentes, $vazios vazias nos dois lados"
 if ($erros.Count) { exit 1 }
+# Segmentos RFM e classes ABC: numero de clientes ou produtos e receita de 2025
+$difs = 0; $total = 0
+foreach ($s in Import-Csv "$raiz\evidencias\segmentos_referencia.csv" -Encoding UTF8) {
+    $medida = if ($s.coluna -like 'Cliente*') { 'COUNTROWS(Cliente)' } else { '[' + "N$([char]250)mero de produtos" + ']' }
+    $receita = "[Receita l$([char]237)quida]"
+    $r = Invoke-Dax "EVALUATE CALCULATETABLE(ROW(""n"", $medida, ""v"", CALCULATE($receita, Data[ano] = 2025) + 0), $($s.coluna) = ""$($s.segmento)"")"
+    $total++
+    $n = [double]$r.PSObject.Properties['[n]'].Value; $v = [double]$r.PSObject.Properties['[v]'].Value
+    if ($n -ne [double]$s.quantos -or [math]::Abs($v - [double]::Parse($s.receita_2025, $ingles)) -gt 0.01) { $difs++; Write-Output "DIFERENTE: $($s.segmento) $n $v" }
+}
+Write-Output "$total segmentos e classes, $difs diferentes"
+if ($difs) { exit 1 }

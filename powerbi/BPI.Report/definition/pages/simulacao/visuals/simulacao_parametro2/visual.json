@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "simulacao_parametro2",
   "position": {
-    "x": 334,
+    "x": 334.0,
     "y": 156,
     "z": 10800,
+    "width": 302.0,
     "height": 102,
-    "width": 302,
     "tabOrder": 800
   },
   "visual": {
@@ -28,7 +28,6 @@
               },
               "queryRef": "Cenário custo.Custo (%)",
               "nativeQueryRef": "Custo (%)",
-              "active": true,
               "displayName": "Custo por unidade (%)"
             }
           ]

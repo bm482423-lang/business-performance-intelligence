@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "metodologia_coluna2",
   "position": {
-    "x": 437.33333333333331,
+    "x": 437.3333333333333,
     "y": 160,
     "z": 500,
-    "width": 405.33333333333331,
+    "width": 405.3333333333333,
     "height": 548,
     "tabOrder": 500
   },
@@ -93,6 +93,18 @@
                 "textRuns": [
                   {
                     "value": "Retorno sobre custos: usa-se no lugar do ROI da empresa, porque não há dados do capital investido.",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#55606E",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "ABC: pela receita de 2025. A são os primeiros 80%, B até 95%, C os restantes.",
                     "textStyle": {
                       "fontSize": "13pt",
                       "color": "#55606E",

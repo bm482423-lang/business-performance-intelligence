@@ -1,22 +1,18 @@
 table Categoria
-	lineageTag: c731a86c-7490-44f2-b4e2-3247bfe59c1a
 
 	column id_categoria
 		dataType: int64
 		isHidden
-		lineageTag: fa3a0cd4-e974-4bc3-9a93-e0f6272b84b2
 		summarizeBy: none
 		sourceColumn: id_categoria
 
 	column categoria
 		dataType: string
-		lineageTag: ca895ddc-87fa-41ec-96b0-0cd35ca6d4bb
 		summarizeBy: none
 		sourceColumn: categoria
 
 	column departamento
 		dataType: string
-		lineageTag: 6e5a84c1-a5be-4580-8388-4db126454bcb
 		summarizeBy: none
 		sourceColumn: departamento
 
@@ -29,4 +25,3 @@ table Categoria
 				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_categoria", Int64.Type}, {"categoria", type text}, {"departamento", type text}})
 				in
 				    Tipos
-

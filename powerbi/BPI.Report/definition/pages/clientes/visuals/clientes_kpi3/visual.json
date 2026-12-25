@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "clientes_kpi3",
   "position": {
-    "x": 437.33333333333331,
+    "x": 437.3333333333333,
     "y": 156,
     "z": 900,
     "width": 198.66666666666666,

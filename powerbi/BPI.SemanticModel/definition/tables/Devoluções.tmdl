@@ -1,16 +1,13 @@
 table Devoluções
-	lineageTag: bdb10278-b7f4-4f51-9e3f-0c7020aea802
 
 	column id_devolucao
 		dataType: int64
 		isHidden
-		lineageTag: 0c9532fa-a097-4aa4-a425-d4159a50272f
 		summarizeBy: none
 		sourceColumn: id_devolucao
 
 	column id_venda
 		dataType: int64
-		lineageTag: 01921b7e-c5c7-40ed-8f92-2356fac44959
 		summarizeBy: none
 		sourceColumn: id_venda
 
@@ -18,62 +15,53 @@ table Devoluções
 		dataType: dateTime
 		isHidden
 		formatString: dd/mm/yyyy
-		lineageTag: 9b1b73ea-76d0-44f0-bc3f-ee99cfa6b8f6
 		summarizeBy: none
 		sourceColumn: data
 
 	column id_produto
 		dataType: int64
 		isHidden
-		lineageTag: 7e9680a6-f51c-4d33-82a5-26fc6b7b568a
 		summarizeBy: none
 		sourceColumn: id_produto
 
 	column id_cliente
 		dataType: int64
 		isHidden
-		lineageTag: 8ca957a8-65fe-49f7-8801-3b6b7f12a9fd
 		summarizeBy: none
 		sourceColumn: id_cliente
 
 	column id_local
 		dataType: int64
 		isHidden
-		lineageTag: 26382448-7b1f-4fea-b1eb-2ad5660736c9
 		summarizeBy: none
 		sourceColumn: id_local
 
 	column id_canal
 		dataType: int64
 		isHidden
-		lineageTag: 2f2fc749-d702-4f06-a646-997150d7da4f
 		summarizeBy: none
 		sourceColumn: id_canal
 
 	column motivo
 		dataType: string
-		lineageTag: b6361dce-253a-43da-aa04-f2339b694d92
 		summarizeBy: none
 		sourceColumn: motivo
 
 	column quantidade
 		dataType: int64
 		isHidden
-		lineageTag: 9f327960-17ee-45dd-a624-8cbe056b6eea
 		summarizeBy: none
 		sourceColumn: quantidade
 
 	column valor_devolvido
 		dataType: decimal
 		isHidden
-		lineageTag: 945cc84b-3604-4d74-b59b-136ee5e41b65
 		summarizeBy: none
 		sourceColumn: valor_devolvido
 
 	column custo_devolvido
 		dataType: decimal
 		isHidden
-		lineageTag: a329dbcc-f05d-41b2-9bd9-2f8bb89a88f6
 		summarizeBy: none
 		sourceColumn: custo_devolvido
 
@@ -86,4 +74,3 @@ table Devoluções
 				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_devolucao", Int64.Type}, {"id_venda", Int64.Type}, {"data", type date}, {"id_produto", Int64.Type}, {"id_cliente", Int64.Type}, {"id_local", Int64.Type}, {"id_canal", Int64.Type}, {"motivo", type text}, {"quantidade", Int64.Type}, {"valor_devolvido", Currency.Type}, {"custo_devolvido", Currency.Type}})
 				in
 				    Tipos
-

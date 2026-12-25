@@ -29,3 +29,7 @@ As decisões 1 a 12 foram aprovadas pelo bruno em 25/12/2026, com o plano. As se
 | 23 | O detalhe das transações mostra vendas antes de devoluções | Uma devolução não se liga a uma linha da lista sem a repetir | Repartir as devoluções pelas linhas |
 | 24 | Na simulação, preço e volume são independentes | Não há dados para estimar como os clientes reagem ao preço | Inventar uma elasticidade |
 | 25 | O `BPI.pbix` fica no Git, com os dados | São 7,3 MB de dados fictícios e abre sem base de dados | Só o projeto em texto, que obriga a instalar o PostgreSQL |
+| 26 | RFM e ABC são atributos fixos em 31/12/2025 | Uma só versão, fácil de explicar e de conferir | Recalcular em DAX a cada filtro, mais pesado e difícil de testar |
+| 27 | Anomalias pela mediana e desvio absoluto mediano, limite 3,5 | Um valor extremo não esconde os outros | Média e desvio-padrão |
+| 28 | Lojas comparadas com a loja física típica do mesmo trimestre | O online cresce muito mais e distorcia a média da empresa | Comparar com o total da empresa |
+| 29 | Encomendas dos últimos 60 dias fora da análise de atrasos | Das mais recentes só se conhecem as que chegaram depressa | Usar todas |

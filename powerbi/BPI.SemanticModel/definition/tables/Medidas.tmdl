@@ -1,5 +1,4 @@
 table Medidas
-	lineageTag: dd7ec193-65a2-4b38-ae4b-f6f9bf7e1cb7
 
 	/// Falso quando há filtros que as despesas não conhecem (produto, canal, cliente, campanha, colaborador).
 	measure '_Despesas aplicam-se' =
@@ -10,13 +9,12 @@ table Medidas
 			)
 		isHidden
 		displayFolder: _Auxiliares
-		lineageTag: 6f808ad8-e9ed-448a-98a0-dc5955454f88
 
 	/// Verdadeiro quando nem o local está filtrado. Só aí há custos centrais e IRC.
-	measure '_Empresa inteira' = [_Despesas aplicam-se] && NOT ISCROSSFILTERED ( Local[id_local] )
+	measure '_Empresa inteira' =
+			[_Despesas aplicam-se] && NOT ISCROSSFILTERED ( Local[id_local] )
 		isHidden
 		displayFolder: _Auxiliares
-		lineageTag: 450dd75c-9398-41aa-ab96-423492017bcf
 
 	/// O custo das campanhas existe por canal e campanha, não por local nem por produto.
 	measure '_Campanhas aplicam-se' =
@@ -26,7 +24,6 @@ table Medidas
 			)
 		isHidden
 		displayFolder: _Auxiliares
-		lineageTag: 0a3ebec1-5056-48ad-9bdc-9adc69e04c2f
 
 	/// O stock existe por produto e local, não por canal, cliente, campanha ou colaborador.
 	measure '_Stock aplica-se' =
@@ -36,103 +33,102 @@ table Medidas
 			)
 		isHidden
 		displayFolder: _Auxiliares
-		lineageTag: f0a1f1ba-e1ce-423b-85ff-3c63ad1a9779
 
 	/// Falso se o período incluir 2023, que não tem ano anterior nos dados.
-	measure '_Tem ano anterior' = MIN ( Data[data] ) >= DATE ( 2024, 1, 1 )
+	measure '_Tem ano anterior' =
+			MIN ( Data[data] ) >= DATE ( 2024, 1, 1 )
 		isHidden
 		displayFolder: _Auxiliares
-		lineageTag: 797b8281-96dd-432f-bcfd-3eedea51f3a2
 
 	/// Retenção e CLV só fazem sentido com um único ano inteiro.
-	measure '_Ano completo' = HASONEVALUE ( Data[ano] ) && COUNTROWS ( Data ) >= 365 && [_Tem ano anterior]
+	measure '_Ano completo' =
+			HASONEVALUE ( Data[ano] ) && COUNTROWS ( Data ) >= 365 && [_Tem ano anterior]
 		isHidden
 		displayFolder: _Auxiliares
-		lineageTag: 8e8fe3ff-cb11-445b-af41-1f3151e7cbf0
 
 	/// Vendas depois de descontos, menos devoluções. Sem IVA.
-	measure 'Receita líquida' = SUM ( Vendas[valor_liquido] ) - SUM ( 'Devoluções'[valor_devolvido] )
+	measure 'Receita líquida' =
+			SUM ( Vendas[valor_liquido] ) - SUM ( 'Devoluções'[valor_devolvido] )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Financeiros
-		lineageTag: 839fd781-d848-43ff-bf5c-625b6def9ceb
 
 	/// Custo das mercadorias vendidas, menos o das devolvidas.
-	measure 'Custo das vendas' = SUM ( Vendas[custo_total] ) - SUM ( 'Devoluções'[custo_devolvido] )
+	measure 'Custo das vendas' =
+			SUM ( Vendas[custo_total] ) - SUM ( 'Devoluções'[custo_devolvido] )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Financeiros
-		lineageTag: 149ceeb1-ab4f-4faa-8fa7-54d12c56f42d
 
 	/// Receita líquida menos custo das vendas.
-	measure 'Lucro bruto' = [Receita líquida] - [Custo das vendas]
+	measure 'Lucro bruto' =
+			[Receita líquida] - [Custo das vendas]
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Financeiros
-		lineageTag: c5fff0eb-ce60-4a9c-8a66-021bf9d99f48
 
 	/// Lucro bruto a dividir pela receita líquida.
-	measure 'Margem bruta %' = DIVIDE ( [Lucro bruto], [Receita líquida] )
+	measure 'Margem bruta %' =
+			DIVIDE ( [Lucro bruto], [Receita líquida] )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Financeiros
-		lineageTag: a0512b23-ce34-44ad-be53-470e961b5c0f
 
 	/// Rendas, pessoal, energia e logística do próprio local.
-	measure 'Despesas diretas' = IF ( [_Despesas aplicam-se], CALCULATE ( SUM ( Despesas[valor] ), KEEPFILTERS ( 'Tipo de despesa'[grupo_despesa] = "Direta" ) ) )
+	measure 'Despesas diretas' =
+			IF ( [_Despesas aplicam-se], CALCULATE ( SUM ( Despesas[valor] ), KEEPFILTERS ( 'Tipo de despesa'[grupo_despesa] = "Direta" ) ) )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Financeiros
-		lineageTag: 36862102-ce17-4dc0-9d2f-f54d6ff2f694
 
 	/// Administração e sistemas de informação. Pertencem à sede.
-	measure 'Custos centrais' = IF ( [_Despesas aplicam-se], CALCULATE ( SUM ( Despesas[valor] ), KEEPFILTERS ( 'Tipo de despesa'[grupo_despesa] = "Central" ) ) )
+	measure 'Custos centrais' =
+			IF ( [_Despesas aplicam-se], CALCULATE ( SUM ( Despesas[valor] ), KEEPFILTERS ( 'Tipo de despesa'[grupo_despesa] = "Central" ) ) )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Financeiros
-		lineageTag: f9360a9a-18e6-4c19-8f77-cf2d96c0ac2d
 
 	/// Dinheiro gasto em campanhas.
-	measure 'Investimento em campanhas' = IF ( [_Campanhas aplicam-se], SUM ( 'Custos de campanha'[custo] ) )
+	measure 'Investimento em campanhas' =
+			IF ( [_Campanhas aplicam-se], SUM ( 'Custos de campanha'[custo] ) )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Marketing
-		lineageTag: 633c0c7a-df52-414f-b6c5-2caa2c552673
 
 	/// Diretas, centrais e campanhas. Só para a empresa inteira.
-	measure 'Despesas operacionais' = IF ( [_Empresa inteira], [Despesas diretas] + [Custos centrais] + [Investimento em campanhas] )
+	measure 'Despesas operacionais' =
+			IF ( [_Empresa inteira], [Despesas diretas] + [Custos centrais] + [Investimento em campanhas] )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Financeiros
-		lineageTag: 04fbb658-edc5-4528-a50d-cb5562ef74ac
 
 	/// Lucro bruto menos despesas operacionais. Só para a empresa inteira.
-	measure 'Resultado operacional' = IF ( [_Empresa inteira], [Lucro bruto] - [Despesas operacionais] )
+	measure 'Resultado operacional' =
+			IF ( [_Empresa inteira], [Lucro bruto] - [Despesas operacionais] )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Financeiros
-		lineageTag: 287aed36-5274-4a16-9c57-4dc1149e79a0
 
 	/// Imposto estimado sobre o resultado do ano, repartido por 12 meses iguais.
-	measure 'IRC estimado' = IF ( [_Empresa inteira], CALCULATE ( SUM ( Despesas[valor] ), KEEPFILTERS ( 'Tipo de despesa'[grupo_despesa] = "Imposto" ) ) )
+	measure 'IRC estimado' =
+			IF ( [_Empresa inteira], CALCULATE ( SUM ( Despesas[valor] ), KEEPFILTERS ( 'Tipo de despesa'[grupo_despesa] = "Imposto" ) ) )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Financeiros
-		lineageTag: f197be5b-7840-4dec-8a2c-1b38d323907c
 
 	/// Resultado operacional menos IRC estimado. Só para a empresa inteira.
-	measure 'Lucro líquido' = IF ( [_Empresa inteira], [Resultado operacional] - [IRC estimado] )
+	measure 'Lucro líquido' =
+			IF ( [_Empresa inteira], [Resultado operacional] - [IRC estimado] )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Financeiros
-		lineageTag: e1cce8b3-924c-43a8-b26b-22d459d1358d
 
 	/// Lucro líquido a dividir pela receita líquida.
-	measure 'Margem líquida %' = DIVIDE ( [Lucro líquido], [Receita líquida] )
+	measure 'Margem líquida %' =
+			DIVIDE ( [Lucro líquido], [Receita líquida] )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Financeiros
-		lineageTag: 1f645a5f-d89a-4d6f-a6c6-141159f8c8fd
 
 	/// Lucro líquido a dividir por todos os custos. Usa-se no lugar do ROI clássico, porque não há dados do capital investido.
-	measure 'Retorno sobre custos %' = IF ( [_Empresa inteira], DIVIDE ( [Lucro líquido], [Custo das vendas] + [Despesas operacionais] ) )
+	measure 'Retorno sobre custos %' =
+			IF ( [_Empresa inteira], DIVIDE ( [Lucro líquido], [Custo das vendas] + [Despesas operacionais] ) )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Financeiros
-		lineageTag: 95231f4f-feac-4c31-a189-69a6d0b46d0b
 
 	/// Lucro bruto menos despesas diretas. É a forma mais justa de comparar lojas.
-	measure 'Resultado direto' = IF ( [_Despesas aplicam-se], [Lucro bruto] - [Despesas diretas] )
+	measure 'Resultado direto' =
+			IF ( [_Despesas aplicam-se], [Lucro bruto] - [Despesas diretas] )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Financeiros
-		lineageTag: 70deb3b2-c670-46bc-88a9-6c9a972a7eda
 
 	/// Custos centrais e campanhas, repartidos pelos locais segundo a receita. É um critério, não um custo medido.
 	measure 'Custos repartidos' =
@@ -143,43 +139,42 @@ table Medidas
 			)
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Financeiros
-		lineageTag: 868d50b2-ad00-4335-9aa5-8f02646ed5cd
 
 	/// Resultado direto menos a parte dos custos centrais e das campanhas.
-	measure 'Resultado após repartição' = IF ( [_Despesas aplicam-se], [Resultado direto] - [Custos repartidos] )
+	measure 'Resultado após repartição' =
+			IF ( [_Despesas aplicam-se], [Resultado direto] - [Custos repartidos] )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Financeiros
-		lineageTag: 21e63ece-c570-4686-ad6e-b07d8c28ff15
 
 	/// Receita líquida no mesmo período do ano anterior.
-	measure 'Receita ano anterior' = IF ( [_Tem ano anterior], CALCULATE ( [Receita líquida], SAMEPERIODLASTYEAR ( Data[data] ) ) )
+	measure 'Receita ano anterior' =
+			IF ( [_Tem ano anterior], CALCULATE ( [Receita líquida], SAMEPERIODLASTYEAR ( Data[data] ) ) )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Comparações
-		lineageTag: 83387ca9-4117-4147-a473-bc42417f07c6
 
 	/// Variação da receita face ao mesmo período do ano anterior.
-	measure 'Crescimento receita %' = IF ( [_Tem ano anterior], DIVIDE ( [Receita líquida] - [Receita ano anterior], [Receita ano anterior] ) )
+	measure 'Crescimento receita %' =
+			IF ( [_Tem ano anterior], DIVIDE ( [Receita líquida] - [Receita ano anterior], [Receita ano anterior] ) )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Comparações
-		lineageTag: 0777288e-2978-4852-8e63-0bdcfc844ed4
 
 	/// Lucro líquido no mesmo período do ano anterior.
-	measure 'Lucro líquido ano anterior' = IF ( [_Tem ano anterior], CALCULATE ( [Lucro líquido], SAMEPERIODLASTYEAR ( Data[data] ) ) )
+	measure 'Lucro líquido ano anterior' =
+			IF ( [_Tem ano anterior], CALCULATE ( [Lucro líquido], SAMEPERIODLASTYEAR ( Data[data] ) ) )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Comparações
-		lineageTag: decba5f0-2d94-4da3-9403-e7a356bf8510
 
 	/// Variação do lucro líquido face ao mesmo período do ano anterior.
-	measure 'Variação lucro líquido %' = IF ( [_Tem ano anterior], DIVIDE ( [Lucro líquido] - [Lucro líquido ano anterior], ABS ( [Lucro líquido ano anterior] ) ) )
+	measure 'Variação lucro líquido %' =
+			IF ( [_Tem ano anterior], DIVIDE ( [Lucro líquido] - [Lucro líquido ano anterior], ABS ( [Lucro líquido ano anterior] ) ) )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Comparações
-		lineageTag: 9940a221-742b-4b8c-a66e-f54638124ac6
 
 	/// Diferença da margem bruta face ao ano anterior, em pontos percentuais.
-	measure 'Variação margem bruta pp' = IF ( [_Tem ano anterior], 100 * ( [Margem bruta %] - CALCULATE ( [Margem bruta %], SAMEPERIODLASTYEAR ( Data[data] ) ) ) )
+	measure 'Variação margem bruta pp' =
+			IF ( [_Tem ano anterior], 100 * ( [Margem bruta %] - CALCULATE ( [Margem bruta %], SAMEPERIODLASTYEAR ( Data[data] ) ) ) )
 		formatString: +0.0;-0.0;0.0
 		displayFolder: Comparações
-		lineageTag: c8e1e210-6b62-4f24-8ee7-a5b32a8623a0
 
 	/// Só com um mês escolhido.
 	measure 'Crescimento vs mês anterior %' =
@@ -187,55 +182,54 @@ table Medidas
 			RETURN IF ( HASONEVALUE ( Data[num_ano_mes] ), DIVIDE ( [Receita líquida] - anterior, anterior ) )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Comparações
-		lineageTag: e2c730a6-f19c-4113-bc77-39f101565ddd
 
 	/// Unidades vendidas, antes de devoluções.
-	measure 'Unidades vendidas' = SUM ( Vendas[quantidade] )
+	measure 'Unidades vendidas' =
+			SUM ( Vendas[quantidade] )
 		formatString: #,0
 		displayFolder: Comerciais
-		lineageTag: 2f4c718e-f98c-41c6-8833-7fe7c99238ab
 
 	/// Número de vendas diferentes. Conta vendas e não linhas.
-	measure Encomendas = DISTINCTCOUNT ( Vendas[id_venda] )
+	measure Encomendas =
+			DISTINCTCOUNT ( Vendas[id_venda] )
 		formatString: #,0
 		displayFolder: Comerciais
-		lineageTag: 3ec39808-ba2f-4cf3-b528-f62c85c9f04c
 
 	/// Receita líquida a dividir pelo número de encomendas.
-	measure 'Ticket médio' = DIVIDE ( [Receita líquida], [Encomendas] )
+	measure 'Ticket médio' =
+			DIVIDE ( [Receita líquida], [Encomendas] )
 		formatString: #,0.00 €;-#,0.00 €;0.00 €
 		displayFolder: Comerciais
-		lineageTag: 669c8f19-5636-4c4c-a980-46d956bb2ca9
 
 	/// Descontos a dividir pelo valor antes de descontos.
-	measure 'Desconto médio %' = DIVIDE ( SUM ( Vendas[valor_desconto] ), SUM ( Vendas[valor_bruto] ) )
+	measure 'Desconto médio %' =
+			DIVIDE ( SUM ( Vendas[valor_desconto] ), SUM ( Vendas[valor_bruto] ) )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Comerciais
-		lineageTag: d3ffddd0-e76d-4cca-8fac-57ab5361a8cc
 
 	/// Valor devolvido no período a dividir pelas vendas do período.
-	measure 'Taxa de devolução %' = DIVIDE ( SUM ( 'Devoluções'[valor_devolvido] ), SUM ( Vendas[valor_liquido] ) )
+	measure 'Taxa de devolução %' =
+			DIVIDE ( SUM ( 'Devoluções'[valor_devolvido] ), SUM ( Vendas[valor_liquido] ) )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Comerciais
-		lineageTag: 03f4f6f7-a26d-41c9-ae52-eb2310a172b7
 
 	/// Clientes identificados com pelo menos uma compra.
-	measure 'Clientes ativos' = CALCULATE ( DISTINCTCOUNT ( Vendas[id_cliente] ), KEEPFILTERS ( Vendas[id_cliente] <> 0 ) )
+	measure 'Clientes ativos' =
+			CALCULATE ( DISTINCTCOUNT ( Vendas[id_cliente] ), KEEPFILTERS ( Vendas[id_cliente] <> 0 ) )
 		formatString: #,0
 		displayFolder: Clientes
-		lineageTag: 4ed83382-2ff6-4f9b-9e7a-6f580cfd6002
 
 	/// Encomendas de clientes identificados.
-	measure 'Encomendas identificadas' = CALCULATE ( [Encomendas], KEEPFILTERS ( Vendas[id_cliente] <> 0 ) )
+	measure 'Encomendas identificadas' =
+			CALCULATE ( [Encomendas], KEEPFILTERS ( Vendas[id_cliente] <> 0 ) )
 		formatString: #,0
 		displayFolder: Clientes
-		lineageTag: f0fac9cd-0c56-49d8-bff0-f638e5576ab9
 
 	/// Encomendas por cliente identificado.
-	measure Frequência = DIVIDE ( [Encomendas identificadas], [Clientes ativos] )
+	measure Frequência =
+			DIVIDE ( [Encomendas identificadas], [Clientes ativos] )
 		formatString: #,0.00
 		displayFolder: Clientes
-		lineageTag: 8d6e01b4-d668-4a78-a7c2-961f91a62fdf
 
 	/// Primeira compra de quem se registou a partir de 2023.
 	measure 'Novos clientes' =
@@ -245,7 +239,6 @@ table Medidas
 			)
 		formatString: #,0
 		displayFolder: Clientes
-		lineageTag: e3292cc6-144e-4800-b732-8c81404a720a
 
 	/// Dos clientes que compraram no ano anterior, quantos voltaram a comprar neste.
 	measure 'Retenção %' =
@@ -258,7 +251,6 @@ table Medidas
 			)
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Clientes
-		lineageTag: e9fa38a5-fb3d-4a34-b095-78bdf91dd2c6
 
 	/// Lucro bruto anual por cliente a dividir por (1 - retenção). Estimativa: supõe retenção e margem constantes e não desconta o valor do dinheiro no tempo.
 	measure 'CLV estimado' =
@@ -269,85 +261,84 @@ table Medidas
 			)
 		formatString: #,0.00 €;-#,0.00 €;0.00 €
 		displayFolder: Clientes
-		lineageTag: 89a38dc5-d773-4b20-9254-9eec75ef861c
 
 	/// Média do valor do stock no fim de cada mês, ao custo.
-	measure 'Stock médio' = IF ( [_Stock aplica-se], AVERAGEX ( VALUES ( Data[num_ano_mes] ), CALCULATE ( SUM ( 'Stock mensal'[valor_stock] ) ) ) )
+	measure 'Stock médio' =
+			IF ( [_Stock aplica-se], AVERAGEX ( VALUES ( Data[num_ano_mes] ), CALCULATE ( SUM ( 'Stock mensal'[valor_stock] ) ) ) )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Operações
-		lineageTag: 27f92a2e-bb93-4853-9074-de99376111b0
 
 	/// Número de meses do período, para passar a rotação a valores anuais.
-	measure '_Meses com stock' = COUNTROWS ( FILTER ( VALUES ( Data[num_ano_mes] ), NOT ISBLANK ( CALCULATE ( SUM ( 'Stock mensal'[valor_stock] ) ) ) ) )
+	measure '_Meses com stock' =
+			COUNTROWS ( FILTER ( VALUES ( Data[num_ano_mes] ), NOT ISBLANK ( CALCULATE ( SUM ( 'Stock mensal'[valor_stock] ) ) ) ) )
 		isHidden
 		displayFolder: _Auxiliares
-		lineageTag: bb8a933c-9164-4737-98c7-5b24bfbfc083
 
 	/// Quantas vezes por ano o stock se renova. Custo das vendas a dividir pelo stock médio, em valor anual.
-	measure 'Rotação de stock' = DIVIDE ( [Custo das vendas], [Stock médio] ) * DIVIDE ( 12, [_Meses com stock] )
+	measure 'Rotação de stock' =
+			DIVIDE ( [Custo das vendas], [Stock médio] ) * DIVIDE ( 12, [_Meses com stock] )
 		formatString: #,0.00
 		displayFolder: Operações
-		lineageTag: d7819cac-f1a2-4976-ba71-4add28d9f6a5
 
 	/// Quantos dias de vendas o stock aguenta.
-	measure 'Cobertura dias' = DIVIDE ( 365, [Rotação de stock] )
+	measure 'Cobertura dias' =
+			DIVIDE ( 365, [Rotação de stock] )
 		formatString: #,0.0
 		displayFolder: Operações
-		lineageTag: 24136d0f-dd60-40a0-8057-652848dd5b6f
 
 	/// Lucro bruto anual por cada euro parado em stock.
-	measure GMROI = DIVIDE ( [Lucro bruto], [Stock médio] ) * DIVIDE ( 12, [_Meses com stock] )
+	measure GMROI =
+			DIVIDE ( [Lucro bruto], [Stock médio] ) * DIVIDE ( 12, [_Meses com stock] )
 		formatString: #,0.00
 		displayFolder: Operações
-		lineageTag: 54e66b68-509a-4bcf-bcb9-181e31a678e2
 
 	/// Dias em que um produto acabou o dia sem stock, a dividir pelos dias observados.
-	measure 'Taxa de rutura %' = IF ( [_Stock aplica-se], DIVIDE ( SUM ( 'Stock mensal'[dias_rutura] ), SUM ( 'Stock mensal'[dias_observados] ) ) )
+	measure 'Taxa de rutura %' =
+			IF ( [_Stock aplica-se], DIVIDE ( SUM ( 'Stock mensal'[dias_rutura] ), SUM ( 'Stock mensal'[dias_observados] ) ) )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Operações
-		lineageTag: ea9243ed-fbc7-4197-b926-3fea57a3019f
 
 	/// Dias entre encomendar e receber. Só encomendas já entregues.
-	measure 'Prazo médio de entrega' = IF ( [_Stock aplica-se], AVERAGE ( 'Receções'[prazo_real_dias] ) )
+	measure 'Prazo médio de entrega' =
+			IF ( [_Stock aplica-se], AVERAGE ( 'Receções'[prazo_real_dias] ) )
 		formatString: #,0.0
 		displayFolder: Operações
-		lineageTag: be6e287e-1dfa-448b-8a38-369debcb854a
 
 	/// Entregas até à data prevista, a dividir pelas entregas feitas.
-	measure 'Entregas a tempo %' = IF ( [_Stock aplica-se], DIVIDE ( SUM ( 'Receções'[a_tempo] ), SUM ( 'Receções'[entregue] ) ) )
+	measure 'Entregas a tempo %' =
+			IF ( [_Stock aplica-se], DIVIDE ( SUM ( 'Receções'[a_tempo] ), SUM ( 'Receções'[entregue] ) ) )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Operações
-		lineageTag: 83dcfea4-6087-44ca-950f-a864e83e99b0
 
 	/// Vendas com desconto de campanha, antes de devoluções. É atribuição, não prova de que a campanha causou a venda.
-	measure 'Receita atribuída' = CALCULATE ( SUM ( Vendas[valor_liquido] ), KEEPFILTERS ( Campanha[id_campanha] <> 0 ) )
+	measure 'Receita atribuída' =
+			CALCULATE ( SUM ( Vendas[valor_liquido] ), KEEPFILTERS ( Campanha[id_campanha] <> 0 ) )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Marketing
-		lineageTag: 3668a59c-a20e-46dc-8627-80bcc06a0162
 
 	/// Lucro bruto das vendas com desconto de campanha, antes de devoluções.
-	measure 'Lucro bruto atribuído' = CALCULATE ( SUM ( Vendas[valor_liquido] ) - SUM ( Vendas[custo_total] ), KEEPFILTERS ( Campanha[id_campanha] <> 0 ) )
+	measure 'Lucro bruto atribuído' =
+			CALCULATE ( SUM ( Vendas[valor_liquido] ) - SUM ( Vendas[custo_total] ), KEEPFILTERS ( Campanha[id_campanha] <> 0 ) )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Marketing
-		lineageTag: 835bc55c-9758-4b46-9d75-b39b08ac9817
 
 	/// Receita atribuída por cada euro investido.
-	measure ROAS = DIVIDE ( [Receita atribuída], [Investimento em campanhas] )
+	measure ROAS =
+			DIVIDE ( [Receita atribuída], [Investimento em campanhas] )
 		formatString: #,0.00
 		displayFolder: Marketing
-		lineageTag: 65e148d8-d7bb-41c3-9e06-4f96810c90b8
 
 	/// Lucro bruto atribuído menos investimento, a dividir pelo investimento.
-	measure 'ROI campanhas %' = IF ( [_Campanhas aplicam-se], DIVIDE ( [Lucro bruto atribuído] - [Investimento em campanhas], [Investimento em campanhas] ) )
+	measure 'ROI campanhas %' =
+			IF ( [_Campanhas aplicam-se], DIVIDE ( [Lucro bruto atribuído] - [Investimento em campanhas], [Investimento em campanhas] ) )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Marketing
-		lineageTag: 4a9bc80c-1060-4f8d-969c-cfc65b8803b1
 
 	/// Todo o investimento em campanhas a dividir pelos novos clientes. É um limite superior: as campanhas também servem clientes antigos.
-	measure 'Custo de aquisição' = DIVIDE ( [Investimento em campanhas], [Novos clientes] )
+	measure 'Custo de aquisição' =
+			DIVIDE ( [Investimento em campanhas], [Novos clientes] )
 		formatString: #,0.00 €;-#,0.00 €;0.00 €
 		displayFolder: Marketing
-		lineageTag: 9ccb623b-b718-4f4f-ad51-1655b92fba70
 
 	/// Objetivo de receita. Existe por mês, local e categoria.
 	measure 'Receita orçada' =
@@ -357,43 +348,42 @@ table Medidas
 			)
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Gestão
-		lineageTag: 5d78e0f7-3b5c-4ff6-83be-16c7a02d2d1b
 
 	/// Receita líquida menos receita orçada.
-	measure 'Desvio orçamental' = IF ( NOT ISBLANK ( [Receita orçada] ), [Receita líquida] - [Receita orçada] )
+	measure 'Desvio orçamental' =
+			IF ( NOT ISBLANK ( [Receita orçada] ), [Receita líquida] - [Receita orçada] )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Gestão
-		lineageTag: 69cfceaf-de40-4e55-930d-840e57204726
 
 	/// Desvio a dividir pela receita orçada.
-	measure 'Desvio orçamental %' = DIVIDE ( [Desvio orçamental], [Receita orçada] )
+	measure 'Desvio orçamental %' =
+			DIVIDE ( [Desvio orçamental], [Receita orçada] )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Gestão
-		lineageTag: c5e91bda-892b-4970-abb8-15e53d5e0c0a
 
 	/// Receita líquida a dividir pela receita orçada.
-	measure 'Cumprimento do objetivo %' = IF ( NOT ISBLANK ( [Receita orçada] ), DIVIDE ( [Receita líquida], [Receita orçada] ) )
+	measure 'Cumprimento do objetivo %' =
+			IF ( NOT ISBLANK ( [Receita orçada] ), DIVIDE ( [Receita líquida], [Receita orçada] ) )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Gestão
-		lineageTag: 988f27ef-81e6-4bbf-9d90-a72602edb1e0
 
 	/// Último dia com vendas carregadas.
-	measure 'Dados até' = CALCULATE ( MAX ( Vendas[data] ), REMOVEFILTERS () )
+	measure 'Dados até' =
+			CALCULATE ( MAX ( Vendas[data] ), REMOVEFILTERS () )
 		formatString: dd/mm/yyyy
 		displayFolder: Gestão
-		lineageTag: a18fd206-dac4-4c57-8050-0898b48cd515
 
 	/// Valor das linhas de venda, já com desconto. Usa-se no detalhe das transações, onde as devoluções não se podem ligar à linha.
-	measure 'Vendas antes de devoluções' = SUM ( Vendas[valor_liquido] )
+	measure 'Vendas antes de devoluções' =
+			SUM ( Vendas[valor_liquido] )
 		formatString: #,0.00 €;-#,0.00 €;0.00 €
 		displayFolder: Comerciais
-		lineageTag: eb659ce5-b0c1-42f6-824c-fc833e17e4d9
 
 	/// Valor das linhas de venda menos o seu custo.
-	measure 'Lucro antes de devoluções' = SUM ( Vendas[valor_liquido] ) - SUM ( Vendas[custo_total] )
+	measure 'Lucro antes de devoluções' =
+			SUM ( Vendas[valor_liquido] ) - SUM ( Vendas[custo_total] )
 		formatString: #,0.00 €;-#,0.00 €;0.00 €
 		displayFolder: Comerciais
-		lineageTag: 4d95e1c6-8712-4113-94be-601b2a3d5bf8
 
 	/// Valor de cada linha da demonstração de resultados. Os custos aparecem negativos.
 	measure 'DR valor' =
@@ -411,31 +401,30 @@ table Medidas
 			)
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Demonstração de resultados
-		lineageTag: 192ddda6-a953-4e8a-8b18-18a074b04e34
 
 	/// A mesma linha no mesmo período do ano anterior.
-	measure 'DR ano anterior' = IF ( [_Tem ano anterior], CALCULATE ( [DR valor], SAMEPERIODLASTYEAR ( Data[data] ) ) )
+	measure 'DR ano anterior' =
+			IF ( [_Tem ano anterior], CALCULATE ( [DR valor], SAMEPERIODLASTYEAR ( Data[data] ) ) )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Demonstração de resultados
-		lineageTag: 6bbe9a86-3e2d-4d71-b6ca-7594aeb43614
 
 	/// Diferença face ao ano anterior. Um custo que sobe dá um valor negativo.
-	measure 'DR variação' = IF ( NOT ISBLANK ( [DR ano anterior] ) && NOT ISBLANK ( [DR valor] ), [DR valor] - [DR ano anterior] )
+	measure 'DR variação' =
+			IF ( NOT ISBLANK ( [DR ano anterior] ) && NOT ISBLANK ( [DR valor] ), [DR valor] - [DR ano anterior] )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Demonstração de resultados
-		lineageTag: f8cd3467-5d82-4321-a4ea-33574e0d3d62
 
 	/// Diferença a dividir pelo valor do ano anterior, sem sinal. Negativo quer dizer pior para o lucro.
-	measure 'DR variação %' = DIVIDE ( [DR variação], ABS ( [DR ano anterior] ) )
+	measure 'DR variação %' =
+			DIVIDE ( [DR variação], ABS ( [DR ano anterior] ) )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Demonstração de resultados
-		lineageTag: 1f87d438-766c-4bda-9842-d3833651f507
 
 	/// Só as linhas que se somam, sem subtotais. O total da cascata é o lucro líquido.
-	measure 'DR cascata' = IF ( [_Empresa inteira] && SELECTEDVALUE ( 'Linhas DR'[tipo] ) = "Parcela", [DR valor] )
+	measure 'DR cascata' =
+			IF ( [_Empresa inteira] && SELECTEDVALUE ( 'Linhas DR'[tipo] ) = "Parcela", [DR valor] )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Demonstração de resultados
-		lineageTag: dce79246-6a87-4dd0-9d8e-5568d8b4f3cc
 
 	/// Até três casos por alerta, do pior para o menos mau. Os limites são uma escolha e estão na página de metodologia.
 	measure 'Alerta detalhe' =
@@ -457,24 +446,22 @@ table Medidas
 			    )
 			RETURN IF ( HASONEVALUE ( Alertas[ordem] ), COALESCE ( texto, "Sem casos com estes filtros" ) )
 		displayFolder: Alertas
-		lineageTag: a20b11f4-7cec-4594-bd69-2d109b8ccc7b
 
 	/// Comparação da receita com o ano anterior.
-	measure 'Nota receita' = IF ( ISBLANK ( [Crescimento receita %] ), "Sem ano anterior", FORMAT ( [Crescimento receita %], "+0.0%;-0.0%;0.0%" ) & " face ao ano anterior" )
+	measure 'Nota receita' =
+			IF ( ISBLANK ( [Crescimento receita %] ), "Sem ano anterior", FORMAT ( [Crescimento receita %], "+0.0%;-0.0%;0.0%" ) & " face ao ano anterior" )
 		displayFolder: _Textos
-		lineageTag: 9f05a328-91b4-482d-8788-1e2715420c67
 
 	/// Comparação do lucro bruto com o ano anterior.
 	measure 'Nota lucro bruto' =
 			VAR antes = IF ( [_Tem ano anterior], CALCULATE ( [Lucro bruto], SAMEPERIODLASTYEAR ( Data[data] ) ) )
 			RETURN IF ( ISBLANK ( antes ), "Sem ano anterior", FORMAT ( DIVIDE ( [Lucro bruto] - antes, ABS ( antes ) ), "+0.0%;-0.0%;0.0%" ) & " face ao ano anterior" )
 		displayFolder: _Textos
-		lineageTag: 5fbb806d-6311-4bc6-b843-02e749caa1cd
 
 	/// Comparação da margem bruta com o ano anterior.
-	measure 'Nota margem bruta' = IF ( ISBLANK ( [Variação margem bruta pp] ), "Sem ano anterior", FORMAT ( [Variação margem bruta pp], "+0.0;-0.0;0.0" ) & " pp face ao ano anterior" )
+	measure 'Nota margem bruta' =
+			IF ( ISBLANK ( [Variação margem bruta pp] ), "Sem ano anterior", FORMAT ( [Variação margem bruta pp], "+0.0;-0.0;0.0" ) & " pp face ao ano anterior" )
 		displayFolder: _Textos
-		lineageTag: f263b028-37f7-48b0-8cd1-884df29f0f66
 
 	/// Comparação do lucro líquido, ou a razão para estar vazio.
 	measure 'Nota lucro líquido' =
@@ -485,12 +472,11 @@ table Medidas
 			    FORMAT ( [Variação lucro líquido %], "+0.0%;-0.0%;0.0%" ) & " face ao ano anterior"
 			)
 		displayFolder: _Textos
-		lineageTag: 7d49ca35-a9cd-4734-8917-67a798016c10
 
 	/// Desvio em euros face ao objetivo, ou a razão para estar vazio.
-	measure 'Nota objetivo' = IF ( ISBLANK ( [Desvio orçamental] ), "Sem objetivo para este filtro", FORMAT ( [Desvio orçamental], "+#,0;-#,0;0" ) & " € face ao objetivo" )
+	measure 'Nota objetivo' =
+			IF ( ISBLANK ( [Desvio orçamental] ), "Sem objetivo para este filtro", FORMAT ( [Desvio orçamental], "+#,0;-#,0;0" ) & " € face ao objetivo" )
 		displayFolder: _Textos
-		lineageTag: 3b6d2d0c-9cc4-49c3-8dd5-857340517ed7
 
 	/// Receita com os novos preços, descontos e volumes. Mantém a taxa de devolução atual.
 	measure 'Receita simulada' =
@@ -503,7 +489,6 @@ table Medidas
 			RETURN vendas * DIVIDE ( [Receita líquida], SUM ( Vendas[valor_liquido] ) )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Simulação
-		lineageTag: 71a19833-19c1-48ed-ab70-889cef2bb423
 
 	/// Custo das vendas com o novo volume e o novo custo por unidade.
 	measure 'Custo simulado' =
@@ -511,19 +496,18 @@ table Medidas
 			    * ( 1 + SELECTEDVALUE ( 'Cenário custo'[Custo (%)], 0 ) / 100 )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Simulação
-		lineageTag: d1a93e8f-448e-4b44-8c59-aca5459b4da5
 
 	/// Receita simulada menos custo simulado.
-	measure 'Lucro bruto simulado' = [Receita simulada] - [Custo simulado]
+	measure 'Lucro bruto simulado' =
+			[Receita simulada] - [Custo simulado]
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Simulação
-		lineageTag: 58cad185-2703-4736-9baf-17f97cb8007a
 
 	/// Lucro bruto simulado a dividir pela receita simulada.
-	measure 'Margem bruta simulada %' = DIVIDE ( [Lucro bruto simulado], [Receita simulada] )
+	measure 'Margem bruta simulada %' =
+			DIVIDE ( [Lucro bruto simulado], [Receita simulada] )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Simulação
-		lineageTag: 64df1c74-b6aa-4a0b-98f8-558441e230a3
 
 	/// Lucro líquido atual mais a diferença de lucro bruto, já sem IRC (20% em 2025, 21% antes). Supõe despesas iguais.
 	measure 'Lucro líquido simulado' =
@@ -533,31 +517,30 @@ table Medidas
 			)
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Simulação
-		lineageTag: 51776320-7b72-4798-b4cd-eb4131158c79
 
 	/// Lucro bruto simulado menos o atual.
-	measure 'Impacto no lucro bruto' = [Lucro bruto simulado] - [Lucro bruto]
+	measure 'Impacto no lucro bruto' =
+			[Lucro bruto simulado] - [Lucro bruto]
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Simulação
-		lineageTag: 5f73a7b4-30f2-4804-b3e6-caacdb0aab0a
 
 	/// Receita atual, simulada ou a diferença, conforme a linha.
-	measure 'Cenário receita' = SWITCH ( SELECTEDVALUE ( 'Cenários'[ordem] ), 1, [Receita líquida], 2, [Receita simulada], 3, [Receita simulada] - [Receita líquida] )
+	measure 'Cenário receita' =
+			SWITCH ( SELECTEDVALUE ( 'Cenários'[ordem] ), 1, [Receita líquida], 2, [Receita simulada], 3, [Receita simulada] - [Receita líquida] )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Simulação
-		lineageTag: dacf023a-f9c9-4f87-b396-f61ab4cbeb9c
 
 	/// Custo atual, simulado ou a diferença, conforme a linha.
-	measure 'Cenário custo das vendas' = SWITCH ( SELECTEDVALUE ( 'Cenários'[ordem] ), 1, [Custo das vendas], 2, [Custo simulado], 3, [Custo simulado] - [Custo das vendas] )
+	measure 'Cenário custo das vendas' =
+			SWITCH ( SELECTEDVALUE ( 'Cenários'[ordem] ), 1, [Custo das vendas], 2, [Custo simulado], 3, [Custo simulado] - [Custo das vendas] )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Simulação
-		lineageTag: 775ea3c2-2db8-47aa-956e-a042edb87974
 
 	/// Lucro bruto atual, simulado ou a diferença, conforme a linha.
-	measure 'Cenário lucro bruto' = SWITCH ( SELECTEDVALUE ( 'Cenários'[ordem] ), 1, [Lucro bruto], 2, [Lucro bruto simulado], 3, [Impacto no lucro bruto] )
+	measure 'Cenário lucro bruto' =
+			SWITCH ( SELECTEDVALUE ( 'Cenários'[ordem] ), 1, [Lucro bruto], 2, [Lucro bruto simulado], 3, [Impacto no lucro bruto] )
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Simulação
-		lineageTag: 46bed8f5-a6f8-41c9-b19b-4bcf2753bbf2
 
 	/// Lucro líquido atual, simulado ou a diferença, conforme a linha.
 	measure 'Cenário lucro líquido' =
@@ -567,16 +550,37 @@ table Medidas
 			)
 		formatString: #,0 €;-#,0 €;0 €
 		displayFolder: Simulação
-		lineageTag: 3cd64c1d-68ce-4c2e-a10d-74e2154d01ed
+
+	/// Clientes registados, com ou sem compras no período. Serve para contar os segmentos RFM.
+	measure 'Número de clientes' =
+			CALCULATE ( COUNTROWS ( Cliente ), KEEPFILTERS ( Cliente[id_cliente] <> 0 ) )
+		formatString: #,0
+		displayFolder: Clientes
+
+	/// Produtos do catálogo, com ou sem vendas no período. Serve para contar as classes ABC.
+	measure 'Número de produtos' =
+			COUNTROWS ( Produto )
+		formatString: #,0
+		displayFolder: Operações
+
+	/// Parte da receita das linhas visíveis no quadro.
+	measure 'Peso na receita %' =
+			DIVIDE ( [Receita líquida], CALCULATE ( [Receita líquida], ALLSELECTED () ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Comparações
+
+	/// Receita líquida de 2023 a 2025, seja qual for o período escolhido.
+	measure 'Receita nos três anos' =
+			CALCULATE ( [Receita líquida], REMOVEFILTERS ( Data ) )
+		formatString: #,0 €;-#,0 €;0 €
+		displayFolder: Clientes
 
 	column vazio
 		dataType: string
 		isHidden
-		lineageTag: 1e4cfdd5-63fb-4683-bb89-f14567acd2fa
 		summarizeBy: none
 		sourceColumn: vazio
 
 	partition Medidas = m
 		mode: import
 		source = #table(type table [vazio = text], {})
-

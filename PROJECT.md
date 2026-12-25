@@ -4,8 +4,8 @@ Ler este ficheiro primeiro, seja no Claude ou no Codex. Atualizar no fim de cada
 
 ## Onde ficámos
 
-- **Fase atual:** 4 terminada e testada. Segue-se a 5.
-- **Próximo passo:** fase 5. Criar RFM e ABC em SQL, na estrela, e mostrá-los nas páginas Clientes e Stock. Depois anomalias, simulações e estudo de caso.
+- **Fase atual:** 5, análises. Contas, testes e estudo de caso prontos. Falta o último passo no Power BI.
+- **Próximo passo:** no Power BI, aplicar as alterações pendentes, ver as páginas Clientes e Stock (têm quadros novos), guardar e gravar de novo como `BPI.pbix`. O .pbix atual ainda é o da fase 4. Depois, fase 6.
 - **Para mudar o relatório:** fechar o Power BI, alterar `src/relatorio` ou `powerbi/medidas.dax` e correr `reabrir_powerbi.ps1`. No fim, guardar de novo como .pbix.
 - **Última atualização:** 25/12/2026.
 
@@ -13,9 +13,9 @@ Ler este ficheiro primeiro, seja no Claude ou no Codex. Atualizar no fim de cada
 
 | | |
 |---|---|
-| Feito e testado | Fases 1 a 4. SQL com 31 testes. 37 KPIs em 6 contextos: 222 comparações entre DAX e SQL, nenhuma diferente. Páginas, filtro de loja, navegação, dica, detalhe e simulação vistos no Power BI (`evidencias/fase-4.txt`) |
-| Feito, por testar | Reabrir o `BPI.pbix`. Filtros de trimestre, canal e categoria escolhidos com o rato. Leitor de ecrã e teclado |
-| Pendente | Fases 5 e 6 (RFM e ABC ainda não estão nas páginas) |
+| Feito e testado | Fases 1 a 4. RFM e ABC refeitos em Python a partir do `core`, iguais. A decomposição soma a queda do lucro. 35 testes. DAX igual ao SQL em 222 comparações e em 10 segmentos e classes |
+| Feito, por testar | Aspeto dos quadros RFM (Clientes) e ABC (Stock) no Power BI. Reabrir o `BPI.pbix`. Filtros de trimestre, canal e categoria escolhidos com o rato. Leitor de ecrã e teclado |
+| Pendente | Fase 6 |
 
 ## Objetivo
 
@@ -42,5 +42,6 @@ Projeto de Business Intelligence para portefólio, para vagas de início de carr
 - [Fases](ROADMAP.md)
 - [Decisões](DECISOES.md)
 - [Instalação e carregamento](docs/INSTALACAO.md)
+- [Estudo de caso](docs/ESTUDO_DE_CASO.md)
 - [Dicionário de KPIs](docs/KPIS.md)
-- Lições: [fase 1](docs/aprendizagem/fase-1.md), [fase 2](docs/aprendizagem/fase-2.md), [fase 3](docs/aprendizagem/fase-3.md), [fase 4](docs/aprendizagem/fase-4.md)
+- Lições: [fase 1](docs/aprendizagem/fase-1.md), [fase 2](docs/aprendizagem/fase-2.md), [fase 3](docs/aprendizagem/fase-3.md), [fase 4](docs/aprendizagem/fase-4.md), [fase 5](docs/aprendizagem/fase-5.md)

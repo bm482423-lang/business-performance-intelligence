@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "marketing_comparacao",
   "position": {
     "x": 24,
     "y": 226,
     "z": 1300,
+    "width": 612.0,
     "height": 266,
-    "width": 612,
     "tabOrder": 1300
   },
   "visual": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Campanha.campanha",
-              "nativeQueryRef": "campanha",
-              "active": true
+              "nativeQueryRef": "campanha"
             }
           ]
         },
@@ -82,7 +81,8 @@
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {

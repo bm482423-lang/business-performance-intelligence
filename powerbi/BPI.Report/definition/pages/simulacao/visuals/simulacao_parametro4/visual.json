@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "simulacao_parametro4",
   "position": {
-    "x": 954,
+    "x": 954.0,
     "y": 156,
     "z": 11000,
+    "width": 302.0,
     "height": 102,
-    "width": 302,
     "tabOrder": 1000
   },
   "visual": {
@@ -28,7 +28,6 @@
               },
               "queryRef": "Cenário volume.Volume (%)",
               "nativeQueryRef": "Volume (%)",
-              "active": true,
               "displayName": "Volume vendido (%)"
             }
           ]

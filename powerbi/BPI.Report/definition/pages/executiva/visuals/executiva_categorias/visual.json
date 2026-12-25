@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "executiva_categorias",
   "position": {
     "x": 792,
     "y": 250,
     "z": 1800,
-    "height": 246,
     "width": 464,
+    "height": 246,
     "tabOrder": 1800
   },
   "visual": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Categoria.categoria",
-              "nativeQueryRef": "categoria",
-              "active": true
+              "nativeQueryRef": "categoria"
             }
           ]
         },
@@ -66,7 +65,8 @@
             },
             "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {

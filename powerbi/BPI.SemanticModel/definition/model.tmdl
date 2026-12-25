@@ -3,9 +3,7 @@ model Model
 	defaultPowerBIDataSourceVersion: powerBI_V3
 	sourceQueryCulture: pt-PT
 
-annotation __PBI_TimeIntelligenceEnabled = 0
-
-annotation PBI_ProTooling = ["DevMode"]
+	annotation __PBI_TimeIntelligenceEnabled = 0
 
 ref table Medidas
 ref table Data
@@ -32,6 +30,3 @@ ref table 'Cenário preço'
 ref table 'Cenário custo'
 ref table 'Cenário desconto'
 ref table 'Cenário volume'
-
-ref cultureInfo pt-PT
-

@@ -1,31 +1,26 @@
 table Data
-	lineageTag: a519d80e-ba76-479a-915e-6e08abbf13cb
 	dataCategory: Time
 
 	column data
 		dataType: dateTime
 		isKey
 		formatString: dd/mm/yyyy
-		lineageTag: b277f33b-82e9-4f16-bf00-7cee88cb5ca8
 		summarizeBy: none
 		sourceColumn: data
 
 	column ano
 		dataType: int64
-		lineageTag: 4866ff3f-0ddb-41ac-a5f3-17fa4f7f8b43
 		summarizeBy: none
 		sourceColumn: ano
 
 	column num_trimestre
 		dataType: int64
 		isHidden
-		lineageTag: 791cbf86-c8ef-4714-9755-ad35384a7c4d
 		summarizeBy: none
 		sourceColumn: num_trimestre
 
 	column trimestre
 		dataType: string
-		lineageTag: ddd11d2c-1cf0-4e7e-9369-8cd63adc69a5
 		summarizeBy: none
 		sourceColumn: trimestre
 		sortByColumn: num_trimestre
@@ -33,13 +28,11 @@ table Data
 	column num_mes
 		dataType: int64
 		isHidden
-		lineageTag: 10f411b0-a8f1-4c5f-abf5-bbcb800270f0
 		summarizeBy: none
 		sourceColumn: num_mes
 
 	column mes
 		dataType: string
-		lineageTag: 6dbcc75b-77e5-4abd-b20f-fc09e72af474
 		summarizeBy: none
 		sourceColumn: mes
 		sortByColumn: num_mes
@@ -47,13 +40,11 @@ table Data
 	column num_ano_mes
 		dataType: int64
 		isHidden
-		lineageTag: e60e5f3a-6010-4de0-858d-beb8725e4343
 		summarizeBy: none
 		sourceColumn: num_ano_mes
 
 	column ano_mes
 		dataType: string
-		lineageTag: 97db489f-206d-4602-9b76-d7344baef7de
 		summarizeBy: none
 		sourceColumn: ano_mes
 		sortByColumn: num_ano_mes
@@ -61,30 +52,24 @@ table Data
 	column num_dia_semana
 		dataType: int64
 		isHidden
-		lineageTag: a917a21a-3b59-4914-868e-34ecd331512a
 		summarizeBy: none
 		sourceColumn: num_dia_semana
 
 	column dia_semana
 		dataType: string
-		lineageTag: 64b3a119-4c70-44c0-b552-afb71fbd1b95
 		summarizeBy: none
 		sourceColumn: dia_semana
 		sortByColumn: num_dia_semana
 
 	hierarchy Calendário
-		lineageTag: 58c7f32f-1368-41cd-8a4a-ec54f58cbb31
 
 		level Ano
-			lineageTag: f03e98ba-3104-4155-934b-ee29976f174f
 			column: ano
 
 		level Trimestre
-			lineageTag: 3f2d8a7e-e852-4e7f-a8c4-731ea2ff96c0
 			column: trimestre
 
 		level Mês
-			lineageTag: b745fd9e-6dd4-4989-94e7-98863e73b340
 			column: mes
 
 	partition Data = m
@@ -96,4 +81,3 @@ table Data
 				    Tipos = Table.TransformColumnTypes(Tabela, {{"data", type date}, {"ano", Int64.Type}, {"num_trimestre", Int64.Type}, {"trimestre", type text}, {"num_mes", Int64.Type}, {"mes", type text}, {"num_ano_mes", Int64.Type}, {"ano_mes", type text}, {"num_dia_semana", Int64.Type}, {"dia_semana", type text}})
 				in
 				    Tipos
-

@@ -1,53 +1,45 @@
 table 'Stock mensal'
-	lineageTag: 1cf5c95b-c33c-4888-816c-87f11e367d87
 
 	column data
 		dataType: dateTime
 		isHidden
 		formatString: dd/mm/yyyy
-		lineageTag: 3fba5a43-8db6-4fe0-a809-be7078617901
 		summarizeBy: none
 		sourceColumn: data
 
 	column id_local
 		dataType: int64
 		isHidden
-		lineageTag: 7a4f0841-aaa2-405f-ba57-cb1c4c07d4e1
 		summarizeBy: none
 		sourceColumn: id_local
 
 	column id_produto
 		dataType: int64
 		isHidden
-		lineageTag: 77ae0c0e-3890-4463-af0f-6e397f0f02b1
 		summarizeBy: none
 		sourceColumn: id_produto
 
 	column quantidade_final
 		dataType: int64
 		isHidden
-		lineageTag: e76738a0-3cb4-44c5-94ea-020af273a86f
 		summarizeBy: none
 		sourceColumn: quantidade_final
 
 	column valor_stock
 		dataType: decimal
 		isHidden
-		lineageTag: 2526a9ae-6825-4de2-80c3-b6b1e1b45b0f
 		summarizeBy: none
 		sourceColumn: valor_stock
 
 	column dias_rutura
 		dataType: int64
 		isHidden
-		lineageTag: 2a5b5b8f-5134-4f83-8420-7cea15779819
 		summarizeBy: none
 		sourceColumn: dias_rutura
 
 	column dias_observados
 		dataType: int64
 		isHidden
-		lineageTag: 324f7ea8-4c47-4521-ad33-db093b63bcc8
 		summarizeBy: none
 		sourceColumn: dias_observados
 
@@ -60,4 +52,3 @@ table 'Stock mensal'
 				    Tipos = Table.TransformColumnTypes(Tabela, {{"data", type date}, {"id_local", Int64.Type}, {"id_produto", Int64.Type}, {"quantidade_final", Int64.Type}, {"valor_stock", Currency.Type}, {"dias_rutura", Int64.Type}, {"dias_observados", Int64.Type}})
 				in
 				    Tipos
-

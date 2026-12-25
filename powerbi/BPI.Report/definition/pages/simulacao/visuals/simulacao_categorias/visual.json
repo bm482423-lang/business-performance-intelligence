@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "simulacao_categorias",
   "position": {
     "x": 24,
     "y": 478,
     "z": 1600,
-    "height": 230,
     "width": 760,
+    "height": 230,
     "tabOrder": 1600
   },
   "visual": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Categoria.categoria",
-              "nativeQueryRef": "categoria",
-              "active": true
+              "nativeQueryRef": "categoria"
             }
           ]
         },
@@ -82,7 +81,8 @@
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {

@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "executiva_kpi5",
   "position": {
-    "x": 1016,
+    "x": 1016.0,
     "y": 156,
     "z": 1500,
-    "width": 240,
+    "width": 240.0,
     "height": 62,
     "tabOrder": 1500
   },

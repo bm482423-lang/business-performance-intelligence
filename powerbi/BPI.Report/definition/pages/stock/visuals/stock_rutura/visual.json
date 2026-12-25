@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "stock_rutura",
   "position": {
-    "x": 644,
+    "x": 422,
     "y": 226,
     "z": 1400,
+    "width": 360,
     "height": 236,
-    "width": 612,
     "tabOrder": 1400
   },
   "visual": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Data.mes",
-              "nativeQueryRef": "mes",
-              "active": true
+              "nativeQueryRef": "mes"
             }
           ]
         },
@@ -66,7 +65,8 @@
             },
             "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {

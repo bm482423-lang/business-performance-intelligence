@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "simulacao_quadro",
   "position": {
     "x": 24,
     "y": 334,
     "z": 1500,
-    "height": 136,
     "width": 760,
+    "height": 136,
     "tabOrder": 1500
   },
   "visual": {
@@ -108,7 +108,8 @@
             },
             "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {

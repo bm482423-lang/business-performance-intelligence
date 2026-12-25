@@ -4,6 +4,7 @@
 --
 -- Uso:  SELECT * FROM quality.kpis_core(2025, NULL, NULL, NULL);
 -- NULL num filtro significa "todos". Um KPI vazio significa "não se aplica".
+DROP VIEW IF EXISTS quality.v_kpis_referencia;
 DROP FUNCTION IF EXISTS quality.kpis_core;
 CREATE FUNCTION quality.kpis_core(p_ano int, p_local int, p_categoria int, p_canal int)
 RETURNS TABLE (kpi text, valor numeric) LANGUAGE sql STABLE AS $$

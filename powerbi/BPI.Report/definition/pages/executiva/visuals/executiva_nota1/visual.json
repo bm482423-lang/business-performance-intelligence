@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "executiva_nota1",
   "position": {
-    "x": 24,
+    "x": 24.0,
     "y": 218,
     "z": 800,
-    "width": 240,
+    "width": 240.0,
     "height": 24,
     "tabOrder": 800
   },

@@ -1,0 +1,151 @@
+Resultados das consultas de sql/04_analises/04_estudo_de_caso.sql, 25/12/2026, conjunto completo
+
+1. Resultados de 2024 e 2025
+  ano   receita     custo_vendas  lucro_bruto  diretas    centrais   campanhas  resultado_operacional  irc       lucro_liquido  margem_bruta_pct  margem_liquida_pct
+  2024  2192702.39  1340202.72    852499.67    471642.39  152515.1   15422.38   212919.8               44713.2   168206.6       38.9              7.7
+  2025  2398166.86  1520405.45    877761.41    504407.55  158431.68  59816.68   155105.5               31021.08  124084.42      36.6              5.2
+
+2. O que fez mudar o lucro líquido. A soma dá a diferença exata.
+  ordem  fator                         efeito
+  1      Mais unidades vendidas        44721.93
+  2      Composição das vendas         -1581
+  3      Preço de tabela               72144.51
+  4      Descontos                     -48176.28
+  5      Custo dos produtos            -72117.12
+  6      Produtos novos ou sem vendas  33806.81
+  7      Devoluções                    -3537.1
+  8      Despesas das lojas e online   -32765.16
+  9      Custos centrais               -5916.58
+  10     Campanhas                     -44394.3
+  11     IRC estimado                  13692.12
+
+3. O efeito do custo e do desconto, por categoria
+  categoria                custo   desconto  preco
+  Casa e Cozinha           -34112  -6502     10670
+  Eletrónica e Acessórios  -14601  -10931    19237
+  Jardim                   -4358   -9496     7512
+  Desporto                 -4189   -5125     7036
+  Brinquedos               -3423   -2703     5837
+  Têxteis-lar              -3206   -4345     6232
+  Beleza                   -2842   -3609     5696
+  Decoração                -1908   -1981     3933
+  Papelaria                -1893   -2102     3546
+  Mercearia Gourmet        -1586   -1382     2446
+
+4. Descontos dados em campanhas
+  ano   campanha                  desconto  desconto_pct
+  2024  Black Friday 2024         17908     20
+  2024  Sem campanha              5385      0.2
+  2024  Primavera no Jardim 2024  2530      15
+  2024  Saldos de Inverno 2024    2527      20
+  2024  Natal 2024                2020      10
+  2024  Regresso às Aulas 2024    836       10
+  2025  Semana Louca 2025         51268     35
+  2025  Black Friday 2025         19462     20
+  2025  Sem campanha              5598      0.2
+  2025  Saldos de Inverno 2025    2935      20
+  2025  Primavera no Jardim 2025  2667      15
+  2025  Natal 2025                2603      10
+  2025  Regresso às Aulas 2025    962       10
+
+5. Retorno das campanhas de 2025
+  campanha                  receita_atribuida  lucro_bruto_atribuido  investimento  roas   roi_pct
+  Semana Louca 2025         95214.28           6073.78                42846.41      2.22   -85.8
+  Black Friday 2025         77848.39           16444.99               10928.84      7.12   50.5
+  Primavera no Jardim 2025  15116.7            4987.58                2108.4        7.17   136.6
+  Saldos de Inverno 2025    11739.28           4418.73                1428.32       8.22   209.4
+  Natal 2025                23443.23           7969.55                1736.09       13.5   359.1
+  Regresso às Aulas 2025    8661.85            3555.5                 768.62        11.27  362.6
+
+6. Semana Louca (10/05 a 08/06): os mesmos dias em cada ano, antes de devoluções
+  ano   unidades  receita  lucro_bruto
+  2023  7087      156273   62965
+  2024  8067      179145   71869
+  2025  9339      160171   31506
+
+7. Ritmo do ano antes da campanha: lucro bruto de janeiro a abril
+  ano   lucro_bruto
+  2023  235338
+  2024  263775
+  2025  287495
+
+8. Casa e Cozinha por ano
+  ano   categoria       receita    lucro_bruto  margem_pct  crescimento_pct  variacao_margem_pp
+  2023  Casa e Cozinha  292696.02  128668.03    44
+  2024  Casa e Cozinha  317879.71  139910.07    44          8.6              0.1
+  2025  Casa e Cozinha  349901.05  122820.24    35.1        10.1             -8.9
+
+9. Loja Setúbal por ano
+  ano   local         receita    lucro_bruto  diretas   resultado_direto  custos_repartidos  resultado_apos_reparticao
+  2023  Loja Setúbal  120840.44  45661        27049.38  18611.62          9739.92            8871.7
+  2024  Loja Setúbal  119261.18  45559.25     28192.95  17366.3           9134.13            8232.17
+  2025  Loja Setúbal  99387.21   35608.64     29060.25  6548.39           9044.87            -2496.48
+
+10. Fornecedor 001: pontualidade e rutura dos seus produtos
+  ano   fornecedor      entregas  prazo_real  prazo_previsto  a_tempo_pct
+  2023  Fornecedor 001  1619      10          10              61.1
+  2024  Fornecedor 001  2021      10          10              59.7
+  2025  Fornecedor 001  1970      12.9        10              20.8
+
+  ano   do_fornecedor_001  rutura_pct
+  2023  False              1.84
+  2024  False              2.21
+  2025  False              2.24
+  2023  True               1.61
+  2024  True               1.92
+  2025  True               2.39
+
+11. Anomalias assinaladas
+  sinal                 onde                     ano   periodo  unidade                  valor  distancia
+  Atraso de fornecedor  Fornecedor 001           2025  1        % do prazo acordado      29.9   17.8
+  Atraso de fornecedor  Fornecedor 001           2025  2        % do prazo acordado      29.3   17.4
+  Atraso de fornecedor  Fornecedor 001           2025  3        % do prazo acordado      29.4   17.5
+  Atraso de fornecedor  Fornecedor 001           2025  4        % do prazo acordado      29.7   17.7
+  Atraso de fornecedor  Fornecedor 004           2025  4        % do prazo acordado      -6.5   -3.9
+  Atraso de fornecedor  Fornecedor 011           2024  1        % do prazo acordado      6.9    4.1
+  Atraso de fornecedor  Fornecedor 038           2023  1        % do prazo acordado      -5.9   -3.6
+  Margem de categoria   Beleza                   2025  5        pp face ao ano anterior  -10.6  -30.5
+  Margem de categoria   Beleza                   2025  6        pp face ao ano anterior  -3.6   -10.3
+  Margem de categoria   Brinquedos               2025  5        pp face ao ano anterior  -13.5  -38.9
+  Margem de categoria   Brinquedos               2025  6        pp face ao ano anterior  -4.3   -12.2
+  Margem de categoria   Casa e Cozinha           2025  3        pp face ao ano anterior  -9     -25.8
+  Margem de categoria   Casa e Cozinha           2025  4        pp face ao ano anterior  -8.9   -25.6
+  Margem de categoria   Casa e Cozinha           2025  5        pp face ao ano anterior  -22.5  -64.9
+  Margem de categoria   Casa e Cozinha           2025  6        pp face ao ano anterior  -12.8  -37
+  Margem de categoria   Casa e Cozinha           2025  7        pp face ao ano anterior  -8.8   -25.2
+  Margem de categoria   Casa e Cozinha           2025  8        pp face ao ano anterior  -9.1   -26.2
+  Margem de categoria   Casa e Cozinha           2025  9        pp face ao ano anterior  -9     -25.7
+  Margem de categoria   Casa e Cozinha           2025  10       pp face ao ano anterior  -9.1   -26.2
+  Margem de categoria   Casa e Cozinha           2025  11       pp face ao ano anterior  -9.4   -26.9
+  Margem de categoria   Casa e Cozinha           2025  12       pp face ao ano anterior  -9.2   -26.3
+  Margem de categoria   Decoração                2025  5        pp face ao ano anterior  -10    -28.8
+  Margem de categoria   Decoração                2025  6        pp face ao ano anterior  -1.9   -5.3
+  Margem de categoria   Desporto                 2025  5        pp face ao ano anterior  -12    -34.6
+  Margem de categoria   Desporto                 2025  6        pp face ao ano anterior  -4.3   -12.3
+  Margem de categoria   Eletrónica e Acessórios  2025  5        pp face ao ano anterior  -16.8  -48.5
+  Margem de categoria   Eletrónica e Acessórios  2025  6        pp face ao ano anterior  -5.2   -14.8
+  Margem de categoria   Jardim                   2025  5        pp face ao ano anterior  -12.7  -36.6
+  Margem de categoria   Jardim                   2025  6        pp face ao ano anterior  -4.3   -12.2
+  Margem de categoria   Mercearia Gourmet        2025  5        pp face ao ano anterior  -13.5  -38.9
+  Margem de categoria   Mercearia Gourmet        2025  6        pp face ao ano anterior  -3.9   -11.2
+  Margem de categoria   Papelaria                2025  5        pp face ao ano anterior  -12.2  -35
+  Margem de categoria   Papelaria                2025  6        pp face ao ano anterior  -3.4   -9.5
+  Margem de categoria   Têxteis-lar              2024  1        pp face ao ano anterior  1.2    3.5
+  Margem de categoria   Têxteis-lar              2025  5        pp face ao ano anterior  -12.1  -34.9
+  Margem de categoria   Têxteis-lar              2025  6        pp face ao ano anterior  -4.3   -12.3
+  Receita de loja       Loja Setúbal             2025  3        pp face à loja típica    -32.4  -3.6
+
+12. Segmentos RFM e classes ABC
+  segmento_rfm             clientes  vendas_3_anos
+  Melhores clientes        1705      2341198
+  Não identificado         1         1834750
+  Regulares                1737      1001217
+  Em risco                 1368      918499
+  Recentes, a desenvolver  1768      463510
+  Inativos                 2109      286834
+  Sem compras              1313
+
+  classe_abc  produtos  stock_medio
+  A           333       273283
+  B           356       114603
+  C           311       44615

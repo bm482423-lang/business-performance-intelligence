@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "financeira_dr",
   "position": {
-    "x": 644,
+    "x": 644.0,
     "y": 226,
     "z": 1400,
+    "width": 612.0,
     "height": 260,
-    "width": 612,
     "tabOrder": 1400
   },
   "visual": {
@@ -108,7 +108,8 @@
             },
             "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {

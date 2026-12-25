@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "executiva_titulo",
   "position": {
     "x": 24,
     "y": 0,
     "z": 0,
-    "height": 46,
     "width": 900,
+    "height": 46,
     "tabOrder": 0
   },
   "visual": {
@@ -21,10 +21,10 @@
                   {
                     "value": "Visão geral executiva",
                     "textStyle": {
-                      "fontWeight": "bold",
-                      "fontFamily": "Segoe UI",
                       "fontSize": "18pt",
-                      "color": "#1b2430"
+                      "color": "#1B2430",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
                     }
                   }
                 ]

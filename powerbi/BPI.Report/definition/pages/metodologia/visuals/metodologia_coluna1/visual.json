@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "metodologia_coluna1",
   "position": {
-    "x": 24,
+    "x": 24.0,
     "y": 160,
     "z": 400,
-    "width": 405.33333333333331,
+    "width": 405.3333333333333,
     "height": 548,
     "tabOrder": 400
   },

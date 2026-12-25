@@ -1,32 +1,27 @@
 table 'Custos de campanha'
-	lineageTag: 33932358-e2fd-4722-b4bf-4d9cf9325065
 
 	column data
 		dataType: dateTime
 		isHidden
 		formatString: dd/mm/yyyy
-		lineageTag: 8fa99a5b-1340-4db1-8bc6-ddafd2ee7a02
 		summarizeBy: none
 		sourceColumn: data
 
 	column id_campanha
 		dataType: int64
 		isHidden
-		lineageTag: 98735664-902b-4089-b077-937727f46813
 		summarizeBy: none
 		sourceColumn: id_campanha
 
 	column id_canal
 		dataType: int64
 		isHidden
-		lineageTag: f41cd3a0-a1b4-41f9-b58a-3b5530265be8
 		summarizeBy: none
 		sourceColumn: id_canal
 
 	column custo
 		dataType: decimal
 		isHidden
-		lineageTag: 700dc093-ed15-40d5-9516-17a9f2c9d77a
 		summarizeBy: none
 		sourceColumn: custo
 
@@ -39,4 +34,3 @@ table 'Custos de campanha'
 				    Tipos = Table.TransformColumnTypes(Tabela, {{"data", type date}, {"id_campanha", Int64.Type}, {"id_canal", Int64.Type}, {"custo", Currency.Type}})
 				in
 				    Tipos
-

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "detalhe_linhas",
   "position": {
     "x": 24,
     "y": 126,
     "z": 600,
-    "height": 550,
     "width": 1232,
+    "height": 550,
     "tabOrder": 600
   },
   "visual": {
@@ -183,7 +183,8 @@
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {

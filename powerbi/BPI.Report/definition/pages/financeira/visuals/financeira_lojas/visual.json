@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "financeira_lojas",
   "position": {
     "x": 24,
     "y": 494,
     "z": 1500,
-    "height": 214,
     "width": 800,
+    "height": 214,
     "tabOrder": 1500
   },
   "visual": {
@@ -138,7 +138,8 @@
             },
             "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {

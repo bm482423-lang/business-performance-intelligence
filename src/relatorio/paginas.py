@@ -129,19 +129,22 @@ def clientes():
                     ("Retenção anual", "Retenção %"), ("CLV (estimado)", "CLV estimado"), ("Ticket médio", "Ticket médio")])
     p.junta("novos", MARGEM, 226, MEIO, 236, "clusteredColumnChart", {"Category": ["Data.mes"], "Y": [m("Novos clientes")]}, ROTULOS,
             "Novos clientes por mês", ("Data.mes", "Ascending"))
-    p.junta("idades", MARGEM + MEIO + ESPACO, 226, MEIO, 236, "clusteredBarChart",
-            {"Category": ["Cliente.escalao_etario"], "Y": [m("Receita líquida")]}, juntar(ROTULOS), "Receita por escalão etário",
-            ("Cliente.escalao_etario", "Ascending"))
+    p.junta("segmentos", MARGEM + MEIO + ESPACO, 226, MEIO, 236, "tableEx",
+            {"Values": [("Cliente.segmento_rfm", "Segmento RFM"), (m("Número de clientes"), "Clientes"), (m("Receita líquida"), "Receita do período"),
+                        (m("Peso na receita %"), "Peso"), (m("Receita nos três anos"), "Receita 2023-2025")]}, None,
+            "Segmentos de clientes (RFM em 31/12/2025)", (m("Receita nos três anos"), "Descending"),
+            filtros=sem_valor("Cliente.segmento_rfm", "Não identificado"))
     p.junta("lista", MARGEM, 470, 800, 238, "tableEx",
-            {"Values": [("Cliente.cliente", "Cliente"), ("Cliente.distrito", "Distrito"), (m("Receita líquida"), "Receita"),
+            {"Values": [("Cliente.cliente", "Cliente"), ("Cliente.segmento_rfm", "Segmento"), (m("Receita líquida"), "Receita"),
                         (m("Lucro bruto"), "Lucro bruto"), (m("Encomendas"), "Encomendas"), (m("Ticket médio"), "Ticket médio")]}, None,
             "Clientes identificados, do maior lucro bruto para o menor", (m("Lucro bruto"), "Descending"),
             filtros=sem_valor("Cliente.cliente", "Não identificado"))
     p.texto("hipoteses", MARGEM + 808, 470, 424, 238, [
         ("O que é medido e o que é estimado", True),
-        "Medido: clientes ativos, novos clientes, frequência e retenção. Só contam compras de clientes identificados.",
-        "Retenção: dos clientes que compraram no ano anterior, quantos voltaram a comprar neste. Só aparece com um ano inteiro.",
-        "CLV (estimado): lucro bruto anual por cliente a dividir por (1 - retenção). Supõe margem e retenção constantes e não desconta o valor do dinheiro no tempo."], fundo=True)
+        "RFM: notas de 1 a 5 para a última compra, o número de compras e o valor, nos três anos. O segmento é o de 31/12/2025, seja qual for o ano escolhido.",
+        "Só contam compras de clientes identificados.",
+        "Retenção: dos clientes que compraram no ano anterior, quantos voltaram a comprar neste. Pede um ano inteiro.",
+        "CLV (estimado): lucro bruto anual por cliente a dividir por (1 - retenção). Supõe margem e retenção constantes."], fundo=True)
     return p
 
 
@@ -149,16 +152,20 @@ def stock():
     p = base("stock", "Stock e operações", "Stock")
     p.cartoes(156, [("Stock médio (ao custo)", "Stock médio"), ("Rotação por ano", "Rotação de stock"), ("Cobertura (dias)", "Cobertura dias"),
                     ("Taxa de rutura", "Taxa de rutura %"), ("Prazo de entrega (dias)", "Prazo médio de entrega"), ("Entregas a tempo", "Entregas a tempo %")])
-    p.junta("evolucao", MARGEM, 226, MEIO, 236, "clusteredColumnChart", {"Category": ["Data.mes"], "Y": [m("Stock médio")]}, FORMATO_EIXO,
+    p.junta("evolucao", MARGEM, 226, 390, 236, "clusteredColumnChart", {"Category": ["Data.mes"], "Y": [m("Stock médio")]}, FORMATO_EIXO,
             "Valor do stock no fim de cada mês (milhares de €)", ("Data.mes", "Ascending"))
-    p.junta("rutura", MARGEM + MEIO + ESPACO, 226, MEIO, 236, "lineChart", {"Category": ["Data.mes"], "Y": [m("Taxa de rutura %")]}, {"valueAxis": [obj(start=0)]},
+    p.junta("rutura", MARGEM + 398, 226, 360, 236, "lineChart", {"Category": ["Data.mes"], "Y": [m("Taxa de rutura %")]}, {"valueAxis": [obj(start=0)]},
             "Taxa de rutura por mês", ("Data.mes", "Ascending"))
+    p.junta("abc", MARGEM + 766, 226, 466, 236, "tableEx",
+            {"Values": [("Produto.classe_abc", "Classe"), (m("Número de produtos"), "Produtos"), (m("Peso na receita %"), "Peso receita"),
+                        (m("Stock médio"), "Stock médio"), (m("Cobertura dias"), "Cobertura"), (m("Taxa de rutura %"), "Rutura")]}, None,
+            "Classes ABC (A = 80% da receita de 2025)", ("Produto.classe_abc", "Ascending"))
     p.junta("fornecedores", MARGEM, 470, MEIO, 238, "tableEx",
             {"Values": [("Fornecedor.fornecedor", "Fornecedor"), ("Fornecedor.prazo_acordado_dias", "Prazo acordado (dias)"),
                         (m("Prazo médio de entrega"), "Prazo real (dias)"), (m("Entregas a tempo %"), "A tempo")]}, None,
             "Fornecedores, do menos pontual para o mais pontual", (m("Entregas a tempo %"), "Ascending"))
     p.junta("excesso", MARGEM + MEIO + ESPACO, 470, MEIO, 238, "tableEx",
-            {"Values": [("Produto.produto", "Produto"), (m("Stock médio"), "Stock médio"), (m("Cobertura dias"), "Cobertura (dias)"),
+            {"Values": [("Produto.produto", "Produto"), ("Produto.classe_abc", "ABC"), (m("Stock médio"), "Stock médio"), (m("Cobertura dias"), "Cobertura (dias)"),
                         (m("Taxa de rutura %"), "Rutura"), (m("GMROI"), "GMROI")]}, None,
             "Produtos com mais stock parado (cobertura em dias)", (m("Cobertura dias"), "Descending"))
     return p
@@ -232,6 +239,7 @@ def metodologia():
         [("Definições principais", True), "Receita líquida: vendas depois de descontos e devoluções, sem IVA.", "Margem bruta: lucro bruto a dividir pela receita líquida.",
          "Ticket médio: receita líquida a dividir pelas encomendas.", "Rotação: custo das vendas anual a dividir pelo stock médio ao custo.",
          "ROAS: receita atribuída a dividir pelo investimento.", "Retorno sobre custos: usa-se no lugar do ROI da empresa, porque não há dados do capital investido.",
+         "ABC: pela receita de 2025. A são os primeiros 80%, B até 95%, C os restantes.",
          "O dicionário completo está em docs/KPIS.md."],
         [("Quando um valor fica vazio", True), "Um KPI fica vazio se o filtro não lhe fizer sentido. Por exemplo, não há despesas por produto.",
          "2023 não tem ano anterior, por isso não mostra crescimento.",

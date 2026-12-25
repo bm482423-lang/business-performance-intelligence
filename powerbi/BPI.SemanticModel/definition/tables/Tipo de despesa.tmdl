@@ -1,22 +1,18 @@
 table 'Tipo de despesa'
-	lineageTag: 623afc4b-096f-4c56-a857-b5f0b55c7357
 
 	column id_tipo_despesa
 		dataType: int64
 		isHidden
-		lineageTag: b7836f25-cf9d-4b81-90f3-775841aa12c6
 		summarizeBy: none
 		sourceColumn: id_tipo_despesa
 
 	column tipo_despesa
 		dataType: string
-		lineageTag: 63e178a9-fe72-4830-ad56-78ca2fdc3794
 		summarizeBy: none
 		sourceColumn: tipo_despesa
 
 	column grupo_despesa
 		dataType: string
-		lineageTag: 5b9b6e35-554f-49bd-be39-ccf6565bc2a9
 		summarizeBy: none
 		sourceColumn: grupo_despesa
 
@@ -29,4 +25,3 @@ table 'Tipo de despesa'
 				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_tipo_despesa", Int64.Type}, {"tipo_despesa", type text}, {"grupo_despesa", type text}})
 				in
 				    Tipos
-

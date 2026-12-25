@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "comercial_produtos",
   "position": {
     "x": 760,
     "y": 470,
     "z": 1800,
-    "height": 238,
     "width": 496,
+    "height": 238,
     "tabOrder": 1800
   },
   "visual": {
@@ -93,7 +93,8 @@
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {

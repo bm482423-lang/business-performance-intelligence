@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "comercial_lojas",
   "position": {
     "x": 644,
     "y": 226,
     "z": 1500,
-    "height": 236,
     "width": 612,
+    "height": 236,
     "tabOrder": 1500
   },
   "visual": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Local.local",
-              "nativeQueryRef": "local",
-              "active": true
+              "nativeQueryRef": "local"
             }
           ]
         },
@@ -66,7 +65,8 @@
             },
             "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {

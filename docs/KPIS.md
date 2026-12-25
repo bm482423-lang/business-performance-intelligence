@@ -86,6 +86,22 @@ A receita é atribuída a uma campanha quando a linha teve o desconto dessa camp
 | Desvio orçamental % | O mesmo, em percentagem | Desvio / orçada | Idem | % | D L, categoria | |
 | Cumprimento do objetivo % | Parte do objetivo atingida | Receita líquida / orçada | Idem | % | D L, categoria | |
 
+## Segmentos
+
+Calculados em SQL (`sql/03_mart/02_segmentos.sql`), como atributos do cliente e do produto. São de 31/12/2025, seja qual for o ano escolhido no filtro.
+
+| Segmento RFM | Regra (notas de 1 a 5, por quintos, nos três anos) |
+|---|---|
+| Melhores clientes | R de 4 ou 5 e F + M de pelo menos 8 |
+| Recentes, a desenvolver | R de 4 ou 5 e F + M abaixo de 8 |
+| Regulares | R igual a 3 |
+| Em risco | R de 1 ou 2 e F + M de pelo menos 6 |
+| Inativos | R de 1 ou 2 e F + M abaixo de 6 |
+
+R: última compra. F: número de vendas. M: receita depois de devoluções. Quem nunca comprou fica em "Sem compras".
+
+Classe ABC: pela receita líquida de 2025. A são os produtos que fazem os primeiros 80 %, B até 95 %, C os restantes.
+
 ## Simulação
 
 Estimativas, sem consulta de referência em SQL. Com tudo a zero são iguais aos valores reais.

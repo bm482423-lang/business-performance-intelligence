@@ -1,42 +1,35 @@
 table Campanha
-	lineageTag: 1aa6c4c5-6933-44ef-9ae4-54578cc6bb64
 
 	column id_campanha
 		dataType: int64
 		isHidden
-		lineageTag: bd6a9fda-7478-41d9-987f-5175f1de120d
 		summarizeBy: none
 		sourceColumn: id_campanha
 
 	column campanha
 		dataType: string
-		lineageTag: 9228828d-d0cf-4b7c-829f-a98599f519b8
 		summarizeBy: none
 		sourceColumn: campanha
 
 	column tipo_campanha
 		dataType: string
-		lineageTag: bffdbb52-acb7-4a8d-a02b-288f577f2881
 		summarizeBy: none
 		sourceColumn: tipo_campanha
 
 	column data_inicio
 		dataType: dateTime
 		formatString: dd/mm/yyyy
-		lineageTag: 208a03c2-616e-4a3e-a771-05fb40027cb8
 		summarizeBy: none
 		sourceColumn: data_inicio
 
 	column data_fim
 		dataType: dateTime
 		formatString: dd/mm/yyyy
-		lineageTag: 3a88526c-de6f-416e-80f9-86a0836a1f91
 		summarizeBy: none
 		sourceColumn: data_fim
 
 	column desconto_pct
 		dataType: decimal
-		lineageTag: 55e578b9-8c9b-4198-8719-cb231a4c6354
 		summarizeBy: none
 		sourceColumn: desconto_pct
 
@@ -49,4 +42,3 @@ table Campanha
 				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_campanha", Int64.Type}, {"campanha", type text}, {"tipo_campanha", type text}, {"data_inicio", type date}, {"data_fim", type date}, {"desconto_pct", Currency.Type}})
 				in
 				    Tipos
-

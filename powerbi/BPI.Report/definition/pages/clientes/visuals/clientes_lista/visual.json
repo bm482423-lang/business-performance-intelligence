@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "clientes_lista",
   "position": {
     "x": 24,
     "y": 470,
     "z": 1500,
-    "height": 238,
     "width": 800,
+    "height": 238,
     "tabOrder": 1500
   },
   "visual": {
@@ -38,12 +38,12 @@
                       "Entity": "Cliente"
                     }
                   },
-                  "Property": "distrito"
+                  "Property": "segmento_rfm"
                 }
               },
-              "queryRef": "Cliente.distrito",
-              "nativeQueryRef": "distrito",
-              "displayName": "Distrito"
+              "queryRef": "Cliente.segmento_rfm",
+              "nativeQueryRef": "segmento_rfm",
+              "displayName": "Segmento"
             },
             {
               "field": {
@@ -123,7 +123,8 @@
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {

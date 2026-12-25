@@ -1,44 +1,42 @@
 table Produto
-	lineageTag: 147810ce-4fbd-46b3-bf86-f917977f3b76
 
 	column id_produto
 		dataType: int64
 		isHidden
-		lineageTag: e8774136-4a34-41fb-a58f-0b4a22c8b156
 		summarizeBy: none
 		sourceColumn: id_produto
 
 	column produto
 		dataType: string
-		lineageTag: 2b49fbf5-2571-4fdc-aa5d-5c48191107f2
 		summarizeBy: none
 		sourceColumn: produto
 
 	column id_categoria
 		dataType: int64
 		isHidden
-		lineageTag: ecd4a5c9-7a94-4145-88ba-bc885b7cb986
 		summarizeBy: none
 		sourceColumn: id_categoria
 
 	column fornecedor_habitual
 		dataType: string
-		lineageTag: 34d3cb4e-fd81-423e-a452-404ba491c6f3
 		summarizeBy: none
 		sourceColumn: fornecedor_habitual
 
 	column preco_tabela
 		dataType: decimal
-		lineageTag: 9719bbaf-cfe9-41bb-adb8-58d1496781ec
 		summarizeBy: none
 		sourceColumn: preco_tabela
 
 	column data_lancamento
 		dataType: dateTime
 		formatString: dd/mm/yyyy
-		lineageTag: d4ce2e0d-86ff-44c5-8b6d-194830a1b61a
 		summarizeBy: none
 		sourceColumn: data_lancamento
+
+	column classe_abc
+		dataType: string
+		summarizeBy: none
+		sourceColumn: classe_abc
 
 	partition Produto = m
 		mode: import
@@ -46,7 +44,6 @@ table Produto
 				let
 				    Fonte = PostgreSQL.Database(Servidor, BaseDados, [CreateNavigationProperties = false]),
 				    Tabela = Fonte{[Schema = "mart", Item = "dim_produto"]}[Data],
-				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_produto", Int64.Type}, {"produto", type text}, {"id_categoria", Int64.Type}, {"fornecedor_habitual", type text}, {"preco_tabela", Currency.Type}, {"data_lancamento", type date}})
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_produto", Int64.Type}, {"produto", type text}, {"id_categoria", Int64.Type}, {"fornecedor_habitual", type text}, {"preco_tabela", Currency.Type}, {"data_lancamento", type date}, {"classe_abc", type text}})
 				in
 				    Tipos
-

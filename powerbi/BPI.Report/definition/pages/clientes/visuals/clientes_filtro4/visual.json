@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "clientes_filtro4",
   "position": {
-    "x": 768,
+    "x": 768.0,
     "y": 84,
     "z": 10500,
+    "width": 240.0,
     "height": 64,
-    "width": 240,
     "tabOrder": 500
   },
   "visual": {
@@ -28,7 +28,6 @@
               },
               "queryRef": "Canal.canal",
               "nativeQueryRef": "canal",
-              "active": true,
               "displayName": "Canal"
             }
           ]
@@ -103,11 +102,11 @@
         }
       ]
     },
+    "drillFilterOtherVisuals": true,
     "syncGroup": {
       "groupName": "Canal",
       "fieldChanges": true,
       "filterChanges": true
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

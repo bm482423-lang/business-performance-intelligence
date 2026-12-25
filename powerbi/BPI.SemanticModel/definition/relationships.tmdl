@@ -113,4 +113,3 @@ relationship fct_vendas_id_local
 relationship fct_vendas_id_produto
 	fromColumn: Vendas.id_produto
 	toColumn: Produto.id_produto
-

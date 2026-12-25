@@ -1,13 +1,10 @@
 table 'Cenário preço'
-	lineageTag: 56702dd9-4cc0-416b-adbb-cea868075177
 
 	column 'Preço (%)'
 		dataType: int64
-		lineageTag: ef1691ac-57e9-4e9b-a4f0-ba73d201753c
 		summarizeBy: none
 		sourceColumn: [Preço (%)]
 
 	partition 'Cenário preço' = calculated
 		mode: import
 		source = SELECTCOLUMNS(GENERATESERIES(-20, 20, 1), "Preço (%)", [Value])
-

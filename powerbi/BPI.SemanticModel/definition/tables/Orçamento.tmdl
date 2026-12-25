@@ -1,39 +1,33 @@
 table Orçamento
-	lineageTag: b88dc937-4a74-4314-bd27-75a0e9ec0dd4
 
 	column data
 		dataType: dateTime
 		isHidden
 		formatString: dd/mm/yyyy
-		lineageTag: 70ca1e2a-c759-4584-ba5e-370b2af1df0a
 		summarizeBy: none
 		sourceColumn: data
 
 	column id_local
 		dataType: int64
 		isHidden
-		lineageTag: 1a752939-bb99-4392-b4ea-762385e7d029
 		summarizeBy: none
 		sourceColumn: id_local
 
 	column id_categoria
 		dataType: int64
 		isHidden
-		lineageTag: 942d5169-fc76-48e4-88c8-177f37accc4a
 		summarizeBy: none
 		sourceColumn: id_categoria
 
 	column receita_orcada
 		dataType: decimal
 		isHidden
-		lineageTag: 2c7b4846-38d2-408e-aea4-7e7e3b2826e9
 		summarizeBy: none
 		sourceColumn: receita_orcada
 
 	column lucro_bruto_orcado
 		dataType: decimal
 		isHidden
-		lineageTag: fe247e5f-2d8c-4ad6-88bb-3f2b578aec92
 		summarizeBy: none
 		sourceColumn: lucro_bruto_orcado
 
@@ -46,4 +40,3 @@ table Orçamento
 				    Tipos = Table.TransformColumnTypes(Tabela, {{"data", type date}, {"id_local", Int64.Type}, {"id_categoria", Int64.Type}, {"receita_orcada", Currency.Type}, {"lucro_bruto_orcado", Currency.Type}})
 				in
 				    Tipos
-

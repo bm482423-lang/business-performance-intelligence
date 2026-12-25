@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "simulacao_filtro1",
   "position": {
-    "x": 24,
+    "x": 24.0,
     "y": 84,
     "z": 10200,
+    "width": 240.0,
     "height": 64,
-    "width": 240,
     "tabOrder": 200
   },
   "visual": {
@@ -28,7 +28,6 @@
               },
               "queryRef": "Data.ano",
               "nativeQueryRef": "ano",
-              "active": true,
               "displayName": "Ano"
             }
           ]
@@ -145,11 +144,11 @@
         }
       ]
     },
+    "drillFilterOtherVisuals": true,
     "syncGroup": {
       "groupName": "Ano",
       "fieldChanges": true,
       "filterChanges": true
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

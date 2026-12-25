@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "simulacao_parametro3",
   "position": {
-    "x": 644,
+    "x": 644.0,
     "y": 156,
     "z": 10900,
+    "width": 302.0,
     "height": 102,
-    "width": 302,
     "tabOrder": 900
   },
   "visual": {
@@ -28,7 +28,6 @@
               },
               "queryRef": "Cenário desconto.Desconto (pp)",
               "nativeQueryRef": "Desconto (pp)",
-              "active": true,
               "displayName": "Desconto (pontos percentuais)"
             }
           ]

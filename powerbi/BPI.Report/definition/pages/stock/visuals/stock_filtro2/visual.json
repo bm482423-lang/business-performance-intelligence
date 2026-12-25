@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "stock_filtro2",
   "position": {
-    "x": 272,
+    "x": 272.0,
     "y": 84,
     "z": 10300,
+    "width": 240.0,
     "height": 64,
-    "width": 240,
     "tabOrder": 300
   },
   "visual": {
@@ -28,7 +28,6 @@
               },
               "queryRef": "Data.trimestre",
               "nativeQueryRef": "trimestre",
-              "active": true,
               "displayName": "Trimestre"
             }
           ]
@@ -103,11 +102,11 @@
         }
       ]
     },
+    "drillFilterOtherVisuals": true,
     "syncGroup": {
       "groupName": "Trimestre",
       "fieldChanges": true,
       "filterChanges": true
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

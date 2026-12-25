@@ -1,16 +1,13 @@
 table Vendas
-	lineageTag: 4cced1dc-a583-404d-818a-b67257014427
 
 	column id_venda
 		dataType: int64
-		lineageTag: 7ed06010-495f-47b4-bc33-74d061d9761b
 		summarizeBy: none
 		sourceColumn: id_venda
 
 	column num_linha
 		dataType: int64
 		isHidden
-		lineageTag: d98b7905-76e3-4e2c-9b2e-8e29c7737579
 		summarizeBy: none
 		sourceColumn: num_linha
 
@@ -18,84 +15,72 @@ table Vendas
 		dataType: dateTime
 		isHidden
 		formatString: dd/mm/yyyy
-		lineageTag: b48dc4ce-1db5-4fca-8e1f-bcbb2cdf4ce9
 		summarizeBy: none
 		sourceColumn: data
 
 	column id_produto
 		dataType: int64
 		isHidden
-		lineageTag: 50953235-125f-4d5c-9b4a-3cd713676725
 		summarizeBy: none
 		sourceColumn: id_produto
 
 	column id_cliente
 		dataType: int64
 		isHidden
-		lineageTag: 904ad432-c0da-4914-8d84-b8d9b60c0e17
 		summarizeBy: none
 		sourceColumn: id_cliente
 
 	column id_local
 		dataType: int64
 		isHidden
-		lineageTag: 2bc91b73-cd0f-40c1-9596-2420406d59d6
 		summarizeBy: none
 		sourceColumn: id_local
 
 	column id_canal
 		dataType: int64
 		isHidden
-		lineageTag: 9c34e5e6-d8a5-4e62-865c-341fa86f8b37
 		summarizeBy: none
 		sourceColumn: id_canal
 
 	column id_campanha
 		dataType: int64
 		isHidden
-		lineageTag: 05a0e6d1-685a-40de-bc6b-20be1044da9d
 		summarizeBy: none
 		sourceColumn: id_campanha
 
 	column id_colaborador
 		dataType: int64
 		isHidden
-		lineageTag: 42167c96-7167-4661-942d-91ff0bb27613
 		summarizeBy: none
 		sourceColumn: id_colaborador
 
 	column quantidade
 		dataType: int64
 		isHidden
-		lineageTag: 0e2d6b99-7f3c-4f48-ac5a-f3387297ad9f
 		summarizeBy: none
 		sourceColumn: quantidade
 
 	column valor_bruto
 		dataType: decimal
 		isHidden
-		lineageTag: 9ef2f3bf-4246-4172-b3ea-bd5ecf5cf8c9
 		summarizeBy: none
 		sourceColumn: valor_bruto
 
 	column valor_desconto
 		dataType: decimal
 		isHidden
-		lineageTag: d4d62c7f-4a28-43dd-af2d-092628c4be4e
 		summarizeBy: none
 		sourceColumn: valor_desconto
 
 	column valor_liquido
 		dataType: decimal
 		isHidden
-		lineageTag: 3c789078-6ce9-4886-a27d-cd74147ea56b
 		summarizeBy: none
 		sourceColumn: valor_liquido
 
 	column custo_total
 		dataType: decimal
 		isHidden
-		lineageTag: b3efa287-5e28-482f-be8d-6c3b03f9c550
 		summarizeBy: none
 		sourceColumn: custo_total
 
@@ -108,4 +93,3 @@ table Vendas
 				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_venda", Int64.Type}, {"num_linha", Int64.Type}, {"data", type date}, {"id_produto", Int64.Type}, {"id_cliente", Int64.Type}, {"id_local", Int64.Type}, {"id_canal", Int64.Type}, {"id_campanha", Int64.Type}, {"id_colaborador", Int64.Type}, {"quantidade", Int64.Type}, {"valor_bruto", Currency.Type}, {"valor_desconto", Currency.Type}, {"valor_liquido", Currency.Type}, {"custo_total", Currency.Type}})
 				in
 				    Tipos
-

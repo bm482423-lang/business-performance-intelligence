@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "stock_excesso",
   "position": {
-    "x": 644,
+    "x": 644.0,
     "y": 470,
-    "z": 1600,
+    "z": 1700,
+    "width": 612.0,
     "height": 238,
-    "width": 612,
-    "tabOrder": 1600
+    "tabOrder": 1700
   },
   "visual": {
     "visualType": "tableEx",
@@ -29,6 +29,21 @@
               "queryRef": "Produto.produto",
               "nativeQueryRef": "produto",
               "displayName": "Produto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Produto"
+                    }
+                  },
+                  "Property": "classe_abc"
+                }
+              },
+              "queryRef": "Produto.classe_abc",
+              "nativeQueryRef": "classe_abc",
+              "displayName": "ABC"
             },
             {
               "field": {
@@ -108,7 +123,8 @@
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {

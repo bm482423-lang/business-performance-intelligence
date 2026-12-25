@@ -1,16 +1,13 @@
 table 'Linhas DR'
-	lineageTag: 09f626f7-89e5-48db-9c31-6cc1573f976c
 
 	column ordem
 		dataType: int64
 		isHidden
-		lineageTag: a6134a63-c419-42dd-8cbc-0025fefdbec6
 		summarizeBy: none
 		sourceColumn: [ordem]
 
 	column linha
 		dataType: string
-		lineageTag: 41929f86-5fc6-4398-9992-562653578d96
 		summarizeBy: none
 		sourceColumn: [linha]
 		sortByColumn: ordem
@@ -18,11 +15,9 @@ table 'Linhas DR'
 	column tipo
 		dataType: string
 		isHidden
-		lineageTag: 232c7208-2954-419e-a198-17f05a8bbb67
 		summarizeBy: none
 		sourceColumn: [tipo]
 
 	partition 'Linhas DR' = calculated
 		mode: import
 		source = DATATABLE("ordem", INTEGER, "linha", STRING, "tipo", STRING, {{1, "Receita líquida", "Parcela"}, {2, "Custo das vendas", "Parcela"}, {3, "Lucro bruto", "Subtotal"}, {4, "Despesas diretas", "Parcela"}, {5, "Custos centrais", "Parcela"}, {6, "Campanhas", "Parcela"}, {7, "Resultado operacional", "Subtotal"}, {8, "IRC estimado", "Parcela"}, {9, "Lucro líquido", "Subtotal"}})
-

@@ -1,22 +1,18 @@
 table Colaborador
-	lineageTag: 9670787d-88a4-475d-abe7-ac3703b533a2
 
 	column id_colaborador
 		dataType: int64
 		isHidden
-		lineageTag: 096fe260-d068-43e3-bde6-38935eaea6bc
 		summarizeBy: none
 		sourceColumn: id_colaborador
 
 	column colaborador
 		dataType: string
-		lineageTag: efa359a7-c59e-47d8-8a23-b0dde14cbe49
 		summarizeBy: none
 		sourceColumn: colaborador
 
 	column funcao
 		dataType: string
-		lineageTag: dd3f0454-f750-48dc-90aa-0e3be4e2135d
 		summarizeBy: none
 		sourceColumn: funcao
 
@@ -29,4 +25,3 @@ table Colaborador
 				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_colaborador", Int64.Type}, {"colaborador", type text}, {"funcao", type text}})
 				in
 				    Tipos
-

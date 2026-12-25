@@ -1,10 +1,8 @@
 table Receções
-	lineageTag: 0874d23a-cfa7-4496-84ba-6ee616286b52
 
 	column id_encomenda
 		dataType: int64
 		isHidden
-		lineageTag: 225f647b-95bf-4810-ae7b-78147d094e81
 		summarizeBy: none
 		sourceColumn: id_encomenda
 
@@ -12,77 +10,66 @@ table Receções
 		dataType: dateTime
 		isHidden
 		formatString: dd/mm/yyyy
-		lineageTag: 1fec1e74-1bee-4807-ab72-b90214c910d6
 		summarizeBy: none
 		sourceColumn: data
 
 	column id_fornecedor
 		dataType: int64
 		isHidden
-		lineageTag: e9385eae-9605-4aa8-94c7-31350796e880
 		summarizeBy: none
 		sourceColumn: id_fornecedor
 
 	column id_local
 		dataType: int64
 		isHidden
-		lineageTag: dbf5c98a-8937-4ff6-bb4f-317f0fc0e8ab
 		summarizeBy: none
 		sourceColumn: id_local
 
 	column id_produto
 		dataType: int64
 		isHidden
-		lineageTag: 38217ecc-5f29-4dc4-8dbe-0c469104ad5d
 		summarizeBy: none
 		sourceColumn: id_produto
 
 	column entregue
 		dataType: int64
 		isHidden
-		lineageTag: e5aa3bd2-5375-4b4d-901c-144ab8089950
 		summarizeBy: none
 		sourceColumn: entregue
 
 	column a_tempo
 		dataType: int64
 		isHidden
-		lineageTag: 605cdb80-d278-404c-b8d3-05425eda4e1d
 		summarizeBy: none
 		sourceColumn: a_tempo
 
 	column prazo_real_dias
 		dataType: int64
 		isHidden
-		lineageTag: 10a2f972-b604-46ea-b9bd-8f120722d9d1
 		summarizeBy: none
 		sourceColumn: prazo_real_dias
 
 	column prazo_previsto_dias
 		dataType: int64
 		isHidden
-		lineageTag: 07d5e878-291b-4587-8886-e18dbcc9389a
 		summarizeBy: none
 		sourceColumn: prazo_previsto_dias
 
 	column quantidade_pedida
 		dataType: int64
 		isHidden
-		lineageTag: 95ca5ce9-6643-4ae6-82d5-dbf96979263c
 		summarizeBy: none
 		sourceColumn: quantidade_pedida
 
 	column quantidade_recebida
 		dataType: int64
 		isHidden
-		lineageTag: 45cdedf0-6228-45e0-978d-6f35b2553fad
 		summarizeBy: none
 		sourceColumn: quantidade_recebida
 
 	column valor_recebido
 		dataType: decimal
 		isHidden
-		lineageTag: a302fd59-02c9-4652-8921-8b4ccec77387
 		summarizeBy: none
 		sourceColumn: valor_recebido
 
@@ -95,4 +82,3 @@ table Receções
 				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_encomenda", Int64.Type}, {"data", type date}, {"id_fornecedor", Int64.Type}, {"id_local", Int64.Type}, {"id_produto", Int64.Type}, {"entregue", Int64.Type}, {"a_tempo", Int64.Type}, {"prazo_real_dias", Int64.Type}, {"prazo_previsto_dias", Int64.Type}, {"quantidade_pedida", Int64.Type}, {"quantidade_recebida", Int64.Type}, {"valor_recebido", Currency.Type}})
 				in
 				    Tipos
-

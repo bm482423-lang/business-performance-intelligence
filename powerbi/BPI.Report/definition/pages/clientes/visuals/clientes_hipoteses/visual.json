@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Medido: clientes ativos, novos clientes, frequência e retenção. Só contam compras de clientes identificados.",
+                    "value": "RFM: notas de 1 a 5 para a última compra, o número de compras e o valor, nos três anos. O segmento é o de 31/12/2025, seja qual for o ano escolhido.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#55606E",
@@ -44,7 +44,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Retenção: dos clientes que compraram no ano anterior, quantos voltaram a comprar neste. Só aparece com um ano inteiro.",
+                    "value": "Só contam compras de clientes identificados.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#55606E",
@@ -56,7 +56,19 @@
               {
                 "textRuns": [
                   {
-                    "value": "CLV (estimado): lucro bruto anual por cliente a dividir por (1 - retenção). Supõe margem e retenção constantes e não desconta o valor do dinheiro no tempo.",
+                    "value": "Retenção: dos clientes que compraram no ano anterior, quantos voltaram a comprar neste. Pede um ano inteiro.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#55606E",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "CLV (estimado): lucro bruto anual por cliente a dividir por (1 - retenção). Supõe margem e retenção constantes.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#55606E",

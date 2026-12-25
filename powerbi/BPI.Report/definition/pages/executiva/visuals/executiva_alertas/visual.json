@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "executiva_alertas",
   "position": {
     "x": 24,
     "y": 504,
     "z": 1900,
-    "height": 204,
     "width": 616,
+    "height": 204,
     "tabOrder": 1900
   },
   "visual": {
@@ -156,37 +156,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "e72143cd6ad6ad586000",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Alertas"
-              }
-            },
-            "Property": "alerta"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "e29cdeeb401e39473310",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Medidas"
-              }
-            },
-            "Property": "Alerta detalhe"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

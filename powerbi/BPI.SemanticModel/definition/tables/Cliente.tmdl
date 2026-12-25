@@ -1,57 +1,73 @@
 table Cliente
-	lineageTag: cb74d51e-962b-4f0b-8653-1ab57819d682
 
 	column id_cliente
 		dataType: int64
 		isHidden
-		lineageTag: 764d03ea-d471-4607-bb36-96c7411b7993
 		summarizeBy: none
 		sourceColumn: id_cliente
 
 	column cliente
 		dataType: string
-		lineageTag: 48922dc3-fde5-440c-b692-06b8b54691ae
 		summarizeBy: none
 		sourceColumn: cliente
 
 	column escalao_etario
 		dataType: string
-		lineageTag: 7ae75e99-ae6e-4a76-aa04-0d5d70f30495
 		summarizeBy: none
 		sourceColumn: escalao_etario
 
 	column distrito
 		dataType: string
-		lineageTag: 230c9464-b6ae-469a-9000-20c303f94487
 		summarizeBy: none
 		sourceColumn: distrito
 
 	column canal_aquisicao
 		dataType: string
-		lineageTag: a6199e80-c424-43ba-83d7-7044b447165b
 		summarizeBy: none
 		sourceColumn: canal_aquisicao
 
 	column data_registo
 		dataType: dateTime
 		formatString: dd/mm/yyyy
-		lineageTag: 959a7c36-ed59-460c-8679-d99a4f59cee2
 		summarizeBy: none
 		sourceColumn: data_registo
 
 	column data_primeira_compra
 		dataType: dateTime
 		formatString: dd/mm/yyyy
-		lineageTag: 95eaeaff-2b5b-4ccd-84fa-aaf7feebae2a
 		summarizeBy: none
 		sourceColumn: data_primeira_compra
 
 	column data_aquisicao
 		dataType: dateTime
 		formatString: dd/mm/yyyy
-		lineageTag: fc7f12d7-68a1-49f7-b533-bc68417fd39f
 		summarizeBy: none
 		sourceColumn: data_aquisicao
+
+	column segmento_rfm
+		dataType: string
+		summarizeBy: none
+		sourceColumn: segmento_rfm
+
+	column dias_sem_comprar
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: dias_sem_comprar
+
+	column nota_r
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: nota_r
+
+	column nota_f
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: nota_f
+
+	column nota_m
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: nota_m
 
 	partition Cliente = m
 		mode: import
@@ -59,7 +75,6 @@ table Cliente
 				let
 				    Fonte = PostgreSQL.Database(Servidor, BaseDados, [CreateNavigationProperties = false]),
 				    Tabela = Fonte{[Schema = "mart", Item = "dim_cliente"]}[Data],
-				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_cliente", Int64.Type}, {"cliente", type text}, {"escalao_etario", type text}, {"distrito", type text}, {"canal_aquisicao", type text}, {"data_registo", type date}, {"data_primeira_compra", type date}, {"data_aquisicao", type date}})
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"id_cliente", Int64.Type}, {"cliente", type text}, {"escalao_etario", type text}, {"distrito", type text}, {"canal_aquisicao", type text}, {"data_registo", type date}, {"data_primeira_compra", type date}, {"data_aquisicao", type date}, {"segmento_rfm", type text}, {"dias_sem_comprar", Int64.Type}, {"nota_r", Int64.Type}, {"nota_f", Int64.Type}, {"nota_m", Int64.Type}})
 				in
 				    Tipos
-

@@ -1,0 +1,11 @@
+coluna,segmento,quantos,receita_2025
+Cliente[segmento_rfm],Em risco,1368,-169.33
+Cliente[segmento_rfm],Inativos,2109,-46.85
+Cliente[segmento_rfm],Melhores clientes,1705,1120061.71
+Cliente[segmento_rfm],Não identificado,1,613405.24
+Cliente[segmento_rfm],"Recentes, a desenvolver",1768,369555.31
+Cliente[segmento_rfm],Regulares,1737,295360.78
+Cliente[segmento_rfm],Sem compras,1313,0
+Produto[classe_abc],A,333,1919908.98
+Produto[classe_abc],B,356,358530.13
+Produto[classe_abc],C,311,119727.75

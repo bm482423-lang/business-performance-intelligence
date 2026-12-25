@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "comercial_semana",
   "position": {
     "x": 24,
     "y": 470,
     "z": 1600,
-    "height": 238,
     "width": 300,
+    "height": 238,
     "tabOrder": 1600
   },
   "visual": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Data.dia_semana",
-              "nativeQueryRef": "dia_semana",
-              "active": true
+              "nativeQueryRef": "dia_semana"
             }
           ]
         },
@@ -66,7 +65,8 @@
             },
             "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {

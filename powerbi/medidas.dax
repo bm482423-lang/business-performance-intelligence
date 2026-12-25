@@ -406,3 +406,19 @@ IF (
     [_Empresa inteira],
     SWITCH ( SELECTEDVALUE ( 'Cenários'[ordem] ), 1, [Lucro líquido], 2, [Lucro líquido simulado], 3, [Lucro líquido simulado] - [Lucro líquido] )
 )
+
+# Número de clientes | Clientes | inteiro
+// Clientes registados, com ou sem compras no período. Serve para contar os segmentos RFM.
+CALCULATE ( COUNTROWS ( Cliente ), KEEPFILTERS ( Cliente[id_cliente] <> 0 ) )
+
+# Número de produtos | Operações | inteiro
+// Produtos do catálogo, com ou sem vendas no período. Serve para contar as classes ABC.
+COUNTROWS ( Produto )
+
+# Peso na receita % | Comparações | pct
+// Parte da receita das linhas visíveis no quadro.
+DIVIDE ( [Receita líquida], CALCULATE ( [Receita líquida], ALLSELECTED () ) )
+
+# Receita nos três anos | Clientes | euro
+// Receita líquida de 2023 a 2025, seja qual for o período escolhido.
+CALCULATE ( [Receita líquida], REMOVEFILTERS ( Data ) )

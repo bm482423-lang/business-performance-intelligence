@@ -1,13 +1,10 @@
 table 'Cenário volume'
-	lineageTag: 23ee0b27-d457-4259-8859-158bb99e6ac7
 
 	column 'Volume (%)'
 		dataType: int64
-		lineageTag: a1183816-5226-459b-a301-87302f044b61
 		summarizeBy: none
 		sourceColumn: [Volume (%)]
 
 	partition 'Cenário volume' = calculated
 		mode: import
 		source = SELECTCOLUMNS(GENERATESERIES(-30, 30, 1), "Volume (%)", [Value])
-
